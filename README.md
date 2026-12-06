@@ -10,28 +10,6 @@ axes. The agent never gives a score, and no sample is ever run.
 Rubric `agent-2`, Roblox (Luau), three samples per obfuscator. Each axis is 0-10.
 Overall is the weighted mean times 10 (Speed counts three times, Size & variety half),
 plus up to 5 points when the agent could not recover the program.
-
-| # | Obfuscator | Overall | Speed | Protection | Anti-tamper | VM strength | Tooling resistance | Size & variety |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Luraph v15.2 | 58.14 | 2.3 | 10 | 4 | 8 | 8 | 6.1 |
-| 2 | Centurion v6.3.4 | 58.07 | 2 | 10 | 4 | 8 | 8 | 7.6 |
-| 3 | Centurion 26.1 | 57.87 | 2.1 | 10 | 4 | 8 | 7.5 | 7.7 |
-| 4 | Centurion 26.2 | 57.31 | 2.1 | 10 | 4 | 8 | 7.1 | 7.5 |
-| 5 | Luraph v15.1 | 56.64 | 2.3 | 10 | 4 | 7 | 7.8 | 5.8 |
-| 6 | Luraph v15.0 | 55.87 | 1.8 | 9 | 4 | 8 | 8 | 7.5 |
-| 7 | wYnFuscate 2026Q3 | 53.22 | 0.8 | 9.3 | 10 | 6.5 | 5.5 | 4.9 |
-| 8 | Luraph v14.9 | 44.33 | 1.3 | 7 | 10 | 6 | 1.5 | 2.2 |
-| 9 | Luraph v14.7 | 42.36 | 1.3 | 6.7 | 8 | 5.8 | 1.8 | 3.4 |
-| 10 | LPS v2 | 40.07 | 1.1 | 6.3 | 10 | 5.5 | 2 | 3.3 |
-| 11 | MoonVeil 2.0.26 | 39.04 | 1.6 | 6.7 | 4 | 6 | 4.2 | 2.5 |
-| 12 | Luraph v14.8 | 33.64 | 1.2 | 5.7 | 4 | 5.5 | 2.5 | 2.7 |
-| 13 | IronBrew 3 v0.248 | 25.95 | 0.6 | 4 | 4 | 6.5 | 1.8 | 2.9 |
-| 14 | Prometheus Strong | 24.87 | 2.1 | 6 | 3 | 2 | 0.8 | 1.3 |
-| 15 | LuaObfuscator VM | 24.22 | 1 | 4.7 | 4.3 | 4.5 | 1 | 1.5 |
-| 16 | IronBrew 1 | 23.06 | 0.5 | 3.7 | 4 | 5.7 | 1.2 | 2.4 |
-
-The top six are within about 2.3 points. A second, independent grading run of the top
-five moved means by about 1 point on average and up to 3, so treat their order as close.
 How every point is earned is in [docs/methodology.md](docs/methodology.md).
 
 ## What is in the repository
