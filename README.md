@@ -1,4 +1,5 @@
 # Umbra
+View the rankings at https://obfuscator.tech/roblox
 
 Umbra is an open benchmark for Lua obfuscators. One Claude agent per obfuscator reads
 three of its outputs and answers a fixed checklist, quoting the code for every claim.
