@@ -1,0 +1,662 @@
+{
+ "group": "luraph148",
+ "samples": {
+  "0942aaa445539073.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 125285,
+      "quote": "local N,P,A,y=K[0X1b](function()local _,e,s,r,R,q,O,G,L;repeat local g=(Y[F]);if g>=0B1011_111 then if g<0X8F then if g>=119 then if not(g<0B10000011)then if g>=0X89 then if g>=0B10001100 then if g<0x8D then O=(a);R=S[F];r=Z;else if g~=142 then(a)[S[F]]=(K[0B1_0100](a[w[F]],U[F]));else for M=1,S[F]d"
+     }
+    ],
+    "note": "Payload is a base85 string decoded to a buffer, then read by tagged deserializer; interpreter loop reads an opcode from a per-instruction array and handlers take operands from operand arrays indexed by the pc."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 125285,
+      "quote": "local N,P,A,y=K[0X1b](function()local _,e,s,r,R,q,O,G,L;repeat local g=(Y[F]);if g>=0B1011_111 then if g<0X8F then if g>=119 then if not(g<0B10000011)then if g>=0X89 then if g>=0B10001100 then if g<0x8D then O=(a);R=S[F];r=Z;else if g~=142 then(a)[S[F]]=(K[0B1_0100](a[w[F]],U[F]));else for M=1,S[F]d"
+     }
+    ],
+    "note": "Nested if/elseif range comparisons on the opcode number."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 127121,
+      "quote": "if g==0X76 then O=(0x7A);R=0x0;r=4503599627370495;R*=r;_=nil;L=nil;e=(0X74);repeat if e<0B1000110 then r=r[_];e=(-0X007FFFFFc3+(K[0x6][0XB]((K[0X6][0x6](e))+g-e,(0B11))));elseif e<0X74 and e>0X68 then L=0X8;e=(-0X45fF_ff"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 129222,
+      "quote": "O+=R;Y[F]=O;O=(a);e=0X32;repeat if e==0X32 then R=(z[F]);r=a;e=(-4294967358+((K[0X6][0x8](e-e))+g+e));continue;else if e~=105 then else _=(S[F]);break;end;end;until false;r=(r[_]);_=C[F];r=r.._;O[R]=r"
+     }
+    ],
+    "note": "Operands are read plainly from arrays; a few stub handlers rewrite the opcode array entry in place using literal arithmetic (no key), see rewriting."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Handlers perform one VM operation each; splitting into O/R/r/_ temporaries is the opposite of fusing."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 127121,
+      "quote": "if g==0X76 then O=(0x7A);R=0x0;r=4503599627370495;R*=r;_=nil;L=nil;e=(0X74);repeat if e<0B1000110 then r=r[_];e=(-0X007FFFFFc3+(K[0x6][0XB]((K[0X6][0x6](e))+g-e,(0B11))));elseif e<0X74 and e>0X68 then"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 126110,
+      "quote": "if g<0X7b then(a)[z[F]]=a[S[F]]..C[F];else if g~=0x7_c then if a[z[F]]~=a[S[F]]then else F=(w[F]);en"
+     }
+    ],
+    "note": "Opcode 0x76 stub performs a[z[F]]=a[S[F]]..C[F] with temporaries then rewrites its opcode to 0x7A (the literal in O=(0x7A)), which is the normal concat-constant handler."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 962,
+      "quote": "D2=function(v,u)local m,f,K,p,h=99;while true do if m==102 then if u[0X3]==u[0X031]then for J=0x11_,0b11111111,0X7__b do if not(J<0B10001100)then K,f=v:H2(u);if K==37524 then break;else if K~=-0X2 then else return-0x002,f;end;end;else K=v:t2();if K==61693 then"
+     }
+    ],
+    "note": "Deserializer helper is a state-number machine (while true do if state==N ...)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29247,
+      "quote": "u[0X27]=function(p)p=u[7](p,\"\\u{7A}\",\"\\!\\z!!\\33!\");local h,J,Z={},0X0,(#p-4);local b=u[10]((Z/0X5)*4);for j=0B101,Z,0X5_ do local Z=u[0X2](p,j,j+0X4);j=h[Z];if not(not j)then else local p,H,C,U,Y=u[0X23](Z,0X1,5);local z=((Y-0B100001)+(U-0x2_1)*0x55+(C-0b1000_01)*0x01C39+(H-0X21)"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29774,
+      "quote": "LPH@M?\"<Q!<>eI'T+&k!K%JH.uI5^=,M<]D2KWs+,U\\g#`;Z?/rEYd7>a]p%"
+     }
+    ],
+    "note": "Base85 text (z shortcut, 5 chars -> u32 into buffer) then plain buffer reads of u8/u16/u32/varints; no key or keystream seen in the loader."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29247,
+      "quote": "u[0X27]=function(p)p=u[7](p,\"\\u{7A}\",\"\\!\\z!!\\33!\");local h,J,Z={},0X0,(#p-4);local b=u[10]((Z/0X5)*4);for j=0B101,Z,0X5_ do local Z=u[0X2](p,j,j+0X4);j=h[Z];if not(not j)then else local p,H,C,U,Y=u[0X23](Z,0X1,5);local z=((Y-0B100001)+(U-0x2_1)*0x55+(C-0b1000_01)*0x01C39+(H-0X21)"
+     }
+    ],
+    "note": "After the base85 decode, strings are stored as tag + length byte + plain ASCII bytes; I decoded them with no key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "The debug library is required on Luau platforms. Please open a support ticket.",
+     "traceback",
+     "linedefined",
+     "getinfo",
+     "lastlinedefined",
+     "setfenv"
+    ],
+    "method": "Python: dropped 4-char LPH prefix, gsub z->!!!!!, base85 (digits char-33, 85^4..1) to little-endian u32 buffer, then scanned for string records (tag byte, length byte, printable ASCII) with tag 0x29, removing overlaps.",
+    "count_decoded": 94,
+    "count_total": 94,
+    "count_method": "Counted tag-prefixed length-prefixed printable-ASCII records in the decoded buffer after overlap removal; a string record with non-ASCII bytes would be missed, and many recovered strings are Luraph runtime names (debug, buffer, setfenv) rather than program logic.",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29247,
+      "quote": "u[0X27]=function(p)p=u[7](p,\"\\u{7A}\",\"\\!\\z!!\\33!\");local h,J,Z={},0X0,(#p-4);local b=u[10]((Z/0X5)*4);for j=0B101,Z,0X5_ do local Z=u[0X2](p,j,j+0X4);j=h[Z];if not(not j)then else local p,H,C,U,Y=u[0X23](Z,0X1,5);local z=((Y-0B100001)+(U-0x2_1)*0x55+(C-0b1000_01)*0x01C39+(H-0X21)"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29774,
+      "quote": "LPH@M?\"<Q!<>eI'T+&k!K%JH.uI5^=,M<]D2KWs+,U\\g#`;Z?/rEYd7>a]p%"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program-logic functions outside the interpreter found."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Lua text outside the payload holds only obfuscator machinery, numeric tables and library imports; program strings only exist after base85 decode."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug.info/getinfo/traceback or tostring-of-function comparisons appear as Lua code; 'traceback','getinfo','linedefined' exist only as decoded constants of the virtualised prelude."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Constants are mostly Luraph prelude (debug-library check, loadstring/LPH_NO_UPVALUES error text, setfenv shims); no program action established.",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29247,
+      "quote": "u[0X27]=function(p)p=u[7](p,\"\\u{7A}\",\"\\!\\z!!\\33!\");local h,J,Z={},0X0,(#p-4);local b=u[10]((Z/0X5)*4);for j=0B101,Z,0X5_ do local Z=u[0X2](p,j,j+0X4);j=h[Z];if not(not j)then else local p,H,C,U,Y=u[0X23](Z,0X1,5);local z=((Y-0B100001)+(U-0x2_1)*0x55+(C-0b1000_01)*0x01C39+(H-0X21)"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 29774,
+      "quote": "LPH@M?\"<Q!<>eI'T+&k!K%JH.uI5^=,M<]D2KWs+,U\\g#`;Z?/rEYd7>a]p%"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug/getinfo/traceback, tostring of functions, # of code, hookfunction/islclosure/checkcaller, error(; none in the Lua text. Large numeric constant folding (v.q tables, bit ops) is constant-only, not an integrity value. Checks may exist as virtualised data (strings getinfo/linedefined/islclosure appear in decoded constants) but are not readable."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 127121,
+      "quote": "if g==0X76 then O=(0x7A);R=0x0;r=4503599627370495;R*=r;_=nil;L=nil;e=(0X74);repeat if e<0B1000110 then r=r[_];e=(-0X007FFFFFc3+(K[0x6][0XB]((K[0X6][0x6](e))+g-e,(0B11))));elseif e<0X74 and e>0X68 then"
+     },
+     {
+      "file": "0942aaa445539073.lua",
+      "offset": 129222,
+      "quote": "O+=R;Y[F]=O;O=(a);e=0X32;repeat if e==0X32 then R=(z[F]);r=a;e=(-4294967358+((K[0X6][0x8](e-e))+g+e));continue;else if e~=105 then else _=(S[F]);break;end;end;until false;r=(r[_]);_=C[F];r=r.._;O[R]=r"
+     }
+    ],
+    "note": "Stub handler computes a new opcode from literals (and its own opcode) and writes it back into the opcode array the first time it runs; it stays plain afterwards."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0942aaa445539073.lua",
+        "offset": 29247,
+        "quote": "u[0X27]=function(p)p=u[7](p,\"\\u{7A}\",\"\\!\\z!!\\33!\");local h,J,Z={},0X0,(#p-4);local b=u[10]((Z/0X5)*4);for j=0B101,Z,0X5_ do local Z=u[0X2](p,j,j+0X4);j=h[Z];if not(not j)then else local p,H,C,U,Y=u[0X23](Z,0X1,5);local z=((Y-0B100001)+(U-0x2_1)*0x55+(C-0b1000_01)*0x01C39+(H-0X21)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: plain base85 then plain buffer reads.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Only base85 (+varint/tagged serialization); no keyed stage found."
+   }
+  },
+  "2b8eea00a0c52f4f.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 10296,
+      "quote": "repeat local J=D[w];if not(J>=0B1100111)then if not(J>=0b110011_)then if J<25 then if not(J>=12)then if J>=0X6 then if l[0X3A]~=l[0X021]then if J>=0X9 then if J<0Xa_ then(f)[e[w]]=f[j[w]]..f[y[w]];else if l[0B110001]==l[0B100101]then return;end;if J~=0B1011 then if l[43]==l[49]then if _ then(l)[0X00"
+     }
+    ],
+    "note": "Payload is a base85 string decoded to a buffer, then read by tagged deserializer; interpreter loop reads an opcode from a per-instruction array and handlers take operands from operand arrays indexed by the pc."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 10296,
+      "quote": "repeat local J=D[w];if not(J>=0B1100111)then if not(J>=0b110011_)then if J<25 then if not(J>=12)then if J>=0X6 then if l[0X3A]~=l[0X021]then if J>=0X9 then if J<0Xa_ then(f)[e[w]]=f[j[w]]..f[y[w]];else if l[0B110001]==l[0B100101]then return;end;if J~=0B1011 then if l[43]==l[49]then if _ then(l)[0X00"
+     }
+    ],
+    "note": "Nested if/elseif range comparisons on the opcode number."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 48591,
+      "quote": "O+=E;i+=O;D[w]=i;C=0X40;repeat if C==0X40 then i=(e[w]);C=(-4283564001+(l[0B110001][7]((l[0X31][0xd]((l[0X31][0x6](C))-J+J-J,(16))))));continue;else if C~=0B11111 then else w=i;break;end;end;until false;else if J~=0X6F t"
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 39336,
+      "quote": "else if C~=0B001001010 then if _==l[0x29_]then return l[0b1110__10];end;D[w]=(i);C=(-3187671126+(l[0x31][0X6]((l[0B110001][7]((l[49][11](C,(7)))-J-C,J,C))-C)));continue;else if l[0X9]==l[0B110001]then"
+     }
+    ],
+    "note": "Operands are read plainly from arrays; a few stub handlers rewrite the opcode array entry in place using literal arithmetic (no key), see rewriting."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Handlers perform one VM operation each; splitting into O/R/r/_ temporaries is the opposite of fusing."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 48591,
+      "quote": "O+=E;i+=O;D[w]=i;C=0X40;repeat if C==0X40 then i=(e[w]);C=(-4283564001+(l[0B110001][7]((l[0X31][0xd]((l[0X31][0x6](C))-J+J-J,(16))))));continue;else if C~=0B11111 then else w=i;break;end;end;until fal"
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 23996,
+      "quote": "if J>=0B1011000 then if J~=0X59 then w=e[w];else if l[0X31]==l[0X2F]then else if"
+     }
+    ],
+    "note": "Stub opcode does D[w]=i then i=(e[w]); w=i (a jump), duplicating the plain jump handler w=e[w] under another opcode."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73133,
+      "quote": "PO=function(F,l,a,n,I)l=(nil);local Q=(116);while true do if Q<70 then l,Q=F:XO(a,l,Q);elseif Q>0X43__ and Q<109 then n+=((l>127 and l-0X80_ or l)*I);Q=0X006_D;elseif Q>109 then Q=(67);continue;else if not(Q>0X46 and Q<0x74)then else I*=0X080;break;end;end;end"
+     }
+    ],
+    "note": "Deserializer helper is a state-number machine (while true do if state==N ...)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73430,
+      "quote": "n[34]=(function(I)if n[33]==n[0b100]then else I=n[0B1_0001](I,\"z\",\"!\\33\\33\\z\\x21\\33\");end;local Q,e,y={},0X0,(#I-0B100);local j=n[0xE]((y/0X5__)*4);for A=0X05,y,0x5 do local y=n[0X16](I,A,A+0X4);A=Q[y];if not(not A)then else local I,D,c,B,_=n[0x9](y,1,0X5);local f=((_-0B100001)+("
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73936,
+      "quote": "LPH/49,eL4;Bsb49[ih4;0hm!<CCI.QeD-8j#-s$9SSV76GoZE',4),!7)46"
+     }
+    ],
+    "note": "Base85 text (z shortcut, 5 chars -> u32 into buffer) then plain buffer reads of u8/u16/u32/varints; no key or keystream seen in the loader."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73430,
+      "quote": "n[34]=(function(I)if n[33]==n[0b100]then else I=n[0B1_0001](I,\"z\",\"!\\33\\33\\z\\x21\\33\");end;local Q,e,y={},0X0,(#I-0B100);local j=n[0xE]((y/0X5__)*4);for A=0X05,y,0x5 do local y=n[0X16](I,A,A+0X4);A=Q[y];if not(not A)then else local I,D,c,B,_=n[0x9](y,1,0X5);local f=((_-0B100001)+("
+     }
+    ],
+    "note": "After the base85 decode, strings are stored as tag + length byte + plain ASCII bytes; I decoded them with no key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "HttpService",
+     "PostAsync",
+     "RequestAsync",
+     "ScreenGui",
+     "TextLabel",
+     "Path2D",
+     "GetTangentOnCurve",
+     "UISizeConstraint"
+    ],
+    "method": "Python: dropped 4-char LPH prefix, gsub z->!!!!!, base85 (digits char-33, 85^4..1) to little-endian u32 buffer, then scanned for string records (tag byte, length byte, printable ASCII) with tag 0x73, removing overlaps.",
+    "count_decoded": 179,
+    "count_total": 179,
+    "count_method": "Counted tag-prefixed length-prefixed printable-ASCII records in the decoded buffer after overlap removal; a string record with non-ASCII bytes would be missed, and many recovered strings are Luraph runtime names (debug, buffer, setfenv) rather than program logic.",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73430,
+      "quote": "n[34]=(function(I)if n[33]==n[0b100]then else I=n[0B1_0001](I,\"z\",\"!\\33\\33\\z\\x21\\33\");end;local Q,e,y={},0X0,(#I-0B100);local j=n[0xE]((y/0X5__)*4);for A=0X05,y,0x5 do local y=n[0X16](I,A,A+0X4);A=Q[y];if not(not A)then else local I,D,c,B,_=n[0x9](y,1,0X5);local f=((_-0B100001)+("
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73936,
+      "quote": "LPH/49,eL4;Bsb49[ih4;0hm!<CCI.QeD-8j#-s$9SSV76GoZE',4),!7)46"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program-logic functions outside the interpreter found."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Lua text outside the payload holds only obfuscator machinery, numeric tables and library imports; program strings only exist after base85 decode."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug.info/getinfo/traceback or tostring-of-function comparisons appear as Lua code; 'traceback','getinfo','linedefined' exist only as decoded constants of the virtualised prelude."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "behavior": "Decoded constants indicate Roblox UI building (ScreenGui, Frame, TextLabel, UIPadding, UISizeConstraint) and Path2D curve queries plus HttpService requests, but I did not trace the code that uses them.",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73430,
+      "quote": "n[34]=(function(I)if n[33]==n[0b100]then else I=n[0B1_0001](I,\"z\",\"!\\33\\33\\z\\x21\\33\");end;local Q,e,y={},0X0,(#I-0B100);local j=n[0xE]((y/0X5__)*4);for A=0X05,y,0x5 do local y=n[0X16](I,A,A+0X4);A=Q[y];if not(not A)then else local I,D,c,B,_=n[0x9](y,1,0X5);local f=((_-0B100001)+("
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 73936,
+      "quote": "LPH/49,eL4;Bsb49[ih4;0hm!<CCI.QeD-8j#-s$9SSV76GoZE',4),!7)46"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug/getinfo/traceback, tostring of functions, # of code, hookfunction/islclosure/checkcaller, error(; none in the Lua text. Large numeric constant folding (v.q tables, bit ops) is constant-only, not an integrity value. Checks may exist as virtualised data (strings getinfo/linedefined/islclosure appear in decoded constants) but are not readable."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 48591,
+      "quote": "O+=E;i+=O;D[w]=i;C=0X40;repeat if C==0X40 then i=(e[w]);C=(-4283564001+(l[0B110001][7]((l[0X31][0xd]((l[0X31][0x6](C))-J+J-J,(16))))));continue;else if C~=0B11111 then else w=i;break;end;end;until fal"
+     },
+     {
+      "file": "2b8eea00a0c52f4f.lua",
+      "offset": 39336,
+      "quote": "else if C~=0B001001010 then if _==l[0x29_]then return l[0b1110__10];end;D[w]=(i);C=(-3187671126+(l[0x31][0X6]((l[0B110001][7]((l[49][11](C,(7)))-J-C,J,C))-C)));continue;else if l[0X9]==l[0B110001]then"
+     }
+    ],
+    "note": "Stub handler computes a new opcode from literals (and its own opcode) and writes it back into the opcode array the first time it runs; it stays plain afterwards."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2b8eea00a0c52f4f.lua",
+        "offset": 73430,
+        "quote": "n[34]=(function(I)if n[33]==n[0b100]then else I=n[0B1_0001](I,\"z\",\"!\\33\\33\\z\\x21\\33\");end;local Q,e,y={},0X0,(#I-0B100);local j=n[0xE]((y/0X5__)*4);for A=0X05,y,0x5 do local y=n[0X16](I,A,A+0X4);A=Q[y];if not(not A)then else local I,D,c,B,_=n[0x9](y,1,0X5);local f=((_-0B100001)+("
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: plain base85 then plain buffer reads.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Only base85 (+varint/tagged serialization); no keyed stage found."
+   }
+  },
+  "2f30b13fbf1bea1a.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 780813,
+      "quote": "D=(function(...)local z,P,c,n,O,u,M,r,y,_,j=X[25](N),0b1,(X[0b10011__1]());local S=(0x1);repeat local T=(q[P]);if T<0X2 then if T==0X1 then(z)[0x3]=(c[Q[P]]);P+=1;z[0B100]=(Q[P]);P+=0B1;M=(R[P]);z[M](z[M+0B1]);S=(M-0X1);else if O then for i,b in O do if X[0x23]==X[0X29]then if X[0X3a]then X[50],X[0b"
+     }
+    ],
+    "note": "Payload decoded to a buffer; many specialised interpreter closures each read opcodes q[P] and operands Q[P]/R[P]/A[P] by pc."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 780813,
+      "quote": "D=(function(...)local z,P,c,n,O,u,M,r,y,_,j=X[25](N),0b1,(X[0b10011__1]());local S=(0x1);repeat local T=(q[P]);if T<0X2 then if T==0X1 then(z)[0x3]=(c[Q[P]]);P+=1;z[0B100]=(Q[P]);P+=0B1;M=(R[P]);z[M](z[M+0B1]);S=(M-0X1);else if O then for i,b in O do if X[0x23]==X[0X29]then if X[0X3a]then X[50],X[0b"
+     }
+    ],
+    "note": "Nested if/elseif range comparisons on the opcode number."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 1012495,
+      "quote": "if a~=0X2e then q[O]=j;j=z;a=0X4B+(X[0Xd][0XB]((X[13][0xD]((a-k<=k and k or a)-k))>=k and k or k,(a)));continue;else if X[0X36]==X[0B101011]then while-186 do(X)[0b101101]=(-X[0b1101]);return;end;end;j=j[l];a=0x7+((X[13]["
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 1012495,
+      "quote": "if a~=0X2e then q[O]=j;j=z;a=0X4B+(X[0Xd][0XB]((X[13][0xD]((a-k<=k and k or a)-k))>=k and k or k,(a)));continue;else if X[0X36]==X[0B101011]then while-186 do(X)[0b101101]=(-X[0b1101]);return;end;end;j"
+     }
+    ],
+    "note": "Operands are read plainly from arrays; a few stub handlers rewrite the opcode array entry in place using literal arithmetic (no key), see rewriting."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 780813,
+      "quote": "D=(function(...)local z,P,c,n,O,u,M,r,y,_,j=X[25](N),0b1,(X[0b10011__1]());local S=(0x1);repeat local T=(q[P]);if T<0X2 then if T==0X1 then(z)[0x3]=(c[Q[P]]);P+=1;z[0B100]=(Q[P]);P+=0B1;M=(R[P]);z[M](z[M+0B1]);S=(M-0X1);else if O then for i,b in O do if X[0x23]==X[0X29]then if X[0X3a]then X[50],X[0b"
+     }
+    ],
+    "note": "c: handler for opcode 1 performs load, load, call and pc advances in one step (super-instruction)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 780813,
+      "quote": "D=(function(...)local z,P,c,n,O,u,M,r,y,_,j=X[25](N),0b1,(X[0b10011__1]());local S=(0x1);repeat local T=(q[P]);if T<0X2 then if T==0X1 then(z)[0x3]=(c[Q[P]]);P+=1;z[0B100]=(Q[P]);P+=0B1;M=(R[P]);z[M](z[M+0B1]);S=(M-0X1);else if O then for i,b in O do if X[0x23]==X[0X29]then if X[0X3a]then X[50],X[0b"
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 791447,
+      "quote": "repeat local M=q[c];if M<0B11 then if M>=0x1_ then if M~=2 then if not P[U[c]]th"
+     }
+    ],
+    "note": "The file holds dozens of separate D=(function(...) ... repeat local T=q[P] interpreter loops (one per prototype shape) over the same decoded arrays."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 764750,
+      "quote": "Lg=function(p,o,V,G,X)X=(nil);o=(0X30);while true do if o~=0X4f then X={nil,nil,nil,p.z,nil,nil,p.z,nil,nil,p.z,p.z};o=0X4f;continue;else X[0b1001]=V[0X33]();break;end;end;G=V[0X33]()-0X164aA;return X,o,G;end,X=function(p,p,o)p=({});(o)[0X1]=nil;(o)[0b10]=(nil"
+     }
+    ],
+    "note": "Deserializer helper is a state-number machine (while true do if state==N ...)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 770352,
+      "quote": "(X)[0X29]=function(p)p=X[18](p,\"z\",'\\!!\\!\\u{021}\\z!');local V,G=#p-4,0X0;local E=X[0B1100]((V/0x5)*0x4);local f={};for H=0B101_,V,0x5 do local V=X[0X1a](p,H,H+4);H=f[V];if not(not H)then else local p,Y,N,d,A=X[0X9_](V,0B1,0X5);local q=((A-33)+(d-33)*0X5__5+(N-0B10_0001)*0X1c39+(Y"
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 2695,
+      "quote": "LPH]!!VJ:7>3mYBSB]F$&)rE%tt%<98+F@KfOjVKi`tIKfk&AKdDE_Kb&lJK"
+     }
+    ],
+    "note": "Base85 text (z shortcut, 5 chars -> u32 into buffer) then plain buffer reads of u8/u16/u32/varints; no key or keystream seen in the loader."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 770352,
+      "quote": "(X)[0X29]=function(p)p=X[18](p,\"z\",'\\!!\\!\\u{021}\\z!');local V,G=#p-4,0X0;local E=X[0B1100]((V/0x5)*0x4);local f={};for H=0B101_,V,0x5 do local V=X[0X1a](p,H,H+4);H=f[V];if not(not H)then else local p,Y,N,d,A=X[0X9_](V,0B1,0X5);local q=((A-33)+(d-33)*0X5__5+(N-0B10_0001)*0X1c39+(Y"
+     }
+    ],
+    "note": "After the base85 decode, strings are stored as tag + length byte + plain ASCII bytes; I decoded them with no key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "HttpService",
+     "PostAsync",
+     "GetAsync",
+     "identifyexecutor",
+     "Path2DControlPoint",
+     "GetPositionOnCurveArcLength",
+     "TextButton",
+     "StarterPlayer"
+    ],
+    "method": "Python: dropped 4-char LPH prefix, gsub z->!!!!!, base85 (digits char-33, 85^4..1) to little-endian u32 buffer, then scanned for string records (tag byte, length byte, printable ASCII) with tag 0xc8, removing overlaps.",
+    "count_decoded": 179,
+    "count_total": 179,
+    "count_method": "Counted tag-prefixed length-prefixed printable-ASCII records in the decoded buffer after overlap removal; a string record with non-ASCII bytes would be missed, and many recovered strings are Luraph runtime names (debug, buffer, setfenv) rather than program logic.",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 770352,
+      "quote": "(X)[0X29]=function(p)p=X[18](p,\"z\",'\\!!\\!\\u{021}\\z!');local V,G=#p-4,0X0;local E=X[0B1100]((V/0x5)*0x4);local f={};for H=0B101_,V,0x5 do local V=X[0X1a](p,H,H+4);H=f[V];if not(not H)then else local p,Y,N,d,A=X[0X9_](V,0B1,0X5);local q=((A-33)+(d-33)*0X5__5+(N-0B10_0001)*0X1c39+(Y"
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 2695,
+      "quote": "LPH]!!VJ:7>3mYBSB]F$&)rE%tt%<98+F@KfOjVKi`tIKfk&AKdDE_Kb&lJK"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program-logic functions outside the interpreter found."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Lua text outside the payload holds only obfuscator machinery, numeric tables and library imports; program strings only exist after base85 decode."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug.info/getinfo/traceback or tostring-of-function comparisons appear as Lua code; 'traceback','getinfo','linedefined' exist only as decoded constants of the virtualised prelude."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "behavior": "Decoded constants indicate Roblox UI building (ScreenGui, Frame, TextLabel, UIPadding, UISizeConstraint) and Path2D curve queries plus HttpService requests, but I did not trace the code that uses them.",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 770352,
+      "quote": "(X)[0X29]=function(p)p=X[18](p,\"z\",'\\!!\\!\\u{021}\\z!');local V,G=#p-4,0X0;local E=X[0B1100]((V/0x5)*0x4);local f={};for H=0B101_,V,0x5 do local V=X[0X1a](p,H,H+4);H=f[V];if not(not H)then else local p,Y,N,d,A=X[0X9_](V,0B1,0X5);local q=((A-33)+(d-33)*0X5__5+(N-0B10_0001)*0X1c39+(Y"
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 2695,
+      "quote": "LPH]!!VJ:7>3mYBSB]F$&)rE%tt%<98+F@KfOjVKi`tIKfk&AKdDE_Kb&lJK"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug/getinfo/traceback, tostring of functions, # of code, hookfunction/islclosure/checkcaller, error(; none in the Lua text. Large numeric constant folding (v.q tables, bit ops) is constant-only, not an integrity value. Checks may exist as virtualised data (strings getinfo/linedefined/islclosure appear in decoded constants) but are not readable."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 1012495,
+      "quote": "if a~=0X2e then q[O]=j;j=z;a=0X4B+(X[0Xd][0XB]((X[13][0xD]((a-k<=k and k or a)-k))>=k and k or k,(a)));continue;else if X[0X36]==X[0B101011]then while-186 do(X)[0b101101]=(-X[0b1101]);return;end;end;j"
+     },
+     {
+      "file": "2f30b13fbf1bea1a.lua",
+      "offset": 1012495,
+      "quote": "if a~=0X2e then q[O]=j;j=z;a=0X4B+(X[0Xd][0XB]((X[13][0xD]((a-k<=k and k or a)-k))>=k and k or k,(a)));continue;else if X[0X36]==X[0B101011]then while-186 do(X)[0b101101]=(-X[0b1101]);return;end;end;j"
+     }
+    ],
+    "note": "Stub handler computes a new opcode from literals (and its own opcode) and writes it back into the opcode array the first time it runs; it stays plain afterwards."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2f30b13fbf1bea1a.lua",
+        "offset": 770352,
+        "quote": "(X)[0X29]=function(p)p=X[18](p,\"z\",'\\!!\\!\\u{021}\\z!');local V,G=#p-4,0X0;local E=X[0B1100]((V/0x5)*0x4);local f={};for H=0B101_,V,0x5 do local V=X[0X1a](p,H,H+4);H=f[V];if not(not H)then else local p,Y,N,d,A=X[0X9_](V,0B1,0X5);local q=((A-33)+(d-33)*0X5__5+(N-0B10_0001)*0X1c39+(Y"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: plain base85 then plain buffer reads.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Only base85 (+varint/tagged serialization); no keyed stage found."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "0942aaa445539073.lua",
+     "offset": 124883,
+     "quote": "HP=function(v,v,u,m)if u~=114 then v=-m[0B1_01101]();else v=m[0X3a]();end;return v;end,_P=function(v"
+    },
+    {
+     "file": "2b8eea00a0c52f4f.lua",
+     "offset": 64458,
+     "quote": "K2=function(F,l,a,n)for I=126,209,0X53 do if I>0X7E then elseif not(I<0xD1)then else if n>=0X73 then l=F:w2(a,l);else l=-a[0B001010__01]();end;end;end;return l;end,XO=function(F,F,l,a)a=(0x46);l=F[0X2"
+    },
+    {
+     "file": "0942aaa445539073.lua",
+     "offset": 23982,
+     "quote": "f[0X32]=(m.readstring);break;e"
+    }
+   ],
+   "note": "Constant type tags and the tag tests differ (decoded data: string tag 0x29 in a, 0x73 in b, 0xc8 in c; a tests u~=114, b tests n>=0x73), a reads strings with buffer.readstring while b and c have no readstring, and c uses per-prototype interpreters; a tag-table decoder from one sample misparses the others."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "Could not show a same-operation difference; handlers read operand arrays indexed by the pc in all, only array names/positions vary and I did not map the loader order."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "0942aaa445539073.lua",
+     "offset": 126153,
+     "quote": "if g~=0x7_c then if a[z[F]]~=a[S[F]]then else F=(w[F]);end;else(a)[z[F]]=(a[S[F]]-a[w[F]]);end;end;end;else if not(g>=0x"
+    },
+    {
+     "file": "2b8eea00a0c52f4f.lua",
+     "offset": 50804,
+     "quote": "if J==124 then i=i[O];O=B[w];else i=(j[w]);(f[i])(f[i+1]);Q=(i-0X1);end;end;end;else if not(J<0B1111"
+    },
+    {
+     "file": "2b8eea00a0c52f4f.lua",
+     "offset": 51193,
+     "quote": "if J~=0B1111110 then(f)[j[w]]=f[y[w]]-f[e[w]];else if f[j[w]]==A[w]then elseif l[0x39]~=l[12]then w="
+    }
+   ],
+   "note": "Register subtract f=y-e is opcode 0x7C in a (a[z[F]]=a[S[F]]-a[w[F]]) but in b opcode 124 is a different handler (i=i[O];O=B[w]) and subtract sits at 125/126."
+  },
+  "key_stages": {
+   "items": [],
+   "note": "No keyed stages found; the only fixed constants are the base85 alphabet (offset 33, same in all) and unkeyed varint reading."
+  }
+ }
+}

@@ -1,0 +1,855 @@
+{
+ "group": "ironbrew3",
+ "samples": {
+  "1880e74020614c70.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 105097,
+      "quote": "Rz=fz[Bz]Bz=Bz+1;Iz=Rz[13]Uz=Rz[36]G=Rz[42]jz=Rz[29]L=Rz[10]Tz=Rz[11]"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 112417,
+      "quote": "if Uz>16 then Gz[G]=#Gz[Iz]"
+     }
+    ],
+    "note": "Instruction tables fz[Bz] fetched one at a time; opcode in field [36], operands in fields [42],[13],[10],[11],[29]; handler reads registers through them."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 105166,
+      "quote": "do if Uz<(107*(2-1))or Uz==107 then if not(Uz<54)then if not(Uz>80)then if not(Uz>66)then"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 116050,
+      "quote": "if not(Uz<34)then if not(not(Uz==34))then Gz[G]=Gz[Iz]*Lz[L]"
+     }
+    ],
+    "note": "Nested numeric comparisons on the opcode Uz (binary search tree)."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111185,
+      "quote": "nil end Bz=Bz-((v(T(1))=='string')and 1 or 1300);gz=fz[Bz]gz[36]=1 end else if Uz>4 or Uz==((functio"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111545,
+      "quote": "en else Bz=Tz end end else local gz gz=nil Bz=Bz-1;gz=fz[Bz]gz[36]=72 end end end end else if Uz<19 "
+     }
+    ],
+    "note": "Stub handlers re-run the previous instruction after storing a literal opcode into it (gz[36]=1, gz[36]=72). Operands are read plainly from the loaded fields; no key involved."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 115062,
+      "quote": "Rz=fz[Bz];Bz=Bz+1;Gz[Rz[42]+1]=Gz[Rz[13]]Gz[Rz[42]]=Gz[Rz[13]][Lz[Rz[29][1]]]Rz=fz[Bz];Bz=Bz+1;Q=e(Gz[Rz[42]](D(Gz,Rz[42]+1,Rz[42]+Rz[13])))y(Q,(((1/1)==1)and 1 or 7256),Rz[10],Rz[42],Gz)end end end else if Uz>36 or Uz==36 then if not(Uz>37)then if not(not(Uz==36))then do Gz[G]=Jz[Lz[jz[1]]][Lz[jz[2"
+     }
+    ],
+    "note": "One handler executes a run of consecutive instructions (fetch next Rz=fz[Bz] and execute GETUPVAL/GETTABLE/SELF/CALL ...)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111185,
+      "quote": "nil end Bz=Bz-((v(T(1))=='string')and 1 or 1300);gz=fz[Bz]gz[36]=1 end else if Uz>4 or Uz==((functio"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111697,
+      "quote": "z==18 then if Uz<19 then local gz gz=nil Bz=Bz-1;gz=fz[Bz]gz[36]=1 else local gz gz=nil Rz=fz[Bz];Bz"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111545,
+      "quote": "en else Bz=Tz end end else local gz gz=nil Bz=Bz-1;gz=fz[Bz]gz[36]=72 end end end end else if Uz<19 "
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 122989,
+      "quote": " 1944)]]]else if Uz<177 then local Q Q=nil Bz=Bz-1;Q=fz[Bz]Q[36]=72 else Bz[D]=Iz[E]/i[Uz]end end en"
+     }
+    ],
+    "note": "Several different opcodes carry the same stub that stores opcode 1 (111245 and 111757) or opcode 72 (111605 and 123049) and re-dispatches."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 102405,
+      "quote": "for l=({...})[3],_ do local _,Qz,vz,az Qz,_,vz,az=(52-x(1))do repeat if not(not(Qz==218))then break end local sz sz=(Qz>=(b(147,((((#{}==0)and 147 or 7319)*2^0))-(J(1)))))and 4824144 or 4077"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 102711,
+      "quote": "Qz=147 _[38]=vz;else Qz=106 vz=Kz()"
+     }
+    ],
+    "note": "Proto/instruction deserializer is a repeat loop over a state number (Qz==218/147/106/89...) with blocks setting the next state."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 3727,
+      "quote": "Gz=i(\"26100000000000000000000000"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 100595,
+      "quote": "function(l)return Y[R(l,((((16^2)/16)*2^0)))]end)"
+     }
+    ],
+    "note": "Whole chunk is an uppercase hex string, undone by gsub(hex,\"..\",fn tonumber(x,16)); fields then read with plain string.unpack (>B, >i4, double), no key."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 96083,
+      "quote": "68747470733A2F2F6C696E6B2D6875622E6E65742F36333737312F6B65792D73797374656D"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 104084,
+      "quote": "q=function()local l l=Cz(zz(237,1,28),Gz,F)F=F+1;return l;end"
+     }
+    ],
+    "note": "Program strings are length-prefixed inside the hex-encoded chunk with no cipher; not readable as text in the file only because of hex."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "https://link-hub.net/63771/key-system",
+     "https://raw.githubusercontent.com/Marco8642/science/refs/heads/main/ui%20libs2",
+     "Key System",
+     "Get Key Link[1 Day]",
+     "Incorrect Key",
+     "https://api.ipify.org?format=json",
+     "HttpGet",
+     "loadstring",
+     "writefile",
+     "readfile"
+    ],
+    "method": "Python: hex-decode the chunk (gsub \"..\" tonumber 16), then parse the constant section at the end (varint count 323; tag 18=string with varint length, tag 17=8-byte double); all 323 records consumed to the last byte.",
+    "count_decoded": 312,
+    "count_total": 312,
+    "count_method": "Parsed the constant section by its type tags: 312 string records (290 distinct) + 11 number records = 323 declared; parse ended exactly at end of chunk. Many strings like fj983jf39jw, 98fjd93hf9w look like decoys never used by logic.",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 94791,
+      "quote": "68747470733A2F2F7261772E67697468756275736572636F6E74656E742E636F6D2F4D6172636F383634322F736369656E63652F726566732F68656164732F6D61696E2F75692532306C69627332"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 104399,
+      "quote": "w=(_==18)and 5074029 or(_==((6*t(0))/Q(2,0)))and 8801890 or(_==17)and 1384386"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions outside the VM."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Outside the hex chunk only obfuscator machinery and opaque-predicate noise (e.g. \"Txyz\") is readable."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only a startup compatibility test (prints that Lua functions are missing) which is not a tamper check; no debug/traceback/hash use."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "A Roblox key-system gate: builds a Key System window (TextBox, Get Key Link buttons to link-hub / link-center), checks a typed key (Incorrect Key), downloads a UI library by HttpGet from raw.githubusercontent and loadstring()s it; also queries api.ipify.org and uses writefile/readfile/setclipboard to store the key.",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 96083,
+      "quote": "68747470733A2F2F6C696E6B2D6875622E6E65742F36333737312F6B65792D73797374656D"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 98569,
+      "quote": "48747470476574"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 95641,
+      "quote": "6C6F6164737472696E67"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 99207,
+      "quote": "68747470733A2F2F6170692E69706966792E6F72673F666F726D61743D6A736F6E"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 106101,
+      "quote": "local gz,cz cz,gz=nil cz=e(Gz[G](D(Gz,G+1,sz)))"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug/getinfo/traceback, hookfunction/checkcaller/newcclosure, # of code, tostring of functions: absent (names like checkcaller appear only as program constants in other samples). getfenv is only used to fetch the environment table. Opaque predicates type(_G)==table are constant."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111185,
+      "quote": "nil end Bz=Bz-((v(T(1))=='string')and 1 or 1300);gz=fz[Bz]gz[36]=1 end else if Uz>4 or Uz==((functio"
+     },
+     {
+      "file": "1880e74020614c70.lua",
+      "offset": 111545,
+      "quote": "en else Bz=Tz end end else local gz gz=nil Bz=Bz-1;gz=fz[Bz]gz[36]=72 end end end end else if Uz<19 "
+     }
+    ],
+    "note": "Stub opcodes overwrite the instruction opcode with a fixed value the first time they run, then the instruction is re-executed."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1880e74020614c70.lua",
+        "offset": 3727,
+        "quote": "Gz=i(\"26100000000000000000000000"
+       },
+       {
+        "file": "1880e74020614c70.lua",
+        "offset": 100595,
+        "quote": "function(l)return Y[R(l,((((16^2)/16)*2^0)))]end)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Plain hex encoding with no key; the decode routine is plain Lua outside the VM, nothing to brute-force.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Single stage: whole chunk (instructions and strings) is hex text undone once at load by gsub(hex,..,tonumber(x,16)); no key stage, no per-use decryption. Loader format strings are XOR-obfuscated but that hides only obfuscator strings, not program data."
+   }
+  },
+  "2463025b614a93f0.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 1744,
+      "quote": "Pz=fz[Iz]Iz=Iz+1;do gz=Pz[37]end Z=Pz[8]do jz=Pz[21]end T=Pz[42]cz=Pz[17]yz=Pz[5]"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 10469,
+      "quote": "if jz>71 then Lz[cz]=false else Lz[cz]=#Lz[yz]end"
+     }
+    ],
+    "note": "Instruction table fetched per step, opcode in [21], operands in [17],[5],[8],[42],[37]; handlers index registers via these fields."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 1825,
+      "quote": "if not(jz>(123*t(a(0))))then if not(jz>61)then if not(jz>30)then if jz>15 or jz==15 then"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 10344,
+      "quote": "if jz<72 or jz==72 then if jz<70 or jz==70 then if jz<70 then Lz[cz]=Lz[yz][Z]"
+     }
+    ],
+    "note": "Binary comparison tree on opcode jz."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2080,
+      "quote": " not(not(jz==15))then else local nz nz=nil Iz=Iz-1;nz=fz[Iz]nz[21]=21 end end else if not(jz<21)then"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2346,
+      "quote": ")then if jz<30 then local nz do nz=nil end Iz=Iz-1;nz=fz[Iz]nz[21]=54 else if not(not(Lz[cz]==Lz[gz["
+     }
+    ],
+    "note": "Stub handlers store a literal opcode into the instruction (nz[21]=21, nz[21]=54) and step back to re-run it; operands plain."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2643,
+      "quote": "Pz=fz[Iz];Iz=Iz+1;kz=o[Pz[5]]Lz[Pz[17]]=kz[33][kz[2]]Pz=fz[Iz];Iz=Iz+1;Lz[Pz[17]]=Pz[42]Pz=fz[Iz];Iz=Iz+1;Lz[Pz[17]]=Bz[Tz[Pz[42]]]Pz=fz[Iz];Iz=Iz+1;nz=bz(Lz[Pz[17]](Cz(Lz,Pz[17]+1,Pz[17]+Pz[5])))iz(nz,((1^2)/1),Pz[8],Pz[17],Lz)Pz=fz[Iz];Iz=Iz+1;do Lz[Pz[17]]=Lz[Pz[5]][Tz[Pz[37][1]]]end Pz=fz[Iz];Iz"
+     }
+    ],
+    "note": "Handler runs several consecutive instructions (getupval, loadk, getglobal, call, getfield...)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2346,
+      "quote": ")then if jz<30 then local nz do nz=nil end Iz=Iz-1;nz=fz[Iz]nz[21]=54 else if not(not(Lz[cz]==Lz[gz["
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 7555,
+      "quote": "==52 then do if jz<53 then local nz nz=nil Iz=Iz-1;nz=fz[Iz]nz[21]=54 else Lz[cz]=Lz[yz][Lz[Z]]end e"
+     }
+    ],
+    "note": "Two different opcodes both store opcode 54 into the instruction (and 21 / 20 stubs appear twice: 2140/3213)."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 302,
+      "quote": "while not(not(Hz~=719))do local O O=nil O=(Hz>=423)and(843677+(y(I(0))))or 9998735 if O<9998728 then local O O=nil O=(Hz"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 698,
+      "quote": "o=E()Hz=696 for n=({...})[(3+(true and 0 or 999))],o do local O O=nil O=Y()if not(not(O==17))then local o o=nil o=P(dz(3,0,98),q,tz)tz=tz+8;_[n]=o;els"
+     }
+    ],
+    "note": "Deserializer is a while loop on state Hz (719,696,575,...) with blocks choosing the next state."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 32995,
+      "quote": "end q=b(\"4725000000002F0000000000000000010000000000000003000"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 485663,
+      "quote": "function(Q)return D[s(Q,(16/C(3,0)))]end)"
+     }
+    ],
+    "note": "Hex string undone with gsub and tonumber(x,16) via a char table; data then read with string.unpack, no key."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 479808,
+      "quote": "68747470733A2F2F6170692E69706966792E6F72673F666F726D61743D6A736F6E"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 810,
+      "quote": "o=P(dz(3,0,98),q,tz)tz=tz+8;_[n]=o;"
+     }
+    ],
+    "note": "Strings stored length-prefixed in the hex chunk, no cipher."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Auto Rob Cashout Value",
+     "Complete Nascar Quiz",
+     "Auto Collect[Daytona 500]",
+     "https://raw.githubusercontent.com/Marco8642/science/main/drivingempire",
+     "Remove Speed traps",
+     "Executor does not support some stuff",
+     "Driving Empire",
+     "Teleport To Last Race"
+    ],
+    "method": "Python: hex-decode, then parse constant section located at the end (varint count 515 = 0x83 0x04; tag 4=string with varint length, tag 17=8-byte double, tag 6=nil); parse ends exactly at end of data.",
+    "count_decoded": 418,
+    "count_total": 418,
+    "count_method": "Counted tag-4 string records in the constant section: 418 string records (392 distinct), plus 96 numbers and 1 nil = 515 declared; parse consumed all bytes. Junk-looking strings may be decoys.",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 474024,
+      "quote": "4175746F20526F6220436173686F75742056616C7565"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 810,
+      "quote": "o=P(dz(3,0,98),q,tz)tz=tz+8;_[n]=o;"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "None."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Nothing readable outside hex chunk."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "None."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Driving Empire (Roblox) auto-farm GUI: auto race, ATM robbery, fishing, auto sell, teleport/tween, anti-AFK, loads a UI library via HttpGet+loadstring, and checks for script updates.",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 474024,
+      "quote": "4175746F20526F6220436173686F75742056616C7565"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 474192,
+      "quote": "436F6D706C657465204E6173636172205175697A"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 478492,
+      "quote": "416E74692061666B2072756E6E696E67"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 476134,
+      "quote": "48747470476574"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 481998,
+      "quote": "46697265536572766572"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "No debug/getinfo/traceback or integrity values in the wrapper (hookfunction/checkcaller/getconstants occur only as hex-encoded program strings). getfenv only fetches env."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2080,
+      "quote": " not(not(jz==15))then else local nz nz=nil Iz=Iz-1;nz=fz[Iz]nz[21]=21 end end else if not(jz<21)then"
+     },
+     {
+      "file": "2463025b614a93f0.lua",
+      "offset": 2346,
+      "quote": ")then if jz<30 then local nz do nz=nil end Iz=Iz-1;nz=fz[Iz]nz[21]=54 else if not(not(Lz[cz]==Lz[gz["
+     }
+    ],
+    "note": "Stub opcodes write a fixed opcode into the instruction on first execution then re-run it."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2463025b614a93f0.lua",
+        "offset": 32995,
+        "quote": "end q=b(\"4725000000002F0000000000000000010000000000000003000"
+       },
+       {
+        "file": "2463025b614a93f0.lua",
+        "offset": 485663,
+        "quote": "function(Q)return D[s(Q,(16/C(3,0)))]end)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Plain hex encoding with no key; the decode routine is plain Lua outside the VM, nothing to brute-force.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Single stage: whole chunk (instructions and strings) is hex text undone once at load by gsub(hex,..,tonumber(x,16)); no key stage, no per-use decryption. Loader format strings are XOR-obfuscated but that hides only obfuscator strings, not program data."
+   }
+  },
+  "585448e2349f3bc2.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 8522,
+      "quote": "Pz=Rz[Uz]Uz=Uz+1;l=Pz[11]cz=Pz[8]Tz=Pz[14]jz=Pz[25]gz=Pz[41]i=Pz[24]"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 27561,
+      "quote": "if l>48 then sz[cz]=#sz[Tz]"
+     }
+    ],
+    "note": "Instruction table fetched per step; opcode in [11], operands [8],[14],[41],[25],[24]."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 8590,
+      "quote": "if l>124 or l==(124+X(k(52306,1)))then if l>186 or l==186 then"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 27411,
+      "quote": "if not(l>47)then if not(l~=46)then sz[cz]=sz[Tz]+Jz[gz]"
+     }
+    ],
+    "note": "Nested numeric comparisons on l."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 8957,
+      "quote": "else Iz[Q]=Jz[Rz]or true end else local yz Uz=Uz-1;yz=Rz[Uz]yz[11]=31 end end else if l<242 or l==24"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 13985,
+      "quote": " n[jz]=F[uz]else local yz do Uz=Uz-(1-B(d(0)));end yz=Rz[Uz]yz[11]=32 end end end end end end else i"
+     }
+    ],
+    "note": "Stub handlers store literal opcodes (yz[11]=31, yz[11]=32) and re-run; operands plain."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 12301,
+      "quote": "Pz=Rz[Uz];Uz=Uz+1;yz=D[Pz[14]]sz[Pz[8]]=yz[7][yz[28]]Pz=Rz[Uz];Uz=Uz+1;sz[Pz[8]]=Bz[Jz[Pz[25][1]]][Jz[Pz[25][2]]]Pz=Rz[Uz];Uz=Uz+1;sz[Pz[8]]=Pz[24]Pz=Rz[Uz];Uz=Uz+1;yz=D[Pz[14]]sz[Pz[8]]=yz[7][yz[28]]Pz=Rz[Uz];Uz=Uz+(1+d(0));sz[Pz[8]]=sz[Pz[14]][Jz[Pz[25][1]]]Pz=Rz[Uz];Uz=Uz+1;sz[Pz[8]]=sz[Pz[14]][J"
+     }
+    ],
+    "note": "Handler for opcode 211 inlines many consecutive instructions."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 13985,
+      "quote": " n[jz]=F[uz]else local yz do Uz=Uz-(1-B(d(0)));end yz=Rz[Uz]yz[11]=32 end end end end end end else i"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 19122,
+      "quote": "nd else if not(l~=168)then local yz Uz=Uz-1;do yz=Rz[Uz]end yz[11]=32 else local yz yz=nil end end e"
+     }
+    ],
+    "note": "Two different opcodes both store opcode 32 into the instruction."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 7697,
+      "quote": " if Jz<9728863 then break else Lz[14]=p();uz=241 Lz[8]=p();end else local Jz Jz=nil Jz=(uz>(142+Z(v(0,133062))-((not not true)and 133062 or 9345)))and 9067528 or 5929912 if Jz>((not not true)and 5929914 or 6060)then uz=(((196/196)==1)and 196 or 6034)for Jz=1,Cz()do Bz[Jz]=Qz()end F[sz]=Lz else uz=15"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 4574,
+      "quote": "if m>1326453 then local m m=(tz>591)and 1292169 or 9466120"
+     }
+    ],
+    "note": "Deserializer is a state machine on uz/tz with state numbers (196,159,601,632,...)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 35274,
+      "quote": "S=h(\"C3020D04776169740D06666F726D61740D06"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 132067,
+      "quote": "function(Q)return E[C(Q,(((16*((((2*2)%2==0)and 2 or 6494)"
+     }
+    ],
+    "note": "Uppercase hex chunk decoded by gsub/tonumber(x,16); no key."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 38305,
+      "quote": "68747470733A2F2F6C696E6B2D6875622E6E65742F36333737312F6B65792D73797374656D"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 5541,
+      "quote": "Cz=function()local m m=o(A((((((245*1)==245)and 245 or 5500)^2)/245),1,134),S,_)"
+     }
+    ],
+    "note": "Strings are plain bytes in the hex chunk."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "https://link-hub.net/63771/key-system",
+     "https://link-center.net/63771/low-tier-key",
+     "Key System",
+     "Get Key Link[3 Days]",
+     "Incorrect Key",
+     "HttpGet",
+     "https://api.ipify.org?format=json"
+    ],
+    "method": "Python: hex-decode, parse constant section at the START of the chunk (varint 323 = C3 02; tag 13=string+varint length, tag 18=8-byte double); parse of the 323 records ends at offset 3448 where protos begin.",
+    "count_decoded": 312,
+    "count_total": 312,
+    "count_method": "Counted tag-13 string records: 312 strings (290 distinct) + 11 doubles = 323 declared; all consumed.",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 38305,
+      "quote": "68747470733A2F2F6C696E6B2D6875622E6E65742F36333737312F6B65792D73797374656D"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 4951,
+      "quote": "F=(D==((3+(true and 0 or 999))-B(d(0))))and 5537374 or(D==28)and 9989430 or(D==2)and 1670302"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "None."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Nothing readable outside hex chunk."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "None."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Same key-system GUI behavior as sample 1: Key System window with key links (link-hub, link-center), key verification (Incorrect Key), HttpGet+loadstring of a UI library, ipify lookup, writefile/readfile of the key.",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 38305,
+      "quote": "68747470733A2F2F6C696E6B2D6875622E6E65742F36333737312F6B65792D73797374656D"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 40439,
+      "quote": "48747470476574"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 39011,
+      "quote": "6C6F6164737472696E67"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 39525,
+      "quote": "496E636F7272656374204B6579"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 37405,
+      "quote": "68747470733A2F2F6170692E69706966792E6F72673F666F726D61743D6A736F6E"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "No debug/tostring-of-function/hash checks; only constant opaque predicates."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 8957,
+      "quote": "else Iz[Q]=Jz[Rz]or true end else local yz Uz=Uz-1;yz=Rz[Uz]yz[11]=31 end end else if l<242 or l==24"
+     },
+     {
+      "file": "585448e2349f3bc2.lua",
+      "offset": 13985,
+      "quote": " n[jz]=F[uz]else local yz do Uz=Uz-(1-B(d(0)));end yz=Rz[Uz]yz[11]=32 end end end end end end else i"
+     }
+    ],
+    "note": "Stub writes literal opcode then re-runs."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "585448e2349f3bc2.lua",
+        "offset": 35274,
+        "quote": "S=h(\"C3020D04776169740D06666F726D61740D06"
+       },
+       {
+        "file": "585448e2349f3bc2.lua",
+        "offset": 132067,
+        "quote": "function(Q)return E[C(Q,(((16*((((2*2)%2==0)and 2 or 6494)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Plain hex encoding with no key; the decode routine is plain Lua outside the VM, nothing to brute-force.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Single stage: whole chunk (instructions and strings) is hex text undone once at load by gsub(hex,..,tonumber(x,16)); no key stage, no per-use decryption. Loader format strings are XOR-obfuscated but that hides only obfuscator strings, not program data."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "1880e74020614c70.lua",
+     "offset": 93663,
+     "quote": "120B666A3938336A6633396A77"
+    },
+    {
+     "file": "585448e2349f3bc2.lua",
+     "offset": 35283,
+     "quote": "0D0477616974"
+    },
+    {
+     "file": "1880e74020614c70.lua",
+     "offset": 104399,
+     "quote": "w=(_==18)and 5074029 or(_==((6*t(0))/Q(2,0)))and 8801890 or(_==17)and 1384386"
+    },
+    {
+     "file": "585448e2349f3bc2.lua",
+     "offset": 4951,
+     "quote": "F=(D==((3+(true and 0 or 999))-B(d(0))))and 5537374 or(D==28)and 9989430 or(D==2)and 1670302"
+    },
+    {
+     "file": "2463025b614a93f0.lua",
+     "offset": 773,
+     "quote": "if not(not(O==17))then local o o=nil o=P(dz(3,0,98),q,tz)tz=tz+8;_[n]=o;elseif not(not(O==34))then"
+    }
+   ],
+   "note": "Constant type tags differ (string 18 / 13 / 4; number 17 / 18 / 17; true 29 / ? / 34), and the section order differs: sample 3 puts constants first (count C302 then tag 0D strings), samples 1 and 2 put protos first and constants last. A decoder for one file mis-parses the others."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [
+    {
+     "file": "1880e74020614c70.lua",
+     "offset": 112417,
+     "quote": "if Uz>16 then Gz[G]=#Gz[Iz]"
+    },
+    {
+     "file": "585448e2349f3bc2.lua",
+     "offset": 27561,
+     "quote": "if l>48 then sz[cz]=#sz[Tz]"
+    },
+    {
+     "file": "1880e74020614c70.lua",
+     "offset": 105097,
+     "quote": "Rz=fz[Bz]Bz=Bz+1;Iz=Rz[13]Uz=Rz[36]G=Rz[42]jz=Rz[29]L=Rz[10]Tz=Rz[11]"
+    },
+    {
+     "file": "585448e2349f3bc2.lua",
+     "offset": 8522,
+     "quote": "Pz=Rz[Uz]Uz=Uz+1;l=Pz[11]cz=Pz[8]Tz=Pz[14]jz=Pz[25]gz=Pz[41]i=Pz[24]"
+    }
+   ],
+   "note": "Reviewer: changed from true to false: the same handler reads its operands the same way; only the field numbers of the instruction record are reassigned (renamed fields), the rule applied to every group. Agent's note: LEN handler reads A/B from fields [42]/[13] in sample 1 and [8]/[14] in sample 3 ([17]/[5] in sample 2); opcode is field [36]/[11]/[21]. Field keys are re-assigned per sample, so a devirtualizer keyed to one set reads the wrong fields."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "1880e74020614c70.lua",
+     "offset": 112417,
+     "quote": "if Uz>16 then Gz[G]=#Gz[Iz]"
+    },
+    {
+     "file": "585448e2349f3bc2.lua",
+     "offset": 27561,
+     "quote": "if l>48 then sz[cz]=#sz[Tz]"
+    },
+    {
+     "file": "2463025b614a93f0.lua",
+     "offset": 10469,
+     "quote": "if jz>71 then Lz[cz]=false else Lz[cz]=#Lz[yz]end"
+    }
+   ],
+   "note": "LEN is reached at opcode ~17 in sample 1, 49 in sample 3 and 71 in sample 2 (nearest comparisons Uz>16, l>48, jz>71)."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "loader string-table XOR key (format strings like \">B\")",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "1880e74020614c70.lua",
+       "offset": 104084,
+       "quote": "q=function()local l l=Cz(zz(237,1,28),Gz,F)F=F+1;return l;end"
+      },
+      {
+       "file": "585448e2349f3bc2.lua",
+       "offset": 5541,
+       "quote": "Cz=function()local m m=o(A((((((245*1)==245)and 245 or 5500)^2)/245),1,134),S,_)"
+      }
+     ]
+    }
+   ],
+   "note": "The only keyed step is XOR of the obfuscator's own loader strings (string.unpack formats, patterns) from the trailing byte table; offset and key differ per call/sample. Bytecode and program strings have no key (hex only)."
+  }
+ }
+}

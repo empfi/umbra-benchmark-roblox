@@ -1,0 +1,883 @@
+{
+ "group": "luraph151",
+ "samples": {
+  "2153b779fa7a87f2.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.layer.lua",
+      "offset": 39418,
+      "quote": "while true do local T=a[Z];if T<65 then if T>=32 then if T<48 then"
+     },
+     {
+      "file": "2153b779fa7a87f2.layer.lua",
+      "offset": 39541,
+      "quote": "r[z[Z]]=k[K[Z]];else k[K[Z]](k[z[Z]],X[Z]);end;"
+     }
+    ],
+    "note": "File is a loader: base85 + LZMA decompress two blobs; one becomes a Lua chunk (97 KB) via loadstring, the other (194750 bytes) is handed to it as data. Statically decompressed chunk is the same bytecode VM as samples 2/3 (state-function loader, opcode ladders, instruction arrays); that inner text is not in the file so quotes show only the wrapper.",
+    "reviewer": "Reviewer: evidence moved to the unpacked layer 2153b779fa7a87f2.layer.lua (umbra/layers.py, sha256 90274fbe6cc43bb4, the chunk verified in the earlier review); answer unchanged."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.layer.lua",
+      "offset": 34370,
+      "quote": "while true do local rt=K[Z];if rt<31 then if rt>=15 then if rt>=23 then if rt>=27 then"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/else ladder inside several while-true loops (one per opcode family, selected by a numeric id); the state-function table is the loader, not the executor.",
+    "reviewer": "Reviewer: evidence moved to the unpacked layer 2153b779fa7a87f2.layer.lua (umbra/layers.py, sha256 90274fbe6cc43bb4, the chunk verified in the earlier review); answer unchanged."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275396,
+      "quote": "N,Q,O=H[1],z(P,m,97174),z(P,I,194767);Q=d(Q);local P,z=D(n,Q,\"Luraph\",nil);if P then u,H,q,M,m,I=13,N,z,O,z,T;else u,H,q"
+     }
+    ],
+    "note": "A block-decrypt opcode derives a key from its own (encrypted) operand mixed with a per-function seed, runs an xorshift keystream and XORs the operand arrays of the following instructions; keys come from data/seed, not literal results."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.layer.lua",
+      "offset": 83768,
+      "quote": "N[l[H]]=r[K[H]];N[l[H+1]]=z[H+1];N[l[H+2]]=z[H+2];U=l[H+3];A,h,d=N[U],N[U+1],N[U+2];N[U]=A(h,d);N[l[H+4]]=N[z[H+4]];H+=4;"
+     }
+    ],
+    "note": "Reviewer: changed from false. The interpreter is packed (base85 + LZMA); in the stage-2 chunk decoded from this file (sha256 90274fbe6cc43bb4...) one handler runs N[l[H]]=r[K[H]];N[l[H+1]]=z[H+1];N[l[H+2]]=z[H+2];...;N[l[H+4]]=N[z[H+4]];H+=4, five operations. The inner text cannot be quoted from the file, so the quote is the wrapper that loads it, as for the other stage-2 answers. Not provable from the file text (inner chunk is compressed); inner chunk showed only 3-op closures.",
+    "reviewer": "Reviewer: evidence moved to the unpacked layer 2153b779fa7a87f2.layer.lua (umbra/layers.py, sha256 90274fbe6cc43bb4, the chunk verified in the earlier review); answer unchanged."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275396,
+      "quote": "N,Q,O=H[1],z(P,m,97174),z(P,I,194767);Q=d(Q);local P,z=D(n,Q,\"Luraph\",nil);if P then u,H,q,M,m,I=13,N,z,O,z,T;else u,H,q"
+     }
+    ],
+    "note": "The same modulo operation exists in several separate interpreter loops under different opcode numbers/operand arrays."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 274474,
+      "quote": "u=function(P)local F,s,N,z,d,D,n,T,y,L,p,R,G,E,W,t,K,u,H,q,M,m,I,a,e,Z,_,B,o,c=P[79],P[60],P[98],P.h,P[89],P[100],P[115],P[54],P.x,P[29],P[88],P.H,P.d,P[87],P[74],P.z,P[33],12;while true do local h;if"
+     }
+    ],
+    "note": "Deserializer is a table of state functions each returning the next state number plus updated locals, driven by a state ladder (varint reader split into blocks)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275068,
+      "quote": "u,a,_,B,o,c=8,b,j,O,(Q-41)*85,41;else local Q,O,b=H[3],H[5],H[4];local j,J=Q+O,O"
+     },
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 276517,
+      "quote": "h=function(P,F,s)local N=P[122](445514564,0);N=P:G(N+262893367);local z,d,D,n,T,y,L,p,R,G,E,W,t,K,u,H=4,6,64,4,14,4,16,3"
+     }
+    ],
+    "note": "Text layer: sub 4-char header, gsub 10 chars to 5-char runs, base85 (offset 41); then LZMA (range coder, lc=3 lp=0 pb=0); inside, a keyed (LCG/xor) stream cipher and varint loader."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275396,
+      "quote": "N,Q,O=H[1],z(P,m,97174),z(P,I,194767);Q=d(Q);local P,z=D(n,Q,\"Luraph\",nil);if P then u,H,q,M,m,I=13,N,z,O,z,T;else u,H,q"
+     }
+    ],
+    "note": "String opcode XORs a stored offset with a static constant, reads a varint length, XORs the string bytes in the buffer with a per-string key (operand-derived), then rewrites itself; strings stay encrypted until executed."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Implemented base85 + gsub table + LZMA in Python and recovered the 97 KB Lua chunk and 194750-byte data buffer, but the data is still encrypted by an in-band keyed stream plus per-string xor inside the flattened loader; I could not statically follow that state machine to plaintext constants.",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275716,
+      "quote": "local N,z=L(p(y,5),R,G),{};local d=E(N);"
+     },
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275068,
+      "quote": "u,a,_,B,o,c=8,b,j,O,(Q-41)*85,41;else local Q,O,b=H[3],H[5],H[4];local j,J=Q+O,O"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions (game calls/messages) found; only Luraph runtime."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only library imports (Rect.new, UDim.new, Color3.new, buffer/bit32 aliases) and random names; no program strings or Roblox service names in the clear."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only the error-message formatter ('LPH:' prefix, line-number match on an error string) which is message formatting, not a check."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator machinery was established (base85 text layer, keyed stream, varint loader, xorshift block decryptor); program strings/actions stayed encrypted.",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275396,
+      "quote": "N,Q,O=H[1],z(P,m,97174),z(P,I,194767);Q=d(Q);local P,z=D(n,Q,\"Luraph\",nil);if P then u,H,q,M,m,I=13,N,z,O,z,T;else u,H,q"
+     },
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 276154,
+      "quote": "I(q,\"Luraph Decompression Error: \"..K(m)..\" (does your environment support load/loadstring?)\");u,q=15,m(M);end;elseif u<"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 276154,
+      "quote": "I(q,\"Luraph Decompression Error: \"..K(m)..\" (does your environment support load/loadstring?)\");u,q=15,m(M);end;elseif u<"
+     }
+    ],
+    "note": "Searched debug/getinfo/traceback, tostring of functions, hooks, type/pcall identity tests, length/hash of code: none. Keys are static literals per function (seed constants), not integrity values."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "2153b779fa7a87f2.lua",
+      "offset": 275396,
+      "quote": "N,Q,O=H[1],z(P,m,97174),z(P,I,194767);Q=d(Q);local P,z=D(n,Q,\"Luraph\",nil);if P then u,H,q,M,m,I=13,N,z,O,z,T;else u,H,q"
+     }
+    ],
+    "note": "String/block-decrypt opcodes decrypt in place and overwrite their own opcode/operand slots once with fixed values, then stay plain; no re-encryption observed."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2153b779fa7a87f2.lua",
+        "offset": 275068,
+        "quote": "u,a,_,B,o,c=8,b,j,O,(Q-41)*85,41;else local Q,O,b=H[3],H[5],H[4]"
+       },
+       {
+        "file": "2153b779fa7a87f2.lua",
+        "offset": 276338,
+        "quote": "local P=I%256;local F=(I-P)/256;local s=F%256;F=(F-s)/256;local N=F%256;F=(F-N)/256;u,I,Z,_,B,o=5,s,N,F,(P-41)*85,41;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding, nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "2153b779fa7a87f2.lua",
+        "offset": 277047,
+        "quote": "B=a<=16777215;if B then a*=256;local Z=m*256;M+=1;m=Z+N(F,M-1);end;end;return _;end;"
+       },
+       {
+        "file": "2153b779fa7a87f2.lua",
+        "offset": 276154,
+        "quote": "I(q,\"Luraph Decompression Error: \"..K(m)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding, nothing to guess.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Only the two text layers (gsub/LZ-dictionary + base85 offset 41, then LZMA) are quotable in this file. The VM, the data stream cipher, the block decryptor and the per-string xor sit inside the compressed Lua chunk loaded with load(...,'Luraph'), so they are not listed here."
+   }
+  },
+  "390ea6acb88b8f9f.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 32510,
+      "quote": "while true do local h=k[I];if h>=49 then if h<73 then if h>=61 then if h>=67 then if h>=70 then if h<71 then m,H,M=s[I],{...},L[I];i(H,1,m-1,M,e);e[M+"
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 33618,
+      "quote": "e[O[I]]=e[L[I]]%s[I];else e[L["
+     }
+    ],
+    "note": "Instruction arrays (opcode k[I], operand arrays O/L/s) indexed by pc I; handlers like e[O[I]]=e[L[I]]%s[I] take register numbers from decoded operand arrays."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 32510,
+      "quote": "while true do local h=k[I];if h>=49 then if h<73 then if h>=61 then if h>=67 then if h>=70 then if h<71 then m,H,M=s[I],{...},L[I];i(H,1,m-1,M,e);e[M+"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/else ladder inside several while-true loops (one per opcode family, selected by a numeric id); the state-function table is the loader, not the executor."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 41204,
+      "quote": "H,m=L[K],O[K]+1;for T=1,s[K],1 do H=P(Q(H,(w(H,13))),536870911);H=Q(H,(U(H,13)));H=P(Q(H,(w(H,14))),536870911);L[m]=Q(L[m],(P(U(H,0),127)));s[m]=Q(s[m],(P(U(H,7),127)));O[m]=Q(O[m],(P(U(H,14),127)));k[m]=Q(k[m],(P(U(H,21),127)));m=m+1;end;k[K]=50;end;end;else if v>=91 then if v~=92 then m,H,M=s[K],O"
+     }
+    ],
+    "note": "A block-decrypt opcode derives a key from its own (encrypted) operand mixed with a per-function seed, runs an xorshift keystream and XORs the operand arrays of the following instructions; keys come from data/seed, not literal results."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 66997,
+      "quote": "return function()local R=0;while true do local k=R<=0;if k then local k,v=true;F[6][F[5]]=k;local F,F=Y[6][Y[5]][nil];d[6][d[5]](425861601,4);local F,Y=411495206;L[6][L[5]]=F;O[6][O[5]]();R=1;else return;end;end;end;end;end,[8]=tostring,x=function(R,F,Y,d,L,O,"
+     }
+    ],
+    "note": "Reviewer: changed from true. The quoted code is a compiled closure outside the interpreter loop, not a VM handler; no handler in this file indexes past pc+1 (the +3 indexes are table offsets). A compiled closure runs 5 program operations in a row (set reg true, index nil, call, load const, call)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 33618,
+      "quote": "e[O[I]]=e[L[I]]%s[I];"
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 41702,
+      "quote": "e[s[I]]=e[O[I]]%Y[I];"
+     }
+    ],
+    "note": "The same modulo operation exists in several separate interpreter loops under different opcode numbers/operand arrays."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 3001,
+      "quote": "do F,L=k<=14;if F then if k<=6 then if k<=2 then if k<=0 then local F,m,z=v[1],v[3],v[4];local x,a=F+m,m<=0;F,m=x>=z,x<="
+     }
+    ],
+    "note": "Deserializer is a table of state functions each returning the next state number plus updated locals, driven by a state ladder (varint reader split into blocks)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 5704,
+      "quote": "local s=O%256;local r=(O-s)/256;local G=r%256;r=(r-G)/256;local N=r%256;return 14,G,K,N,(r-N)/256,(s-33)*7225,33;elseif L<=8 then "
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 4455,
+      "quote": "L=(N*K+B)%256;R[60](M,G,(R[43](R[53](s,r+G),c,L)));k,K="
+     }
+    ],
+    "note": "gsub run-table + base85 (offset 33) then an LCG-keyed XOR stream ((N*K+B)%256 with params read from the stream), then 7-bit varint records."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 41850,
+      "quote": "local Rq=Q(h[K],535359694);h[K]=Rq;h"
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 283445,
+      "quote": "y[s]=99;O[X]=144;d[v]=228;L[Y]=3;"
+     }
+    ],
+    "note": "String opcode XORs a stored offset with a static constant, reads a varint length, XORs the string bytes in the buffer with a per-string key (operand-derived), then rewrites itself; strings stay encrypted until executed."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Located the loader (gsub table kH + base85 offset 33 + LCG xor stream with in-band params + varint reader + per-string xor 535359694 and operand-derived key*16843009). The state-machine loader reads its xor parameters inside the flattened states and I could not reimplement it faithfully in the budget; my guessed base85 variant gave high-entropy bytes.",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 4455,
+      "quote": "L=(N*K+B)%256;R[60](M,G,(R[43](R[53](s,r+G),c,L)));k,K="
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 41850,
+      "quote": "local Rq=Q(h[K],535359694);h[K]=Rq;h"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions (game calls/messages) found; only Luraph runtime."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only library imports (Rect.new, UDim.new, Color3.new, buffer/bit32 aliases) and random names; no program strings or Roblox service names in the clear."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only the error-message formatter ('LPH:' prefix, line-number match on an error string) which is message formatting, not a check."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator machinery was established (base85 text layer, keyed stream, varint loader, xorshift block decryptor); program strings/actions stayed encrypted.",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 32510,
+      "quote": "while true do local h=k[I];if h>=49 then if h<73 then if h>=61 then if h>=67 then if h>=70 then if h<71 then m,H,M=s[I],{...},L[I];i(H,1,m-1,M,e);e[M+"
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 33618,
+      "quote": "e[O[I]]=e[L[I]]%s[I];else e[L["
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 32370,
+      "quote": "local B,M,E=3273629124;local J,C,m,z,x,a,W=2553660663;local "
+     }
+    ],
+    "note": "Searched debug/getinfo/traceback, tostring of functions, hooks, type/pcall identity tests, length/hash of code: none. Keys are static literals per function (seed constants), not integrity values."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 283445,
+      "quote": "y[s]=99;O[X]=144;d[v]=228;L[Y]=3;"
+     },
+     {
+      "file": "390ea6acb88b8f9f.lua",
+      "offset": 41443,
+      "quote": "k[K]=50;"
+     }
+    ],
+    "note": "String/block-decrypt opcodes decrypt in place and overwrite their own opcode/operand slots once with fixed values, then stay plain; no re-encryption observed."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 5704,
+        "quote": "local s=O%256;local r=(O-s)/256;local G=r%256;r=(r-G)/256;local N=r%256;return 14,G,K,N,(r-N)/256,(s-33)*7225,33;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding, nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 4455,
+        "quote": "L=(N*K+B)%256;R[60](M,G,(R[43](R[53](s,r+G),c,L)));k,K=0,L;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 24,
+      "bruteforce": true,
+      "bruteforce_how": "LCG multiplier/increment/seed are read from the data stream itself (readable once the text layer is undone); even guessed, 2^24 candidates are checkable against the varint record structure.",
+      "key_evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 4455,
+        "quote": "L=(N*K+B)%256;R[60](M,G,(R[43](R[53](s,r+G),c,L)));k,K=0,L;"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 41220,
+        "quote": "for T=1,s[K],1 do H=P(Q(H,(w(H,13))),536870911);H=Q(H,(U(H,13)));H=P(Q(H,(w(H,14))),536870911);L[m]=Q(L[m],(P(U(H,0),127)));s[m]=Q(s[m],(P(U(H,7),127)));O[m]=Q(O[m],(P(U(H,14),127)));k[m]=Q(k[m],(P(U(H,21),127)));m=m+1;end;k[K]=50;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 29,
+      "bruteforce": true,
+      "bruteforce_how": "Key is a 29-bit xorshift state seeded from the instruction's own operand and a per-function seed, both stored in the file; 2^29 seeds are checkable against the valid opcode range.",
+      "key_evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 44115,
+        "quote": "H,m=(Q(s[I],(P(Q(B,(P(U(B,29),7))),536870911)))),L[I]+1;"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 42207,
+        "quote": "K,Rq=T*16843009,Yq+Fq;local dq=Rq-Fq%4;for Fq=Yq,dq-1,4 do t(h,Fq,(Q(_(h,Fq),K)));end;for K=dq,Rq-1,1 do S(h,K,(Q(n(h,K),T)));end;s[I]=141;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "One key byte per string (taken from an operand); 256 candidates, the right one gives printable text or a known global name.",
+      "key_evidence": [
+       {
+        "file": "390ea6acb88b8f9f.lua",
+        "offset": 41823,
+        "quote": "local K,T,h=s[I],L[I],y[5];local Rq=Q(h[K],535359694);"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: gsub run table + base85 (offset 33). Stage 2: LCG byte keystream (params read from the stream) XORed over the data buffer once at load. Stage 3: xorshift keystream seeded by the instruction's own operand, XORs operand arrays of the following instructions, then the opcode is overwritten (k[K]=50): first_use. Stage 4: per-string key byte (operand) *16843009 XORed over the string bytes (word-wise then byte-wise), then the handler opcode is overwritten: one repeated byte per string = fixed_key, first_use. The offset XOR 535359694 only hides a position, not data."
+   }
+  },
+  "5e5dcf27e9390a08.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 266427,
+      "quote": "local h=U[u];local Nr=h<11;if Nr then local Nr=h>=5;"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 282332,
+      "quote": "s[U[T]]=s[Q[T]]%X[T];"
+     }
+    ],
+    "note": "Opcode array U[u], operand arrays N/Q/o, registers S; handlers like S[Q[u]]=S[N[u]]+n[u] read operands from arrays."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 266427,
+      "quote": "local h=U[u];local Nr=h<11;if Nr then local Nr=h>=5;"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/else ladder inside several while-true loops (one per opcode family, selected by a numeric id); the state-function table is the loader, not the executor."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 266845,
+      "quote": "t,K=N[u]+1,J(Q[u],(T(J(x,(T(l(x,29),7))),536870911)));local v="
+     }
+    ],
+    "note": "A block-decrypt opcode derives a key from its own (encrypted) operand mixed with a per-function seed, runs an xorshift keystream and XORs the operand arrays of the following instructions; keys come from data/seed, not literal results."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 10011,
+      "quote": "b[4][b[6]]=b[4][b[6]]-b[4][b[6]]%2+1"
+     }
+    ],
+    "note": "Only a 3-statement state-update closure was found (set low bit + two LCG updates), below the 4-operation bar."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 282332,
+      "quote": "s[U[T]]=s[Q[T]]%X[T];"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 298168,
+      "quote": "s[N[T]]=s[U[T]]%o[T];"
+     }
+    ],
+    "note": "The same modulo operation exists in several separate interpreter loops under different opcode numbers/operand arrays."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 264271,
+      "quote": "S9=function(q,b,N,Q,P,F,X,U,o,L,i,S)if X<=33 then if"
+     }
+    ],
+    "note": "Deserializer is a table of state functions each returning the next state number plus updated locals, driven by a state ladder (varint reader split into blocks)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 264459,
+      "quote": "local n=N%256;local y=(N-n)/256;local m=y%256;y=(y-m)/256;local O=y%256;return 22,b,o,m,F,L,O,(y-O)/256,(n-41)*7225,41;elseif X<=3"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 2843,
+      "quote": "local i=(P*N+L)%256;q[122](U,F,(q[118](o,q[89](b,F+Q),i)));r"
+     }
+    ],
+    "note": "gsub run-table (A9) + base85 (offset 41, different digit order from sample 2) then LCG-keyed XOR stream and varint records."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 267918,
+      "quote": "local Nr=J(H[y],472900784);H[y]=Nr;y"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 268417,
+      "quote": "N[u]=53;Q[y]=2;o[Fr]=52;U[Pr]=8;e"
+     }
+    ],
+    "note": "String opcode XORs a stored offset with a static constant, reads a varint length, XORs the string bytes in the buffer with a per-string key (operand-derived), then rewrites itself; strings stay encrypted until executed."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Same loader family as sample 2 (gsub table A9, base85 offset 41, LCG xor stream, per-string xor 472900784 with operand-derived key); state-machine loader keeps its stream parameters in flattened states and I could not reproduce it to plaintext constants.",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 2843,
+      "quote": "local i=(P*N+L)%256;q[122](U,F,(q[118](o,q[89](b,F+Q),i)));r"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 267918,
+      "quote": "local Nr=J(H[y],472900784);H[y]=Nr;y"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions (game calls/messages) found; only Luraph runtime."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only library imports (Rect.new, UDim.new, Color3.new, buffer/bit32 aliases) and random names; no program strings or Roblox service names in the clear."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only the error-message formatter ('LPH:' prefix, line-number match on an error string) which is message formatting, not a check."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator machinery was established (base85 text layer, keyed stream, varint loader, xorshift block decryptor); program strings/actions stayed encrypted.",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 266427,
+      "quote": "local h=U[u];local Nr=h<11;if Nr then local Nr=h>=5;"
+     },
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 282332,
+      "quote": "s[U[T]]=s[Q[T]]%X[T];"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 266207,
+      "quote": "local _,u,V,x,f=1330857058,S,y,4198594322,T;l"
+     }
+    ],
+    "note": "Searched debug/getinfo/traceback, tostring of functions, hooks, type/pcall identity tests, length/hash of code: none. Keys are static literals per function (seed constants), not integrity values."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "5e5dcf27e9390a08.lua",
+      "offset": 268417,
+      "quote": "N[u]=53;Q[y]=2;o[Fr]=52;U[Pr]=8;e"
+     }
+    ],
+    "note": "String/block-decrypt opcodes decrypt in place and overwrite their own opcode/operand slots once with fixed values, then stay plain; no re-encryption observed."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 264459,
+        "quote": "local n=N%256;local y=(N-n)/256;local m=y%256;y=(y-m)/256;local O=y%256;return 22,b,o,m,F,L,O,(y-O)/256,(n-41)*7225,41;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding, nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 2843,
+        "quote": "local i=(P*N+L)%256;q[122](U,F,(q[118](o,q[89](b,F+Q),i)));"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 24,
+      "bruteforce": true,
+      "bruteforce_how": "LCG parameters are read from the data stream itself; even guessed, 2^24 candidates are checkable against the varint record structure.",
+      "key_evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 2843,
+        "quote": "local i=(P*N+L)%256;q[122](U,F,(q[118](o,q[89](b,F+Q),i)));"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 266909,
+        "quote": "for H=1,o[v],1 do K=T(J(K,(c(K,13))),536870911);K=J(K,(l(K,13)));K=T(J(K,(c(K,14))),536870911);N[t]=J(N[t],(T(l(K,0),127)));Q[t]=J(Q[t],(T(l(K,7),127)));"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 29,
+      "bruteforce": true,
+      "bruteforce_how": "29-bit xorshift state seeded from the instruction's own operand and a per-function seed, both stored in the file; 2^29 seeds are checkable against the valid opcode range.",
+      "key_evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 266845,
+        "quote": "t,K=N[u]+1,J(Q[u],(T(J(x,(T(l(x,29),7))),536870911)));"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 268271,
+        "quote": "H,Nr=v*16843009,Pr+Qr;local Fr=Nr-Qr%4;for Qr=Pr,Fr-1,4 do B(y,Qr,(J(qr(y,Qr),H)));end;for H=Fr,Nr-1,1 do br(y,H,(J(A(y,H),v)));end;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "One key byte per string (taken from an operand); 256 candidates, the right one gives printable text or a known global name.",
+      "key_evidence": [
+       {
+        "file": "5e5dcf27e9390a08.lua",
+        "offset": 268271,
+        "quote": "H,Nr=v*16843009,Pr+Qr;local Fr=Nr-Qr%4;"
+       }
+      ]
+     }
+    ],
+    "note": "Same four stages as sample 2 (gsub run table + base85 offset 41 with another digit order, LCG byte xor stream at load, xorshift block decryptor, per-string repeated-byte xor); key schedule structure identical, constants differ."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "390ea6acb88b8f9f.lua",
+     "offset": 5704,
+     "quote": "local s=O%256;local r=(O-s)/256;local G=r%256;r=(r-G)/256;local N=r%256;return 14,G,K,N,(r-N)/256,(s-33)*7225,33;elseif L<=8 then "
+    },
+    {
+     "file": "5e5dcf27e9390a08.lua",
+     "offset": 264459,
+     "quote": "local n=N%256;local y=(N-n)/256;local m=y%256;y=(y-m)/256;local O=y%256;return 22,b,o,m,F,L,O,(y-O)/256,(n-41)*7225,41;elseif X<=3"
+    },
+    {
+     "file": "2153b779fa7a87f2.lua",
+     "offset": 275068,
+     "quote": "u,a,_,B,o,c=8,b,j,O,(Q-41)*85,41;else local Q,O,b=H[3],H[5],H[4];local j,J=Q+O,O"
+    }
+   ],
+   "note": "Base85 digit offset is 33 in sample 2 but 41 in sample 3 (and sample 1), and digit weights are ordered differently; sample 1 adds an LZMA layer. A decoder for one fails on the other."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [
+    {
+     "file": "390ea6acb88b8f9f.lua",
+     "offset": 33618,
+     "quote": "e[O[I]]=e[L[I]]%s[I];"
+    },
+    {
+     "file": "5e5dcf27e9390a08.lua",
+     "offset": 282332,
+     "quote": "s[U[T]]=s[Q[T]]%X[T];"
+    }
+   ],
+   "note": "Same three-array operand scheme with varint fields; only array names differ. Could not show different packing between samples."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "390ea6acb88b8f9f.lua",
+     "offset": 33590,
+     "quote": "if h>=62 then if h~=63 then e[O[I]]=e[L[I]]%s[I];else "
+    },
+    {
+     "file": "5e5dcf27e9390a08.lua",
+     "offset": 282305,
+     "quote": "if B<23 then if B==22 then s[U[T]]=s[Q[T]]%X[T];else s"
+    }
+   ],
+   "note": "Modulo handler is opcode 62 in sample 2's first loop and opcode 22 in sample 3's first loop (families/ranges differ)."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "per-string offset xor constant",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "390ea6acb88b8f9f.lua",
+       "offset": 41850,
+       "quote": "local Rq=Q(h[K],535359694);h[K]=Rq;h"
+      },
+      {
+       "file": "5e5dcf27e9390a08.lua",
+       "offset": 267918,
+       "quote": "local Nr=J(H[y],472900784);H[y]=Nr;y"
+      }
+     ]
+    },
+    {
+     "stage": "per-function xorshift seed literals",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "390ea6acb88b8f9f.lua",
+       "offset": 32370,
+       "quote": "local B,M,E=3273629124;local J,C,m,z,x,a,W=2553660663;local "
+      },
+      {
+       "file": "5e5dcf27e9390a08.lua",
+       "offset": 266207,
+       "quote": "local _,u,V,x,f=1330857058,S,y,4198594322,T;l"
+      }
+     ]
+    },
+    {
+     "stage": "byte stream LCG xor (params read in-band)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "390ea6acb88b8f9f.lua",
+       "offset": 4455,
+       "quote": "L=(N*K+B)%256;R[60](M,G,(R[43](R[53](s,r+G),c,L)));k,K="
+      },
+      {
+       "file": "5e5dcf27e9390a08.lua",
+       "offset": 2843,
+       "quote": "local i=(P*N+L)%256;q[122](U,F,(q[118](o,q[89](b,F+Q),i)));r"
+      }
+     ]
+    }
+   ],
+   "note": "Constants differ per sample; LCG parameters come from the data so likely differ too (not verified)."
+  }
+ }
+}

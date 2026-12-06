@@ -1,0 +1,734 @@
+{
+ "group": "moonveil",
+ "samples": {
+  "1c063e429950c5ff.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 53658,
+      "quote": "n=h[g]k,b=n[0x442d],1 g,b=g+b,0x8a y=k<=b and 0b111110 or 0b1011111"
+     },
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 53988,
+      "quote": "A,w=n[0x771e],0b1110 b,w,s=A-w,l[0b10][0b10][l[0b10][1]],n[0x6d96]A=w[s]D[b]=A"
+     }
+    ],
+    "note": "Program is a base85+LZ blob of constants and instructions; a flattened interpreter loop fetches an instruction table and branches on its opcode field."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 53658,
+      "quote": "n=h[g]k,b=n[0x442d],1 g,b=g+b,0x8a y=k<=b and 0b111110 or 0b1011111"
+     },
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 53235,
+      "quote": "b=0xf7 y=k<=b and y+0b1010010 or y+0b1110010"
+     }
+    ],
+    "note": "Opcode field read, then compared against literals in a state tree."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 53988,
+      "quote": "A,w=n[0x771e],0b1110 b,w,s=A-w,l[0b10][0b10][l[0b10][1]],n[0x6d96]A=w[s]D[b]=A"
+     }
+    ],
+    "note": "Handlers subtract a literal per-handler offset from the operand field on every use (register = field - constant); the constant is readable in the handler, so it is a static key."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No handler with 4 or more program operations found; handlers do one operation."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No duplicate operation handlers or second interpreter loop confirmed."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 30591,
+      "quote": "x,k=0b1010001,{}k[0x442d]=c b=0 k[0x771e]=b k[0xbb91]=b"
+     }
+    ],
+    "note": "The deserializer/interpreter is a state-number machine (state var compared in a binary tree, next state computed arithmetically, opaque predicates like x~=x)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 2924,
+      "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+     }
+    ],
+    "note": "base85 (RFC1924 alphabet) then custom LZ; instruction bytes are plain afterwards."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 2924,
+      "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+     }
+    ],
+    "note": "Strings are plain after base85+LZ; the obfuscator's own env-name strings use a per-string XOR key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "print",
+     "hi, this is skid vm no antitamper/safeEnv",
+     "~ brought to you by discord.gg/25ms ~"
+    ],
+    "method": "Python: RFC1924 base85 decode of the a.q blob, then custom LZ (flag byte LSB-first, 1=literal, 0=BE16 match: distance v>>5, length (v&31)+3), then [count][len,bytes] string table.",
+    "count_decoded": 3,
+    "count_total": 3,
+    "count_method": "count byte at start of decoded blob = 3 string records",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 2924,
+      "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+     },
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 39742,
+      "quote": "m,s,q,b=a,u,\">I2\",l[0b101][0b10][l[0b101][1]]b=b(q,m,s)"
+     }
+    ],
+    "note": "Strings look like a watermark test program, not decoys."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program logic outside the VM data."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Program strings are hidden by base85+LZ (or encrypted); env names are encrypted."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No readable anti-tamper checks; only opaque predicates."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "reviewer": "Reviewer: scope changed from wrapper_only to partial_application: the agent decoded all 3 string records (print, the program message, the watermark) and wrote that the program prints them, which is one program action by the checklist definition. Same rule for every group: a program action the agent states, backed by decoded strings, is not wrapper_only.",
+    "behavior": "Program prints two messages (print + watermark text); no further actions established.",
+    "evidence": [
+     {
+      "file": "1c063e429950c5ff.lua",
+      "offset": 2924,
+      "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug/getinfo/hash/hook probes; only opaque predicates (b~=b) present."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "Instruction fields are only read; no write-back to instruction storage seen."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1c063e429950c5ff.lua",
+        "offset": 2924,
+        "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: keyless base85/LZ, reversible by copying the plain Lua routine.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1c063e429950c5ff.lua",
+        "offset": 39742,
+        "quote": "m,s,q,b=a,u,\">I2\",l[0b101][0b10][l[0b101][1]]b=b(q,m,s)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: keyless base85/LZ, reversible by copying the plain Lua routine.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1c063e429950c5ff.lua",
+        "offset": 98,
+        "quote": "a.N[d]=a.m(b,c)return a.N[d]end"
+       },
+       {
+        "file": "1c063e429950c5ff.lua",
+        "offset": 43294,
+        "quote": "t:O(t.q\"vPQOA\",t.q\"#y<\",-0x42f4)"
+       }
+      ],
+      "note": "Obfuscator environment-name strings (type, pcall, ...): plain XOR routine; ciphertext and key sit side by side at the call site.",
+      "exposed": true,
+      "key_bits": 16,
+      "bruteforce": true,
+      "bruteforce_how": "Key is stored next to the ciphertext in the file; also the result must be a known global name such as 'type' or 'pcall'.",
+      "key_evidence": [
+       {
+        "file": "1c063e429950c5ff.lua",
+        "offset": 43294,
+        "quote": "t:O(t.q\"vPQOA\",t.q\"#y<\",-0x42f4)"
+       }
+      ]
+     }
+    ],
+    "note": "Env-name strings: per-string cyclic XOR, decrypted on first use and cached in N[]. Program strings carry no key."
+   }
+  },
+  "42a33c22d3fff97e.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 315,
+      "quote": "Y=0x2c while true do if Y>0x1d1 then if Y<=0x2d9 then"
+     },
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 2462,
+      "quote": "D,T=k[0xc52c],0x32,O-h h=q-D O=i[h]i[T]=O"
+     }
+    ],
+    "note": "Program is a base85+LZ blob of constants and instructions; a flattened interpreter loop fetches an instruction table and branches on its opcode field."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 315,
+      "quote": "Y=0x2c while true do if Y>0x1d1 then if Y<=0x2d9 then"
+     },
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 2462,
+      "quote": "D,T=k[0xc52c],0x32,O-h h=q-D O=i[h]i[T]=O"
+     }
+    ],
+    "note": "Same generator as sample 1; opcode tree assumed from state tree, lower confidence."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 2462,
+      "quote": "D,T=k[0xc52c],0x32,O-h h=q-D O=i[h]i[T]=O"
+     }
+    ],
+    "note": "Handlers subtract a literal per-handler offset from the operand field on every use (register = field - constant); the constant is readable in the handler, so it is a static key."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No handler with 4 or more program operations found; handlers do one operation."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No duplicate operation handlers or second interpreter loop confirmed."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 315,
+      "quote": "Y=0x2c while true do if Y>0x1d1 then if Y<=0x2d9 then"
+     }
+    ],
+    "note": "The deserializer/interpreter is a state-number machine (state var compared in a binary tree, next state computed arithmetically, opaque predicates like x~=x)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 137893,
+      "quote": "a.F(a.t(a.q\"|1<?+X>>C(1pi`TZe#&2An^a=Kr_12?P-"
+     }
+    ],
+    "note": "base85 (RFC1924 alphabet) then custom LZ; instruction bytes are plain afterwards."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 137893,
+      "quote": "a.F(a.t(a.q\"|1<?+X>>C(1pi`TZe#&2An^a=Kr_12?P-"
+     }
+    ],
+    "note": "Program names are plain in the decoded blob; env names use per-string XOR (forward or reversed key)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "ReplicatedStorage",
+     "GetService",
+     "Raycast",
+     "Destroy",
+     "WorldModel",
+     "IncludeInstances"
+    ],
+    "method": "Same base85+LZ decoder; string table of 52 records (length-prefixed).",
+    "count_decoded": 52,
+    "count_total": 52,
+    "count_method": "count byte = 52; all records parsed. 4 are 32-byte binary blobs and 'wgbkglcug'/'uwQeqJuZHqlNzi' look like decoys/keys, not used names",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 137893,
+      "quote": "a.F(a.t(a.q\"|1<?+X>>C(1pi`TZe#&2An^a=Kr_12?P-"
+     }
+    ],
+    "note": "Binary/junk records likely decoys or keys; sets of bxor/char/byte/debug/traceback names suggest virtualized program-side string encryption and line-number checks."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program logic outside the VM data."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Program strings are hidden by base85+LZ (or encrypted); env names are encrypted."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No readable anti-tamper checks; only opaque predicates."
+   },
+   "recovery": {
+    "scope": "unknown",
+    "behavior": "Constants (workspace, Raycast, Destroy, Part, Anchored, CanCollide, debug.traceback) hint at a Roblox part/raycast script but no code-to-string link established.",
+    "evidence": [
+     {
+      "file": "42a33c22d3fff97e.lua",
+      "offset": 137893,
+      "quote": "a.F(a.t(a.q\"|1<?+X>>C(1pi`TZe#&2An^a=Kr_12?P-"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "None readable; program-side traceback line checks (':(%d*)\\n' constant) are inside the virtualized data."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "Instruction fields are only read; no write-back to instruction storage seen."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "42a33c22d3fff97e.lua",
+        "offset": 137893,
+        "quote": "a.F(a.t(a.q\"|1<?+X>>C(1pi`TZe#&2An^a=Kr_12?P-"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: keyless base85/LZ, reversible by copying the plain Lua routine.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "42a33c22d3fff97e.lua",
+        "offset": 117689,
+        "quote": "a.o(b,c)return a.O[d]end"
+       },
+       {
+        "file": "42a33c22d3fff97e.lua",
+        "offset": 40789,
+        "quote": "q\"gwu`\",L.q\"x&\",0x7380)"
+       }
+      ],
+      "note": "Obfuscator environment-name strings (type, pcall, ...): plain XOR routine; ciphertext and key sit side by side at the call site.",
+      "exposed": true,
+      "key_bits": 16,
+      "bruteforce": true,
+      "bruteforce_how": "Key is stored next to the ciphertext in the file; also the result must be a known global name such as 'type' or 'pcall'.",
+      "key_evidence": [
+       {
+        "file": "42a33c22d3fff97e.lua",
+        "offset": 40789,
+        "quote": "q\"gwu`\",L.q\"x&\",0x7380)"
+       }
+      ]
+     }
+    ],
+    "note": "Only the blob call site and env-name XOR located; inner decoder not individually quoted for LZ in this file."
+   }
+  },
+  "561833730740c943.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 39272,
+      "quote": "e=0xad while true do if e<=0b1111110 then"
+     },
+     {
+      "file": "561833730740c943.lua",
+      "offset": 49625,
+      "quote": "f,l=d[0x84e5],0b10110 l,_,f=0b111100,f-l,d[0x792f]l,K,f=0b111,f-l,d[0x7d52]"
+     }
+    ],
+    "note": "Program is a base85+LZ blob of constants and instructions; a flattened interpreter loop fetches an instruction table and branches on its opcode field."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 39272,
+      "quote": "e=0xad while true do if e<=0b1111110 then"
+     },
+     {
+      "file": "561833730740c943.lua",
+      "offset": 49625,
+      "quote": "f,l=d[0x84e5],0b10110 l,_,f=0b111100,f-l,d[0x792f]l,K,f=0b111,f-l,d[0x7d52]"
+     }
+    ],
+    "note": "Same generator; lower confidence."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 49625,
+      "quote": "f,l=d[0x84e5],0b10110 l,_,f=0b111100,f-l,d[0x792f]l,K,f=0b111,f-l,d[0x7d52]"
+     }
+    ],
+    "note": "Handlers subtract a literal per-handler offset from the operand field on every use (register = field - constant); the constant is readable in the handler, so it is a static key."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No handler with 4 or more program operations found; handlers do one operation."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "No duplicate operation handlers or second interpreter loop confirmed."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 39272,
+      "quote": "e=0xad while true do if e<=0b1111110 then"
+     }
+    ],
+    "note": "The deserializer/interpreter is a state-number machine (state var compared in a binary tree, next state computed arithmetically, opaque predicates like x~=x)."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 43630,
+      "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+     }
+    ],
+    "note": "base85 (RFC1924 alphabet) then custom LZ; instruction bytes are plain afterwards."
+   },
+   "string_cipher": {
+    "answer": "position_keyed",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 43630,
+      "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+     }
+    ],
+    "note": "Six string records are ciphertext; each cipher record has its own short key record (cyclic XOR), keys differ per string."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "base85+LZ decoded fine, but the 6 string records are ciphertext; XOR with per-string key records recovered only 'print' and 'hi, this is fox vm no antitamper/safeEnv' (2 strings, below 3); the 37-byte record with 13-byte key could not be resolved.",
+    "count_decoded": 2,
+    "count_total": 6,
+    "count_method": "6 string records, 2 decrypted (cipher/key record pairs, cyclic XOR) by my own decoder",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 43630,
+      "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+     },
+     {
+      "file": "561833730740c943.lua",
+      "offset": 38943,
+      "quote": "a.P[d]=a.m(b,c)return a.P[d]end"
+     }
+    ],
+    "note": "Decrypt happens in the virtualized program, not in readable code."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program logic outside the VM data."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Program strings are hidden by base85+LZ (or encrypted); env names are encrypted."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No readable anti-tamper checks; only opaque predicates."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "reviewer": "Reviewer: scope changed from wrapper_only to partial_application: the agent's own decoder recovered print and \"hi, this is fox vm no antitamper/safeEnv\", the same kind of program message that counts as one program action in sample 1c063e42 (\"hi, this is skid vm ...\"); the text differs per build, so it is the program's, not the obfuscator banner. Same rule for every group.",
+    "behavior": "Only a banner message and print recovered.",
+    "evidence": [
+     {
+      "file": "561833730740c943.lua",
+      "offset": 43630,
+      "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "No integrity values mixed into keys found."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "Instruction fields are only read; no write-back to instruction storage seen."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 43630,
+        "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: keyless base85/LZ, reversible by copying the plain Lua routine.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 38483,
+        "quote": "l,a=\"~\",0b101 a,c,l=a-j,l,l.rep e,l=0b11001111-e,l(c,a)k=k..l"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key: keyless base85/LZ, reversible by copying the plain Lua routine.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 38294,
+        "quote": "a.N[d]=a.o(b,c)return a.N[d]end"
+       },
+       {
+        "file": "561833730740c943.lua",
+        "offset": 38943,
+        "quote": "a.P[d]=a.m(b,c)return a.P[d]end"
+       }
+      ],
+      "note": "Obfuscator environment-name strings (type, pcall, ...): plain XOR routine; ciphertext and key sit side by side at the call site.",
+      "exposed": true,
+      "key_bits": 16,
+      "bruteforce": true,
+      "bruteforce_how": "Key is stored next to the ciphertext in the file; also the result must be a known global name such as 'type' or 'pcall'.",
+      "key_evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 38943,
+        "quote": "a.P[d]=a.m(b,c)return a.P[d]end"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 43630,
+        "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 16,
+      "bruteforce": true,
+      "bruteforce_how": "Per-string keys are 1-2 byte records stored beside the ciphertext in the decoded blob, and the known plaintext 'print' gives its key directly.",
+      "key_evidence": [
+       {
+        "file": "561833730740c943.lua",
+        "offset": 43630,
+        "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+       }
+      ],
+      "note": "Program strings: cipher/key record pairs decrypted by routine running inside the VM (not visible as Lua); timing assumed first_use, not confirmed."
+     }
+    ],
+    "note": "Env-name XOR is plain Lua; program-string XOR runs in the virtualized program. Timing of the latter unconfirmed."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "1c063e429950c5ff.lua",
+     "offset": 887,
+     "quote": "a.t,a.q,a.m=a:t(),a:q(),a:m()a.F=a:F()"
+    },
+    {
+     "file": "1c063e429950c5ff.lua",
+     "offset": 29588,
+     "quote": "T:O(T.q\"FL(\",T.q\"5d\",-0x2fcf)"
+    },
+    {
+     "file": "561833730740c943.lua",
+     "offset": 96,
+     "quote": "a.o,a.t,a.q,a.m=a:o(),a:t(),a:q(),a:m()a.F=a:F()"
+    },
+    {
+     "file": "561833730740c943.lua",
+     "offset": 26715,
+     "quote": "V:Q(V.q\"mB0\",V.q\"sQ\",-0x4a48)"
+    }
+   ],
+   "note": "Encrypted unpack formats decode to '>i' in sample 1 and '<i' in sample 3 (byte order differs; sample 2 uses >i2/>i4), and sample 3 has an extra reversed-key XOR helper (a.o); a decoder for one needs changes for the other."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "Only field keys/numbers differ (renames); not claimed."
+  },
+  "opcode_numbering_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "Not verified."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "env-name string XOR keys (per string)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "1c063e429950c5ff.lua",
+       "offset": 43294,
+       "quote": "t:O(t.q\"vPQOA\",t.q\"#y<\",-0x42f4)"
+      },
+      {
+       "file": "561833730740c943.lua",
+       "offset": 58451,
+       "quote": "A:O(A.q\"Yt(PZ\",A.q\"tse\",-0x505a)"
+      }
+     ]
+    },
+    {
+     "stage": "program string XOR key records",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "561833730740c943.lua",
+       "offset": 43630,
+       "quote": "a.F(a.t(a.q\"{{|({tLss7=KrfHUmi~e9PR)5*n^H5;?*kuOI"
+      },
+      {
+       "file": "1c063e429950c5ff.lua",
+       "offset": 2924,
+       "quote": "a.F(a.t(a.q\"{{sbZa%paKDgS6"
+      }
+     ]
+    }
+   ],
+   "note": "Keys are per-string and differ between samples."
+  }
+ }
+}

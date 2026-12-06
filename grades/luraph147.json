@@ -1,0 +1,861 @@
+{
+ "group": "luraph147",
+ "samples": {
+  "001163f72ed972da.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 4701,
+      "quote": "repeat local r=(f[e]);if r<5 then if r<2 then if t~=M[14]then if r==1 then if M[35]~=M[2]then else M[14]=(-(208 and 159));end;if M[2]==M[33]then while M[43]do r"
+     },
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 4906,
+      "quote": "G=(X[F[e]]);(O)[1.0]=(G[1][G[3]]);e+=1.0;(O)[1.0]=(O[1.0]+g[e]);e+=1.0;G=(X[F[e]]);G[1][G[3]]=O[1.0];e+=1.0;G=(X[K[e]]);(O)[1.0]=G[1][G[3]];e+=1.0;O[1.0]=O[1.0]%D[e];e+=1.0;if M[35]==M[3]then return;else if O[1.0]==b[e]then else e=(L[e]);end;end;else if O[F[e]]<g[e]then e=(L[e]);end;end;en"
+     }
+    ],
+    "note": "File only holds a base85 loader. Two payloads are decoded then decompressed: the first is the VM source (a method table, ~94 KB bytes) loaded with loadstring, the second is the data buffer passed to it (R(d)/I(C)). In the decoded VM source (offsets in decoded stream, not in file) the interpreter loops read opcode f[e]/B[k] and run handlers like O[F[y]]=O[L[y]] from operand arrays. [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 4701,
+      "quote": "repeat local r=(f[e]);if r<5 then if r<2 then if t~=M[14]then if r==1 then if M[35]~=M[2]then else M[14]=(-(208 and 159));end;if M[2]==M[33]then while M[43]do r"
+     }
+    ],
+    "note": "Decoded VM source: nested numeric comparison tree (e.g. 'repeat local r=(f[e]);if r<5 then if r<2 then'; sample 3 'repeat local d=(B[k]);if not(d>=121)then if d>=60'). Not quotable from the file itself. [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 6790,
+      "quote": "O[L[y]]=(g[y]);end;end;end;end;else if not(U>=64)then if U~=63 then l="
+     },
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 23573,
+      "quote": "N+=l;e+=N;(f)[y]=(e);w=-4294967262+(M[26][18.0]((M[26][13.0]((M[26][18.0]((M[26][19.0](U-U,(6)))-w))))));end;end;end;N=F"
+     }
+    ],
+    "note": "Decoded VM source: operands plain (O[F[y]]=...), plus stub handlers that compute the real opcode from literals and the stub opcode via the bit32-table helper and write f[y]=e (e.g. 'N+=l;e+=N;(f)[y]=(e)' in sample 1 decoded stream offset 23583). No key table. [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 4906,
+      "quote": "G=(X[F[e]]);(O)[1.0]=(G[1][G[3]]);e+=1.0;(O)[1.0]=(O[1.0]+g[e]);e+=1.0;G=(X[F[e]]);G[1][G[3]]=O[1.0];e+=1.0;G=(X[K[e]]);(O)[1.0]=G[1][G[3]];e+=1.0;O[1.0]=O[1.0]%D[e];e+=1.0;if M[35]==M[3]then return;else if O[1.0]==b[e]then else e=(L[e]);end;end;else if O[F[e]]<g[e]then e=(L[e]);end;end;en"
+     }
+    ],
+    "note": "Decoded VM source: specialised loops contain handlers that chain 4+ operations with e+=1.0 between them (e.g. 'G=(X[F[e]]);(O)[1.0]=(G[1][G[3]]);e+=1.0;(O)[1.0]=(O[1.0]+g[e]);e+=1.0;G=(X[F[e]]);G[1][G[3]]=O[1.0];e+=1.0;...' sample 1 decoded offset ~4900). [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 4701,
+      "quote": "repeat local r=(f[e]);if r<5 then if r<2 then if t~=M[14]then if r==1 then if M[35]~=M[2]then else M[14]=(-(208 and 159));end;if M[2]==M[33]then while M[43]do r"
+     },
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 6237,
+      "quote": "repeat local U=(f[y]);if not(U>=118)then if o==M[16]then M[26],M[43]=203/78,25;(M)[25],M[37]=-(232==58),181;end;if U>=59 then if M[46]==M[3]then(M)[12],M[40]=57"
+     },
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 54698,
+      "quote": "repeat local P=(f[O]);if M[14]==M[2]then if M[43]- -140 then M[26]=(118);M[46],M[26]=M[14],-M[2];end;else if M[43]==M[37]then M[44]=M[12];else if P>=7 then if P"
+     }
+    ],
+    "note": "Decoded VM source: 4 separate interpreter loops (sample 1 decoded offsets 4701, 6237, 54698, 60373; sample 3 offsets 8750, 54285, 59310 ...) chosen by a prototype-class number, all executing the same bytecode. [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 93253,
+      "quote": "kW=function(m,m,v,J,d)if m>106.0 then if not(m<120.0)then(v)[6]=v[32](J*3.0);m=(119);else for M=1.0,J,1 do(d)[M]=v[51]();end;m=(106);end;else for J=1.0,#v[6],3.0 do v[6][J][v[6][J+1.0]]=d[v[6][J+2.0]];end;return 28024,m;end;return nil,m;end,Q=function(m,v,J,d,M)(d)[18]=(v.readi32"
+     }
+    ],
+    "note": "Decoded VM source: deserializer pieces are state-number blocks returning codes, e.g. 'kW=function(m,m,v,J,d)if m>106.0 then if not(m<120.0)then ... return 28024,m'. [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 663,
+      "quote": "local d,L=b([==[LPH:V]7Sp]2..o=N@j,/=.X0Sr?'9:9N^/%TY6$#A7OY"
+     },
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 1219349,
+      "quote": "local n=R(d);d=R(L);d=buffer.fromstring(d);L,R=F(h,n,\"Luraph\"..j(\" \",3),nil);G(L and R and b(R)=='function',\"Luraph decompression error: \"..X(R)..\" (does your environment support load/loadstring?)\");return R(d);end)()(...);"
+     }
+    ],
+    "note": "base85 then LZMA (custom Lua range decoder, lc=3 lp=0 pb=0); no key. Decoded blob is a tagged number stream (repeated marker byte) with plain strings."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 663,
+      "quote": "local d,L=b([==[LPH:V]7Sp]2..o=N@j,/=.X0Sr?'9:9N^/%TY6$#A7OY"
+     },
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 1219349,
+      "quote": "local n=R(d);d=R(L);d=buffer.fromstring(d);L,R=F(h,n,\"Luraph\"..j(\" \",3),nil);G(L and R and b(R)=='function',\"Luraph decompression error: \"..X(R)..\" (does your environment support load/loadstring?)\");return R(d);end)()(...);"
+     }
+    ],
+    "note": "Strings are stored plain (tag, length byte, text) inside the base85+compressed blob; nothing readable in the file itself."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Enums",
+     "running",
+     "Connect",
+     "UDim2",
+     "what",
+     "AbsolutePosition",
+     "UIPadding",
+     "GetChildren",
+     "isyieldable",
+     "Workspace",
+     "GetPositionOnCurve",
+     "PaddingRight",
+     "bit32",
+     "Scale",
+     "UISizeConstraint",
+     "rep",
+     "DescendantAdded",
+     "GetPositionOnCurveArcLength",
+     "Folder",
+     "EnumType"
+    ],
+    "method": "Python: strip 4-char 'LPH?' header, base85 groups of 5 to little-endian u32 ('z' -> '!!!!!'), then LZMA (custom Lua range decoder, lc=3 lp=0 pb=0) on the second payload; read tag-prefixed strings from the second payload.",
+    "count_decoded": 160,
+    "count_total": 160,
+    "count_method": "Python regex over decoded data blob: string tag byte (0x69), length byte, identifier-like text, offsets < 13000 (the constant section; later hits are random bytes).",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 663,
+      "quote": "local d,L=b([==[LPH:V]7Sp]2..o=N@j,/=.X0Sr?'9:9N^/%TY6$#A7OY"
+     },
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 1219349,
+      "quote": "local n=R(d);d=R(L);d=buffer.fromstring(d);L,R=F(h,n,\"Luraph\"..j(\" \",3),nil);G(L and R and b(R)=='function',\"Luraph decompression error: \"..X(R)..\" (does your environment support load/loadstring?)\");return R(d);end)()(...);"
+     }
+    ],
+    "note": "The strings are mostly Roblox/Luau API names shared by all three programs (Path2D/UI classes, debug.getinfo fields), suggesting runtime probe strings rather than program logic."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Nothing but obfuscator loader and its own error text is readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 392,
+      "quote": "if N[1]and F(N[2])~=not N[3]then d=20.0;end;end;end;b=functi",
+      "purpose": "Probes loadstring behaviour (pcall of loadstring on a number, on the Lua bytecode header string and on tostring(loadstring)) and on mismatch changes the decode start offset, silently corrupting the payload.",
+      "visible_error": false
+     }
+    ],
+    "note": "Environment/hook probe readable in the loader."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only runtime/probe strings recovered (Path2D, UI instances, debug API names); no program-specific actions identified.",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 663,
+      "quote": "local d,L=b([==[LPH:V]7Sp]2..o=N@j,/=.X0Sr?'9:9N^/%TY6$#A7OY"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 256,
+      "quote": "for P=0,255 do b[P]=n(P);end;do b={13549,{0x1B,0x4C,0x75,0x61,0x50},X(h)};for P,K in b do local N={F(h,P%2==0 and n(v(K))or K,nil,nil)};if N[1]and F(N[2])~=not N[3]then d=20.0;end;end;end;b=function(P)P=L(P,d);P=R(P,\"z\",\"!!!!!\");return R(P,\".....\",S({},{__index=function(d,L)local R,P,K,N,g=f(L,1,5);"
+     },
+     {
+      "file": "001163f72ed972da.lua",
+      "offset": 444,
+      "quote": "b=function(P)P=L(P,d);P=R(P,\"z\",\"!!!!!\");return R(P,\".....\",S({},{__index=function(d,L)local R,P,K,N,g=f(L,1,5);local H="
+     }
+    ],
+    "note": "The loadstring probe result sets the substring start (d/z = 5 normally, 20 on mismatch) used by the first decode step, so a hooked or non-Roblox environment silently corrupts decoding."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "001163f72ed972da.layer.lua",
+      "offset": 23573,
+      "quote": "N+=l;e+=N;(f)[y]=(e);w=-4294967262+(M[26][18.0]((M[26][13.0]((M[26][18.0]((M[26][19.0](U-U,(6)))-w))))));end;end;end;N=F"
+     }
+    ],
+    "note": "Decoded VM source: stub handlers write the real opcode into the opcode array on first execution (f[y]=e). [Evidence now quoted from 001163f72ed972da.layer.lua.]"
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "001163f72ed972da.lua",
+        "offset": 444,
+        "quote": "b=function(P)P=L(P,d);P=R(P,\"z\",\"!!!!!\");return R(P,\".....\",S({},{__index=function(d,L)local R,P,K,N,g=f(L,1,5);local H="
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "001163f72ed972da.lua",
+        "offset": 1216951,
+        "quote": "local R=function(P)local K,N,g=0,#P,0;local H=function()K=K+1;return f(P,K,K);end;local f,P,s={[0]=0,0,0,0,1,2,3,4,5,6,4,5},0xFFFFFFFF,0;for Q=1,5 do s=s*256+H();end;local function Q(A)local T=0;for m=A,1,-1.0 do P=P/2;P=P-P%1;T=T*2;if not(s<P)then s=s-P;T=T+1"
+       },
+       {
+        "file": "001163f72ed972da.lua",
+        "offset": 1219349,
+        "quote": "local n=R(d);d=R(L);d=buffer.fromstring(d);L,R=F(h,n,\"Luraph\"..j(\" \",3),nil);G(L and R and b(R)=='function',\"Luraph decompression error: \"..X(R)..\" (does your environment support load/loadstring?)\");return R(d);end)()(...);"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless compression",
+      "key_evidence": []
+     }
+    ],
+    "note": "The opcode-rewrite stubs (decoded layer only) are not listed since their code is not quotable from the file."
+   }
+  },
+  "0014079c227766b6.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 265404,
+      "quote": "repeat local y=(a[e]);if not(y>=0X67)then if not(y>=0X33)then if y<25 then if y>=0x00c then if not(y>=18)then if not(y<0XF)then if not(y<0X10)then if y==0X11 then D=(0x2);q=q[D];D=b;else W+=q;end;else"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 287293,
+      "quote": "if y==201 then W=O[e];else(g)[F[e]]=g[U[e]]..g[x[e]];end;else b=n;end;"
+     }
+    ],
+    "note": "Single interpreter loop: reads opcode y=a[e], tree of comparisons, handlers index operand arrays F/U/x/m[e] (g[F[e]]=g[U[e]]..g[x[e]])."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 265404,
+      "quote": "repeat local y=(a[e]);if not(y>=0X67)then if not(y>=0X33)then if y<25 then if y>=0x00c then if not(y>=18)then if not(y<0XF)then if not(y<0X10)then if y==0X11 then D=(0x2);q=q[D];D=b;else W+=q;end;else"
+     }
+    ],
+    "note": "if not(y>=0X67) then if not(y>=0X33) ... nested numeric comparison tree."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 265743,
+      "quote": "b=(0x1b);N=(0);W=4503599627370495;q=nil;D=(47);while true do if D==47 then N*=W;W=(P[55]);D=(0b100001_0+(P[0X37][0XD]((P[0X37][0X00E]((P[0X37][12](D-D"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 267959,
+      "quote": "D=0X68;while true do if D==0X6_8 then b+=N;a[e]=(b);D=0XE_9+((P[0B1__10__111][14](y,y))+y-D-D);continue;else b=g;break;e"
+     }
+    ],
+    "note": "Operands are read plain (g[F[e]]=P[0X22](x[e])); the only exception is a stub handler that computes a new opcode from literals and the stub opcode itself via bit32 calls and writes it into the opcode array a[e]."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 287293,
+      "quote": "if y==201 then W=O[e];else(g)[F[e]]=g[U[e]]..g[x[e]];end;else b=n;end;"
+     }
+    ],
+    "note": "Handlers perform one VM operation per loop iteration; pc advance e+=1 happens once at loop end."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 265404,
+      "quote": "repeat local y=(a[e]);if not(y>=0X67)then if not(y>=0X33)then if y<25 then if y>=0x00c then if not(y>=18)then if not(y<0XF)then if not(y<0X10)then if y==0X11 then D=(0x2);q=q[D];D=b;else W+=q;end;else"
+     }
+    ],
+    "note": "Only one interpreter loop found in the file; no repeated operation seen."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 1199,
+      "quote": "B0=function(z,P,M,R)local s,n,j=z.D,(R[0X29]());for V=0X4E,284,0B1100111 do if V<0XB5 then if n<=0X5c then j,s=z:W0(s,P,n,R);if j==-0X1 then return-0B1;end;else for F=0B1011001,0X071,0XB do j,s=z:J0(n,F,R,s);if j==22008 then break;else if j==0X77bD then contin"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 261575,
+      "quote": "for V=0B100101,319,88 do s,x,n=z:M0(c,I,x,j,e,g,P,V,O,K,Q,a,U);if s==23598 then continue;else if s~=-0X2 then else return n;end;end;end;end;return 0X002Edb,M;else if M~=0B1011100 then else M=z:I0(P,M,"
+     }
+    ],
+    "note": "Deserializer is cut into helper methods returning state codes (23598, 28024...) inside for/while state loops (for V=37,319,88 with continue on returned code); reading steps like z:M0/W0/J0 are blocks selected by a state number."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 259929,
+      "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 2375,
+      "quote": "O=[=[LPH$!!17#>3?=W-KcZ;,3KX&)!>Mo%d+Si<p**<$Ki>j3p/B`6K]]Y."
+     }
+    ],
+    "note": "Data is one ascii85-style string (LPH$ prefix), decoded keylessly into a tagged byte stream; I decoded it in Python and no key/keystream is applied (strings and numbers are readable directly)."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 259929,
+      "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 141,
+      "quote": "HR=function(z,z)local P=z[0B001__1__0010]();local M=z[0X001C](z[0X26],z[0X27],P);(z)[0X27]=(z[0X27]+P);return M;end,H=function(z,P,M)P=({});(M)[0B1]=z.U;(M)[0b1"
+     }
+    ],
+    "note": "String constants are read with a plain length+readstring call from the base85-decoded blob; no key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "NextNumber",
+     "string",
+     "NextInteger",
+     "Path2DControlPoint",
+     "defer",
+     "ClassName",
+     "PartType",
+     "RunService",
+     "tostring",
+     "Ball",
+     "DescendantAdded",
+     "rshift",
+     "table",
+     "Enum",
+     "islclosure",
+     "Workspace",
+     "GetAsync",
+     "yield",
+     "GetPositionOnCurve",
+     "number"
+    ],
+    "method": "Re-implemented the base85 variant (5 chars -> little-endian u32, 'z' = '!!!!!', skip 4-char LPH$ header) on the O string; no compression layer in this sample. Strings are stored as tag 0x02 + length byte + text and are plain in the decoded blob.",
+    "count_decoded": 137,
+    "count_total": 137,
+    "count_method": "Python regex over the decoded blob: tag byte 0x02, length byte, identifier-like text, offsets below 7000 (constant section). Distinct identifier-like strings; shorter/odd strings not counted.",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 259929,
+      "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 2375,
+      "quote": "O=[=[LPH$!!17#>3?=W-KcZ;,3KX&)!>Mo%d+Si<p**<$Ki>j3p/B`6K]]Y."
+     }
+    ],
+    "note": "Recovered strings are Roblox/Luau API names shared by all three samples (Path2D, Shuffle, debug.getinfo fields...) and look like the obfuscator runtime's environment probes, so they may not belong to the protected program."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program logic outside the VM."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only runtime method names and obfuscator messages are readable; program strings are inside the base85 blob."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only the error-line formatting (':(%d+)[:\\r\\n]' then 'Luraph Script:' error text) is readable; it formats errors, not a check."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only obfuscator runtime strings (environment/debug API names) were recovered; no program-specific messages or actions identified.",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 141,
+      "quote": "HR=function(z,z)local P=z[0B001__1__0010]();local M=z[0X001C](z[0X26],z[0X27],P);(z)[0X27]=(z[0X27]+P);return M;end,H=function(z,P,M)P=({});(M)[0B1]=z.U;(M)[0b1"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 259929,
+      "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+     }
+    ],
+    "note": "Searched the readable VM source for debug/getinfo/tostring/#-length/hook tests: none; base85 decode start offset is the constant x=5 (no env probe). Opaque predicates only (z.u[...] tables)."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 265743,
+      "quote": "b=(0x1b);N=(0);W=4503599627370495;q=nil;D=(47);while true do if D==47 then N*=W;W=(P[55]);D=(0b100001_0+(P[0X37][0XD]((P[0X37][0X00E]((P[0X37][12](D-D"
+     },
+     {
+      "file": "0014079c227766b6.lua",
+      "offset": 267959,
+      "quote": "D=0X68;while true do if D==0X6_8 then b+=N;a[e]=(b);D=0XE_9+((P[0B1__10__111][14](y,y))+y-D-D);continue;else b=g;break;e"
+     }
+    ],
+    "note": "One stub handler writes a new opcode into a[e] on first execution, then runs the real operation (load-constant); values are literal bit32 arithmetic."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0014079c227766b6.lua",
+        "offset": 259929,
+        "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0014079c227766b6.lua",
+        "offset": 265743,
+        "quote": "b=(0x1b);N=(0);W=4503599627370495;q=nil;D=(47);while true do if D==47 then N*=W;W=(P[55]);D=(0b100001_0+(P[0X37][0XD]((P[0X37][0X00E]((P[0X37][12](D-D"
+       },
+       {
+        "file": "0014079c227766b6.lua",
+        "offset": 267959,
+        "quote": "D=0X68;while true do if D==0X6_8 then b+=N;a[e]=(b);D=0XE_9+((P[0B1__10__111][14](y,y))+y-D-D);continue;else b=g;break;e"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "The new opcode must land in the valid opcode range (about 0..206); literals are in the handler.",
+      "key_evidence": [
+       {
+        "file": "0014079c227766b6.lua",
+        "offset": 265743,
+        "quote": "b=(0x1b);N=(0);W=4503599627370495;q=nil;D=(47);while true do if D==47 then N*=W;W=(P[55]);D=(0b100001_0+(P[0X37][0XD]((P[0X37][0X00E]((P[0X37][12](D-D"
+       }
+      ]
+     }
+    ],
+    "note": "Stub opcode rewrite is the only keyed-looking step; all values are literals in the readable handler."
+   }
+  },
+  "00a98a1f920aa83a.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 8750,
+      "quote": "repeat local d=(B[k]);if not(d>=121)then if d>=60 then if d>=90 then if S[26]==S[38]then S[34]=(S[37]*219);if S[7]then return;end;else if S[34]==S[28]then retur"
+     },
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 54389,
+      "quote": "j[10.0]=(r[b[V]]);V+=1.0;j[10.0]=(j[10.0][b[V]]);V+=1.0;j[11.0]=(r[e[V]]);V+=1.0;(j)[11.0]=j[11.0][I[V]];V+=1.0;(j)[12.0]=(j[3.0]);V+=1.0;j[13.0]=(e[V]);V+=1.0;(j)[11.0]=j[11.0](j[12.0],j[13.0]);T=11.0;V+=1.0;(j)[12.0]=(r[e[V]]);V+=1.0;j[12.0]=(j[12.0][I[V]]);V+=1.0;j[13.0]=j[3.0];V+=1.0;("
+     }
+    ],
+    "note": "File only holds a base85 loader. Two payloads are decoded then decompressed: the first is the VM source (a method table, ~88 KB bytes) loaded with loadstring, the second is the data buffer passed to it (R(d)/I(C)). In the decoded VM source (offsets in decoded stream, not in file) the interpreter loops read opcode f[e]/B[k] and run handlers like O[F[y]]=O[L[y]] from operand arrays. [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 8750,
+      "quote": "repeat local d=(B[k]);if not(d>=121)then if d>=60 then if d>=90 then if S[26]==S[38]then S[34]=(S[37]*219);if S[7]then return;end;else if S[34]==S[28]then retur"
+     }
+    ],
+    "note": "Decoded VM source: nested numeric comparison tree (e.g. 'repeat local r=(f[e]);if r<5 then if r<2 then'; sample 3 'repeat local d=(B[k]);if not(d>=121)then if d>=60'). Not quotable from the file itself. [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 59059,
+      "quote": "j[3.0]=(r[b[V]]);V+=1.0;j[4.0]=(j[2.0]);V+=1.0;(j)[3.0]=j[3.0](j[4.0]);T=3.0;V+=1.0;if j[3"
+     },
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 18065,
+      "quote": "v+=m;x+=v;(B)[k]=x;q=94;repeat if q<=37.0 then if S[38]==S[33]then return;elseif not(q>=37.0)then if"
+     }
+    ],
+    "note": "Decoded VM source: operands plain (O[F[y]]=...), plus stub handlers that compute the real opcode from literals and the stub opcode via the bit32-table helper and write f[y]=e (e.g. 'N+=l;e+=N;(f)[y]=(e)' in sample 1 decoded stream offset 23583). No key table. [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 54389,
+      "quote": "j[10.0]=(r[b[V]]);V+=1.0;j[10.0]=(j[10.0][b[V]]);V+=1.0;j[11.0]=(r[e[V]]);V+=1.0;(j)[11.0]=j[11.0][I[V]];V+=1.0;(j)[12.0]=(j[3.0]);V+=1.0;j[13.0]=(e[V]);V+=1.0;(j)[11.0]=j[11.0](j[12.0],j[13.0]);T=11.0;V+=1.0;(j)[12.0]=(r[e[V]]);V+=1.0;j[12.0]=(j[12.0][I[V]]);V+=1.0;j[13.0]=j[3.0];V+=1.0;("
+     }
+    ],
+    "note": "Decoded VM source: specialised loops contain handlers that chain 4+ operations with e+=1.0 between them (e.g. 'G=(X[F[e]]);(O)[1.0]=(G[1][G[3]]);e+=1.0;(O)[1.0]=(O[1.0]+g[e]);e+=1.0;G=(X[F[e]]);G[1][G[3]]=O[1.0];e+=1.0;...' sample 1 decoded offset ~4900). [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 8750,
+      "quote": "repeat local d=(B[k]);if not(d>=121)then if d>=60 then if d>=90 then if S[26]==S[38]then S[34]=(S[37]*219);if S[7]then return;end;else if S[34]==S[28]then retur"
+     },
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 54285,
+      "quote": "repeat local x=(B[V]);if x>=7 then if x<10 then if x>=8 then if x==9 then local P=37;if P~=37 then else j[10.0]=(r[b[V]]);V+=1.0;j[10.0]=(j[10.0][b[V]]);V+=1.0;"
+     },
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 59310,
+      "quote": "repeat local H=(B[T]);if H>=6 then if not(H>=9)then if not(H>=7)then if S[40]==S[33]then else j[8.0]=(V[b[T]]);T+=1.0;(j)[8.0]=(j[8.0][I[T]]);T+=1.0;(j)[9.0]=(L"
+     }
+    ],
+    "note": "Decoded VM source: 4 separate interpreter loops (sample 1 decoded offsets 4701, 6237, 54698, 60373; sample 3 offsets 8750, 54285, 59310 ...) chosen by a prototype-class number, all executing the same bytecode. [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 62915,
+      "quote": "bT=function(G,S,p,z,j)local L;if not(S)then else local S=(12);while true do L,S=G:aT(S,p,j);if L==37918 then break;else if L==23308 then continue;else if L~=-1 then else return-1,z;end;end;end;end;end;z=j[p[40]()];return 27388,z;end,W=function(G,S,p,z,j)local L;z={};j[1]=(nil);S="
+     }
+    ],
+    "note": "Decoded VM source: deserializer pieces are state-number blocks returning codes, e.g. 'kW=function(m,m,v,J,d)if m>106.0 then if not(m<120.0)then ... return 28024,m'. [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 715,
+      "quote": "C=I([==[LPH]r@bQ,!EUG;!s+qm;)ueq9^],:o4kQP\"-e15#/Y"
+     },
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 1215000,
+      "quote": "I=game:GetService(\"EncodingService\");C=string.sub(C,1,24639);U=string.sub(U,1,946764);local z=I:DecompressBuffer(buffer.fromstring(C),A);C=I:DecompressBuffer(buffer.fromstring(U),A);z=buffer.tostring(z);A,I=r(o,z,\"Luraph\"..K(\" \",4),nil);V(A and I and"
+     }
+    ],
+    "note": "base85 then Zstd via EncodingService:DecompressBuffer; no key. Decoded blob is a tagged number stream (repeated marker byte) with plain strings."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 715,
+      "quote": "C=I([==[LPH]r@bQ,!EUG;!s+qm;)ueq9^],:o4kQP\"-e15#/Y"
+     },
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 1215000,
+      "quote": "I=game:GetService(\"EncodingService\");C=string.sub(C,1,24639);U=string.sub(U,1,946764);local z=I:DecompressBuffer(buffer.fromstring(C),A);C=I:DecompressBuffer(buffer.fromstring(U),A);z=buffer.tostring(z);A,I=r(o,z,\"Luraph\"..K(\" \",4),nil);V(A and I and"
+     }
+    ],
+    "note": "Strings are stored plain (tag, length byte, text) inside the base85+compressed blob; nothing readable in the file itself."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "workspace",
+     "WaitForChild",
+     "AbsolutePosition",
+     "Name",
+     "getfenv",
+     "assert",
+     "traceback",
+     "Scale",
+     "cancel",
+     "bit32",
+     "GetPositionOnCurveArcLength",
+     "GetTangentOnCurve",
+     "create",
+     "AnchorPoint",
+     "namewhat",
+     "yield",
+     "TextLabel",
+     "PaddingTop",
+     "NextInteger",
+     "function"
+    ],
+    "method": "Python: strip 4-char 'LPH?' header, base85 groups of 5 to little-endian u32 ('z' -> '!!!!!'), then Zstd via EncodingService:DecompressBuffer on the second payload; read tag-prefixed strings from the second payload.",
+    "count_decoded": 162,
+    "count_total": 162,
+    "count_method": "Python regex over decoded data blob: string tag byte (0x40), length byte, identifier-like text, offsets < 13000 (the constant section; later hits are random bytes).",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 715,
+      "quote": "C=I([==[LPH]r@bQ,!EUG;!s+qm;)ueq9^],:o4kQP\"-e15#/Y"
+     },
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 1215000,
+      "quote": "I=game:GetService(\"EncodingService\");C=string.sub(C,1,24639);U=string.sub(U,1,946764);local z=I:DecompressBuffer(buffer.fromstring(C),A);C=I:DecompressBuffer(buffer.fromstring(U),A);z=buffer.tostring(z);A,I=r(o,z,\"Luraph\"..K(\" \",4),nil);V(A and I and"
+     }
+    ],
+    "note": "The strings are mostly Roblox/Luau API names shared by all three programs (Path2D/UI classes, debug.getinfo fields), suggesting runtime probe strings rather than program logic."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Nothing but obfuscator loader and its own error text is readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 444,
+      "quote": "if L[1]and r(L[2])~=not L[3]then z=10.0;end;end;end;I=functi",
+      "purpose": "Probes loadstring behaviour (pcall of loadstring on a number, on the Lua bytecode header string and on tostring(loadstring)) and on mismatch changes the decode start offset, silently corrupting the payload.",
+      "visible_error": false
+     }
+    ],
+    "note": "Environment/hook probe readable in the loader."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only runtime/probe strings recovered (Path2D, UI instances, debug API names); no program-specific actions identified.",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 715,
+      "quote": "C=I([==[LPH]r@bQ,!EUG;!s+qm;)ueq9^],:o4kQP\"-e15#/Y"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 334,
+      "quote": "local L={65436,{0x1B,0x4C,0x75,0x61,0x50},e(o)};for n,p in L do local L={r(o,n%2==0 and I(C(p))or p,nil,nil)};if L[1]and r(L[2])~=not L[3]then z=10.0;end;end;end;I=function(L)L=b(L,z);L=U(L,\"z\",\"!!!!!\");return U(L,\".....\",d({},{__index=function(U,z)local b,d,L,n,p=M(z,1,5);local M=(p-33)+(n-33)*85+("
+     },
+     {
+      "file": "00a98a1f920aa83a.lua",
+      "offset": 496,
+      "quote": "I=function(L)L=b(L,z);L=U(L,\"z\",\"!!!!!\");return U(L,\".....\",d({},{__index=function(U,z)local b,d,L,n,p=M(z,1,5);local M="
+     }
+    ],
+    "note": "The loadstring probe result sets the substring start (d/z = 5 normally, 10 on mismatch) used by the first decode step, so a hooked or non-Roblox environment silently corrupts decoding."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "00a98a1f920aa83a.layer.lua",
+      "offset": 18065,
+      "quote": "v+=m;x+=v;(B)[k]=x;q=94;repeat if q<=37.0 then if S[38]==S[33]then return;elseif not(q>=37.0)then if"
+     }
+    ],
+    "note": "Decoded VM source: stub handlers write the real opcode into the opcode array on first execution (f[y]=e). [Evidence now quoted from 00a98a1f920aa83a.layer.lua.]"
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "00a98a1f920aa83a.lua",
+        "offset": 496,
+        "quote": "I=function(L)L=b(L,z);L=U(L,\"z\",\"!!!!!\");return U(L,\".....\",d({},{__index=function(U,z)local b,d,L,n,p=M(z,1,5);local M="
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "00a98a1f920aa83a.lua",
+        "offset": 223,
+        "quote": "Enum.CompressionAlgorithm.Zstd,pcall;for V=0,255 do K[V]=I(V"
+       },
+       {
+        "file": "00a98a1f920aa83a.lua",
+        "offset": 1215000,
+        "quote": "I=game:GetService(\"EncodingService\");C=string.sub(C,1,24639);U=string.sub(U,1,946764);local z=I:DecompressBuffer(buffer.fromstring(C),A);C=I:DecompressBuffer(buffer.fromstring(U),A);z=buffer.tostring(z);A,I=r(o,z,\"Luraph\"..K(\" \",4),nil);V(A and I and"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless compression",
+      "key_evidence": []
+     }
+    ],
+    "note": "The opcode-rewrite stubs (decoded layer only) are not listed since their code is not quotable from the file."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "001163f72ed972da.lua",
+     "offset": 1216951,
+     "quote": "local R=function(P)local K,N,g=0,#P,0;local H=function()K=K+1;return f(P,K,K);end;local f,P,s={[0]=0,0,0,0,1,2,3,4,5,6,4,5},0xFFFFFFFF,0;for Q=1,5 do s=s*256+H();end;local function Q(A)local T=0;for m=A,1,-1.0 do P=P/2;P=P-P%1;T=T*2;if not(s<P)then s=s-P;T=T+1"
+    },
+    {
+     "file": "00a98a1f920aa83a.lua",
+     "offset": 1215000,
+     "quote": "I=game:GetService(\"EncodingService\");C=string.sub(C,1,24639);U=string.sub(U,1,946764);local z=I:DecompressBuffer(buffer.fromstring(C),A);C=I:DecompressBuffer(buffer.fromstring(U),A);z=buffer.tostring(z);A,I=r(o,z,\"Luraph\"..K(\" \",4),nil);V(A and I and"
+    },
+    {
+     "file": "0014079c227766b6.lua",
+     "offset": 259929,
+     "quote": "(M)[37]=(function(s)s=M[0xd](s,'\\122','!!\\x21\\!\\z  !');local n,j,V=#s-4,0,{};local F=M[8]((n/0X5)*0b0100);for x=5,n,0X5 do local n=M[0X3](s,x,x+0X4);x=V[n];if not(not x)then else local s,m,a,U,O=M[0x002](n,0X1,0X5);local K=(O-0X21)+(U-33)*0X55+(a-0X21)*0X1c39+(m-33)*0x95EEd+(s-0X0_021)*0X3"
+    }
+   ],
+   "note": "Sample 1 decompresses with a custom LZMA decoder, sample 3 with Zstd through EncodingService, sample 2 has no compression and decodes base85 inside a method table; data type tags also differ (string tag 0x69, 0x40, 0x02; filler byte 0xca, 0xdd, 0xe7). A decoder for one fails on the others."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "Differences could not be quoted from two files (VM source of samples 1/3 is inside the compressed layer)."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "001163f72ed972da.layer.lua",
+     "offset": 16273,
+     "quote": "n if U>=17 then if U<19 then if U==18 then for x=K[y],F[y],1 do O[x]=(nil);end;else O[L[y]]=-O[F[y]];end;else if U~=20 then(O)[F[y]]=#O[L[y]];else(O)[L[y]]=b[y]^O[K[y]];end;end;else if U<15 then e=b[y"
+    },
+    {
+     "file": "00a98a1f920aa83a.layer.lua",
+     "offset": 45138,
+     "quote": "se if not(d>=170)then if d>=168 then if S[36]==S[2]then(S)[26]=S[46];while S[28]~=S[40]do return S[9];end;end;if d==169 then(T)[N[k]]=#T[l[k]];else if S[40]==S[2]then else x=-117.0;v=nil;m=(nil);end;_"
+    }
+   ],
+   "note": "Length handler: sample 1 layer reaches it via 'U<19 ... else if U~=20' (opcode 19, (O)[F[y]]=#O[L[y]]); sample 3 layer via 'd==169' ((T)[N[k]]=#T[l[k]]); sample 2 uses y==39. Same operation, different opcode numbers."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "loadstring probe fallback substring offset (5 normally)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "001163f72ed972da.lua",
+       "offset": 392,
+       "quote": "if N[1]and F(N[2])~=not N[3]then d=20.0;end;end;end;b=functi"
+      },
+      {
+       "file": "00a98a1f920aa83a.lua",
+       "offset": 444,
+       "quote": "if L[1]and r(L[2])~=not L[3]then z=10.0;end;end;end;I=functi"
+      }
+     ]
+    }
+   ],
+   "note": "No keystream anywhere; only literal constants that differ (20 vs 10)."
+  }
+ }
+}

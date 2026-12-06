@@ -1,0 +1,898 @@
+{
+ "group": "ironbrew1",
+ "samples": {
+  "00a4923f849e5a6a.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 24371,
+      "quote": "while true do h=i[p];l=h[7517];if l<=13 then if l<=6 then if l>=3 then"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 24498,
+      "quote": "b[h[5191]]=b[h[1581]][b[h[7953]]]"
+     }
+    ],
+    "note": "Interpreter loop reads instruction table h=i[p], opcode l=h[7517], and handlers take register positions from h[5191]/h[1581]/h[7953]. Program data is a base85 blob decoded in Python."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 24371,
+      "quote": "while true do h=i[p];l=h[7517];if l<=13 then if l<=6 then if l>=3 then"
+     }
+    ],
+    "note": "Nested if l<=13 / l>=3 / l==2 numeric comparisons on the opcode."
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 4521,
+      "quote": "ca[5191]=ci;ca[1581]=cj;ca[7953]=ck;ca[1517]=cl;ca[6568]=cm;"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 24498,
+      "quote": "b[h[5191]]=b[h[1581]][b[h[7953]]]"
+     }
+    ],
+    "note": "Operands are stored in fields 5191/1581/7953 and read directly by handlers; five extra fields (1517,6568,4284..) are read in the loader but never used by handlers (padding)."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 27468,
+      "quote": "local c=#h[5191];for i=1,c do b[h[5191][i]]=b[h[1581][i]];end;"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 28092,
+      "quote": "for i=1,c do b[h[5191][i]]=n[h[1581][i]];end;"
+     }
+    ],
+    "note": "Batch handlers run an array of consecutive same-kind operations (MOVE, LOADK, LOADNIL) in one handler; the loader emits batches of up to 27 instructions per record. Same-op runs only, not mixed ops."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 26186,
+      "quote": "b[h[1581]]=b[h[5191]][b[h[7953]]]"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 26287,
+      "quote": "b[h[1581]]=b[h[5191]][b[h[7953]]]"
+     }
+    ],
+    "note": "The GETTABLE-style handler b[h[1581]]=b[h[5191]][b[h[7953]]] appears under five different opcode branches (also variant with 5191/1581 swapped)."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 2406,
+      "quote": "bf={[7875]={},[4355]={},[3099]={},[7759]={},[6403]={},[3529]={},}cc,cd=((cc*3)+-18574),((cd*1)+6310)"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 3424,
+      "quote": "if(5578*979==5460862)and(cc<=977)then if(m('xWzbvthn5KVpHlIzv6kn')==22)or(cc<=425)then"
+     }
+    ],
+    "note": "The chunk deserializer is cut into numbered states (cc,cd) with per-state blocks (constants, instructions, protos) selected by comparisons on cc."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 16659,
+      "quote": "local p=33;local y=85;local bf={};local bg=#i;local bi=1;for bo=1,bg,5 do"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 19103,
+      "quote": "local function d(n,v)local w=#n;if(6389*9381==59935209)and(w==0)then return\"\";end;v=v+1;"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 19604,
+      "quote": "local w=e(i,v)+e(i,(v+1))*256+e(i,(v+2))*65536+e(i,(v+3))*16777216;v=v+4;"
+     }
+    ],
+    "note": "base85 -> per-block Huffman/RLE -> move-to-front -> inverse BWT. All steps keyless (BWT index is stored in the block header). Layered but no key."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 3840,
+      "quote": "elseif ca==1 then bw[bz]=bn();elseif ca==2 then bw[bz]=bd();"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 8007,
+      "quote": "bb=ba([==[#%@Q4/.DRZWb)52J;KF`#c3b?c4CE+:^kT&*6W=AcQI1_*"
+     }
+    ],
+    "note": "Strings sit as raw bytes in the decompressed constant section (type 0 records); no per-string key. Not readable in the file because the whole blob is compressed."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "KaiserDribbleTakeAbility",
+     "AbilityController",
+     "MouseButton1Click",
+     "BackgroundTransparency",
+     "FindFirstChild",
+     "CharacterAdded"
+    ],
+    "method": "Python re-implementation of base85 (33/85), Huffman+zero-marker RLE, MTF and inverse BWT on the [==[ blob, then parsing the chunk (LEB128 counts, type-tagged constants, instructions with 5+5 u32 fields); parse ends exactly at EOF (26282 bytes).",
+    "count_decoded": 56,
+    "count_total": 56,
+    "count_method": "Parsed all type-0 string constants of the main proto and nested proto, counted distinct strings (56 records, 56 distinct). Includes the empty string. Several are library names for the interpreter (bit32, string.char) rather than program strings; none look like decoys.",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 16659,
+      "quote": "local p=33;local y=85;local bf={};local bg=#i;local bi=1;for bo=1,bg,5 do"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 19103,
+      "quote": "local function d(n,v)local w=#n;if(6389*9381==59935209)and(w==0)then return\"\";end;v=v+1;"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 8007,
+      "quote": "bb=ba([==[#%@Q4/.DRZWb)52J;KF`#c3b?c4CE+:^kT&*6W=AcQI1_*"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable Lua program functions outside the obfuscator runtime."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Outside the compressed blob only runtime code, junk strings like m('QQv9AaPfxJ') and library imports; no program strings."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only opaque predicates using the injected primality helper and string.match junk; no debug/traceback/hook tests."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "A Roblox client script for a Kaiser Dribble ability: requires AbilityController/AbilitiesClient, takes/destroys KaiserDribbleTakeAbility, builds a GUI ImageButton (UDim2, Image, ZIndex, TextScaled, GothamBold) and connects MouseButton1Click.",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 3840,
+      "quote": "elseif ca==1 then bw[bz]=bn();elseif ca==2 then bw[bz]=bd();"
+     },
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 4521,
+      "quote": "ca[5191]=ci;ca[1581]=cj;ca[7953]=ck;ca[1517]=cl;ca[6568]=cm;"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched for debug, tostring, pcall, hookfunction, checkcaller, getinfo and length/hash loops; none. Only opaque predicates (primality helper l(n), m('..')==n) that are always true or false."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "00a4923f849e5a6a.lua",
+      "offset": 24371,
+      "quote": "while true do h=i[p];l=h[7517];if l<=13 then if l<=6 then if l>=3 then"
+     }
+    ],
+    "note": "No assignments to instruction tables in the VM; opcodes fixed after load."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "00a4923f849e5a6a.lua",
+        "offset": 16659,
+        "quote": "local p=33;local y=85;local bf={};local bg=#i;local bi=1;for bo=1,bg,5 do"
+       },
+       {
+        "file": "00a4923f849e5a6a.lua",
+        "offset": 19103,
+        "quote": "local function d(n,v)local w=#n;if(6389*9381==59935209)and(w==0)then return\"\";end;v=v+1;"
+       },
+       {
+        "file": "00a4923f849e5a6a.lua",
+        "offset": 19604,
+        "quote": "local w=e(i,v)+e(i,(v+1))*256+e(i,(v+2))*65536+e(i,(v+3))*16777216;v=v+4;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding/compression; nothing to guess.",
+      "key_evidence": []
+     }
+    ],
+    "note": "base85 + Huffman/RLE + MTF + inverse BWT over the whole blob; multi-pass but keyless."
+   }
+  },
+  "0a9b7b521ec080e5.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 5871,
+      "quote": "while true do by=bw[cv];ct=by[cj];if ct>=9 then if ct<=20 then if ct<=13 then"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 7359,
+      "quote": "bw[k[by[ch]]]={[ci]=by[ci],[ck]=by[ck],[cl]=(by[cl]+40),[cj]=bw[k[by[ch]]][cj]}"
+     }
+    ],
+    "note": "Instruction table bw[cv], opcode ct=by[cj], operands by[ci]/by[ck]/by[cl]; handlers manipulate register table k. Data is a base85 blob."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 5871,
+      "quote": "while true do by=bw[cv];ct=by[cj];if ct>=9 then if ct<=20 then if ct<=13 then"
+     }
+    ],
+    "note": "Nested numeric comparisons on ct."
+   },
+   "operand_decoding": {
+    "answer": "rewritten_at_run_time",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 7359,
+      "quote": "bw[k[by[ch]]]={[ci]=by[ci],[ck]=by[ck],[cl]=(by[cl]+40),[cj]=bw[k[by[ch]]][cj]}"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 8380,
+      "quote": "bw[k[by[ch]]]={[ci]=(by[ci]-18),[ck]=by[ck],[cl]=by[cl],[cj]=bw[k[by[ch]]][cj]}"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 66714,
+      "quote": "cl=cl+bp(a);cm=cm+bp(a);do ck=ck+bp(a);end ci[cn]=cl;cj[cn]=cm;ch[cn]=ck;"
+     }
+    ],
+    "note": "~150 stub handlers rewrite another instruction's operands in place with literal offsets (by[cl]+40, by[ci]-18), so the real operand is readable from the file but only after applying them. Loader additionally prefix-sum decodes operands (ck=ck+bp(a)), a keyless delta coding."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Handlers do one operation each (including opcode-multiplexed ones via by[cl]==92/19)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 6464,
+      "quote": "k[by[ci]]=t[cf[by[ck]]]"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 7056,
+      "quote": "k[by[ci]]=t[cf[by[ck]]]"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 7153,
+      "quote": "k[by[ci]]=t[cf[by[ck]]]"
+     }
+    ],
+    "note": "The global-fetch handler k[by[ci]]=t[cf[by[ck]]] appears under several opcode branches (ct==19, ct==17 variants, ...)."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 74127,
+      "quote": "local a=bd(a)local g={}local k=0 local l=1 local m=#a while l+7<=m do"
+     }
+    ],
+    "note": "Deserializer and decompressor are sequential straight-line functions (with obfuscated computed field indices), not state-selected blocks."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 74127,
+      "quote": "local a=bd(a)local g={}local k=0 local l=1 local m=#a while l+7<=m do"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 71324,
+      "quote": "local function bw(bx)local by={}local function bz(ce,cf,cg)local ch=by"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 73436,
+      "quote": "local function e(f)local g={}local k=256 local l={}for m=1,k do l[m]={};for k=0,255 do l[m][k+1]=k;end;end;"
+     }
+    ],
+    "note": "base85 -> 5 canonical Huffman trees with zero-run symbols and rice-coded run lengths -> 256-context move-to-front -> inverse BWT. No key; the rice parameters are carried as state, not secrets."
+   },
+   "string_cipher": {
+    "answer": "plaintext",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 56962,
+      "quote": "local a=loadstring(game:HttpGet(\"https://skider.netlify.app/EspLibrarys/DevilHunters/EspLibrary.lua\"))()"
+     }
+    ],
+    "note": "Program URLs and loadstring/HttpGet call are readable in the opt-out region; virtualized strings (1300+ constants) are only compressed. Interpreter library names (bit32, bxor) are position-keyed encrypted but those are not program strings."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "https://skider.netlify.app/EspLibrarys/DevilHunters/EspLibrary.lua",
+     "SendMouseButtonEvent",
+     "RequestCreateParty",
+     "fireproximityprompt",
+     "godModeV2",
+     "infiniteRaid",
+     "Snake Devil",
+     "SkillController"
+    ],
+    "method": "Python re-implementation of base85, the 5-tree Huffman/zero-run bit decoder, per-context MTF and inverse BWT on the [==[ blob (131613 bytes decoded). String records are type 0 / flag 0 / LEB128 length / bytes; extracted by scanning for that pattern followed by a valid type byte.",
+    "count_decoded": 1302,
+    "count_total": 1302,
+    "count_method": "Heuristic scan of the decoded 131613 bytes for 00 00 <len> <printable bytes> followed by a type byte (2335 records, 1302 distinct), not a full parse; some 1-character matches may be false positives, and some strings may be missed. Strings look genuinely used (game-hack script for DevilHunters), not decoys.",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 74127,
+      "quote": "local a=bd(a)local g={}local k=0 local l=1 local m=#a while l+7<=m do"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 71324,
+      "quote": "local function bw(bx)local by={}local function bz(ce,cf,cg)local ch=by"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 73436,
+      "quote": "local function e(f)local g={}local k=256 local l={}for m=1,k do l[m]={};for k=0,255 do l[m][k+1]=k;end;end;"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 76770,
+      "quote": "bf=be([==[Gq&gp[b(Q[!($M'dJql!nc/VVr;ZfsL]%2Ps"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "start": 56934,
+      "end": 57341,
+      "quote": "function(a)return function()local a=loadstring(game:HttpGet(\"https://skider.netlify.app/EspLibrarys/DevilHunters/EspLibr"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "start": 57342,
+      "end": 58184,
+      "quote": "function(a)return function()task[\"\\115\\112\\097\\119\\110\"](function()while true and task[\"\\119\\097\\105\\116\"](5)do pcall(fu"
+     }
+    ],
+    "note": "Two readable closures in table ba: one loads EspLibrary and Linoria libraries via loadstring(game:HttpGet(...)), the other is an anti-skid loop (hookfunction checkcaller, __tostring/__index traps that Kick the player)."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Everything readable (URLs, HttpGet, Kick) lies inside the opt-out regions; the rest is runtime code and position-encrypted library names."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "The checkcaller/hookfunction/Kick logic is in the script author's opt-out region, so not listed."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Roblox exploit script for DevilHunters: loads ESP and Linoria UI libraries remotely, then offers auto raid/party (RequestCreateParty, EnterRaid), god mode, auto parry, mob farm, fly/teleport and highlights through FireServer/InvokeServer remotes.",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 56962,
+      "quote": "local a=loadstring(game:HttpGet(\"https://skider.netlify.app/EspLibrarys/DevilHunters/EspLibrary.lua\"))()"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 76770,
+      "quote": "bf=be([==[Gq&gp[b(Q[!($M'dJql!nc/VVr;ZfsL]%2Ps"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched the non-opt-out code for debug.info/traceback, tostring of functions, length/hash loops, hookfunction/checkcaller (only in the opt-out closure), rawget/type identity; imports of tostring/rawget/string.format are only passed as arguments. Nothing binds keys to integrity."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 7359,
+      "quote": "bw[k[by[ch]]]={[ci]=by[ci],[ck]=by[ck],[cl]=(by[cl]+40),[cj]=bw[k[by[ch]]][cj]}"
+     },
+     {
+      "file": "0a9b7b521ec080e5.lua",
+      "offset": 8380,
+      "quote": "bw[k[by[ch]]]={[ci]=(by[ci]-18),[ck]=by[ck],[cl]=by[cl],[cj]=bw[k[by[ch]]][cj]}"
+     }
+    ],
+    "note": "Stub opcodes patch operands of a target instruction in instruction storage with literal offsets. Could not prove they re-run on the same target; classed as once."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 74127,
+        "quote": "local a=bd(a)local g={}local k=0 local l=1 local m=#a while l+7<=m do"
+       },
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 71324,
+        "quote": "local function bw(bx)local by={}local function bz(ce,cf,cg)local ch=by"
+       },
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 73436,
+        "quote": "local function e(f)local g={}local k=256 local l={}for m=1,k do l[m]={};for k=0,255 do l[m][k+1]=k;end;end;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding/compression; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 66714,
+        "quote": "cl=cl+bp(a);cm=cm+bp(a);do ck=ck+bp(a);end ci[cn]=cl;cj[cn]=cm;ch[cn]=ck;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding/compression; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 7359,
+        "quote": "bw[k[by[ch]]]={[ci]=by[ci],[ck]=by[ck],[cl]=(by[cl]+40),[cj]=bw[k[by[ch]]][cj]}"
+       },
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 8380,
+        "quote": "bw[k[by[ch]]]={[ci]=(by[ci]-18),[ck]=by[ck],[cl]=by[cl],[cj]=bw[k[by[ch]]][cj]}"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Offsets are small literals written in the stub handlers (readable in the file), but the routine is part of the VM handlers and which instruction it patches is decided by running data.",
+      "key_evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 7359,
+        "quote": "bw[k[by[ch]]]={[ci]=by[ci],[ck]=by[ck],[cl]=(by[cl]+40),[cj]=bw[k[by[ch]]][cj]}"
+       }
+      ]
+     },
+     {
+      "data": "constants",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 75728,
+        "quote": "return h(e)end)(\"\\142\\150\\140\\142\\140\\155\",3"
+       },
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 56767,
+        "quote": "f[k]=n(c(37,99),(a-(e+k))%256)"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "One byte-sized literal key per call site; decoded text must be a known bit32/bit library function name, so 256 candidates are checkable.",
+      "key_evidence": [
+       {
+        "file": "0a9b7b521ec080e5.lua",
+        "offset": 75728,
+        "quote": "return h(e)end)(\"\\142\\150\\140\\142\\140\\155\",3"
+       }
+      ]
+     }
+    ],
+    "note": "Blob compression (keyless), delta-coded operands, literal-offset operand patching by stub handlers, and a position-keyed cipher that hides only interpreter library names (not program strings)."
+   }
+  },
+  "0f106eedf6958afc.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 37004,
+      "quote": "p=h[t];v=p[5617];if v>=152 then if v>=228 then if v>=266 then if v>=285 then"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 38034,
+      "quote": "o[p[4271][0]]=o[p[1370][0]];o[p[4271][1]]=n[p[1370][1]];o[p[4271][2]]=o[p[1370][2]]/o[p[6373][2]];o[p[4271][3]]=o[p[1370][3]]+o[p[6373][3]];"
+     }
+    ],
+    "note": "Instruction p=h[t], opcode v=p[5617]; operands in p[4271]/p[1370]/p[6373]."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 37004,
+      "quote": "p=h[t];v=p[5617];if v>=152 then if v>=228 then if v>=266 then if v>=285 then"
+     }
+    ],
+    "note": "Nested v>=152 / v>=228 comparisons."
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 38034,
+      "quote": "o[p[4271][0]]=o[p[1370][0]];o[p[4271][1]]=n[p[1370][1]];o[p[4271][2]]=o[p[1370][2]]/o[p[6373][2]];o[p[4271][3]]=o[p[1370][3]]+o[p[6373][3]];"
+     }
+    ],
+    "note": "Operands read directly from p[...] arrays/fields; no writes into instruction tables found (searched p[n]= and h[t]=)."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 38034,
+      "quote": "o[p[4271][0]]=o[p[1370][0]];o[p[4271][1]]=n[p[1370][1]];o[p[4271][2]]=o[p[1370][2]]/o[p[6373][2]];o[p[4271][3]]=o[p[1370][3]]+o[p[6373][3]];"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 37616,
+      "quote": "o[p[4271][0]]=n[p[1370][0]];local w=e[p[1370][1]];o[p[4271][1]]=w[1][w[2]];o[p[4271][2]]=n[p[1370][2]];"
+     }
+    ],
+    "note": "Handlers execute 4-12 heterogeneous operations (MOVE, LOADK, DIV, ADD, GETGLOBAL, GETTABLE, SETTABLE, GETUPVAL) in one opcode using indexed operand arrays p[4271][0..n]."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 39065,
+      "quote": "if v==288 then o[p[4271][0]]=o[p[1370][0]];o[p[4271][1]]=n[p[1370][1]];o[p[4271][2]]=o[p[1370][2]];o[p[4271][3]]=o[p[1370][3]];else"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 37530,
+      "quote": "o[p[1370]]=o[p[4271]][o[p[6373]]]"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 53530,
+      "quote": "o[p[1370]]=o[p[4271]][o[p[6373]]]"
+     }
+    ],
+    "note": "Identical fused 4-op body under the v==288 branch and its else branch, plus the GETTABLE handler repeated under several opcodes."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 27248,
+      "quote": "y=function()local d,d,d,e,h,h,h,k,o,p,p,q,q,s,v,x=8848,88926,67011"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 27508,
+      "quote": "k={[2271]={},[8795]={},[172]={},[8978]={},[1149]={},[3703]={},}v=273 else h=bf()v=342"
+     }
+    ],
+    "note": "Deserializer y is a state machine over variable v (127,273,342,527,602...) with per-state blocks."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 2894,
+      "quote": "bn=function(o)local p=33;local bq=85;local bu={};local bv=#o;"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 4011,
+      "quote": "local function bw()local bx={};local function by(bz,cb)local cc=bx;for cd=1,#bz do"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 5345,
+      "quote": "local function d(h,bk)local bq=#h;if(5955*7828==46615740)and(bq==0)then return\"\";end;bk=bk+1;"
+     }
+    ],
+    "note": "base85 -> Huffman with explicit code bits and 256/257 zero-run symbols -> MTF -> inverse BWT; keyless."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 6321,
+      "quote": "br=bc([==[YIac7g(45a&'=kPJ=Yc>I^>$<J"
+     }
+    ],
+    "note": "Strings are raw in the decompressed constant section; no key."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "setclipboard",
+     "GetService",
+     "LocalPlayer",
+     "SetCore",
+     "Duration",
+     "Kick"
+    ],
+    "method": "Python re-implementation of this file's loader (base85, explicit-code Huffman + zero-run RLE, MTF, inverse BWT) on the [==[ blob; chunk parse ends exactly at EOF (51727 bytes).",
+    "count_decoded": 24,
+    "count_total": 24,
+    "count_method": "Parsed all type-0 string constants of all protos: 25 records, 24 distinct (including the empty string and library names bit/bit32/string/char/table/concat/bxor). No evident decoys.",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 2894,
+      "quote": "bn=function(o)local p=33;local bq=85;local bu={};local bv=#o;"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 4011,
+      "quote": "local function bw()local bx={};local function by(bz,cb)local cc=bx;for cd=1,#bz do"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 5345,
+      "quote": "local function d(h,bk)local bq=#h;if(5955*7828==46615740)and(bq==0)then return\"\";end;bk=bk+1;"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 6321,
+      "quote": "br=bc([==[YIac7g(45a&'=kPJ=Yc>I^>$<J"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "None; no readable program functions."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only runtime code and junk strings f('...')."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "Only opaque predicates; no measurement of code or environment."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Small Roblox client script: uses task.spawn/delay with pcall, StarterGui SetCore notification (Title/Text/Duration), setclipboard, and kicks the LocalPlayer.",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 6321,
+      "quote": "br=bc([==[YIac7g(45a&'=kPJ=Yc>I^>$<J"
+     },
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 4011,
+      "quote": "local function bw()local bx={};local function by(bz,cb)local cc=bx;for cd=1,#bz do"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "No debug/getinfo/traceback/tostring/hook checks anywhere outside the blob; only opaque predicates."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "0f106eedf6958afc.lua",
+      "offset": 37004,
+      "quote": "p=h[t];v=p[5617];if v>=152 then if v>=228 then if v>=266 then if v>=285 then"
+     }
+    ],
+    "note": "No instruction writes in the VM."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "0f106eedf6958afc.lua",
+        "offset": 2894,
+        "quote": "bn=function(o)local p=33;local bq=85;local bu={};local bv=#o;"
+       },
+       {
+        "file": "0f106eedf6958afc.lua",
+        "offset": 4011,
+        "quote": "local function bw()local bx={};local function by(bz,cb)local cc=bx;for cd=1,#bz do"
+       },
+       {
+        "file": "0f106eedf6958afc.lua",
+        "offset": 5345,
+        "quote": "local function d(h,bk)local bq=#h;if(5955*7828==46615740)and(bq==0)then return\"\";end;bk=bk+1;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding/compression; nothing to guess.",
+      "key_evidence": []
+     }
+    ],
+    "note": "base85 + Huffman/zero-run + MTF + inverse BWT over the whole blob; keyless."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "00a4923f849e5a6a.lua",
+     "offset": 17641,
+     "quote": "local function bo()local br={};local function bs(bw,bx,by)local bz=br;for ca=bx-1,0,-1 do"
+    },
+    {
+     "file": "0f106eedf6958afc.lua",
+     "offset": 4011,
+     "quote": "local function bw()local bx={};local function by(bz,cb)local cc=bx;for cd=1,#bz do"
+    },
+    {
+     "file": "0a9b7b521ec080e5.lua",
+     "offset": 71324,
+     "quote": "local function bw(bx)local by={}local function bz(ce,cf,cg)local ch=by"
+    },
+    {
+     "file": "0a9b7b521ec080e5.lua",
+     "offset": 73436,
+     "quote": "local function e(f)local g={}local k=256 local l={}for m=1,k do l[m]={};for k=0,255 do l[m][k+1]=k;end;end;"
+    }
+   ],
+   "note": "File 1 builds a canonical Huffman from gamma-coded (symbol,length) pairs with a single 256 marker for RLE; file 3 reads explicit code bits and uses 256/257 as bit symbols for zero-run lengths; file 2 uses five trees, rice-coded runs and a per-context 256-list MTF. A decoder for one fails on the others, plus the constant/instruction record formats differ (file 2 delta-codes operands)."
+  },
+  "operand_layout_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "00a4923f849e5a6a.lua",
+     "offset": 28449,
+     "quote": "b[h[5191]]=f[n[h[1581]]]"
+    },
+    {
+     "file": "0a9b7b521ec080e5.lua",
+     "offset": 6464,
+     "quote": "k[by[ci]]=t[cf[by[ck]]]"
+    },
+    {
+     "file": "0f106eedf6958afc.lua",
+     "offset": 37492,
+     "quote": "o[p[4271][11]]=f[n[p[1370][11]]]"
+    }
+   ],
+   "note": "GETGLOBAL: file 1 reads target h[5191], const idx h[1581] directly; file 2 maps its operand through a translation table cf[...]; file 3 uses indexed operand arrays p[x][i] inside fused records, and file 2's operands are delta-decoded and patched at run time."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "00a4923f849e5a6a.lua",
+     "offset": 27560,
+     "quote": "if l>=49 then if l<=51 then if l>=50 then if l>50 then local c=h[5191];b[c]=b[c](b[c+1]);else b[h[5191]]=not b[h[1581]];end else b[h[5191]]=#b[h[1581]];end else if l>=54 then if l~=55 then b"
+    },
+    {
+     "file": "0f106eedf6958afc.lua",
+     "offset": 38200,
+     "quote": "n if v~=301 then o[p[4271]]=#o[p[1370]];else o[p[4271][0]]=n"
+    }
+   ],
+   "note": "Length operator: opcode 49 in file 1 (inside l>=49/l<=51 branches) vs opcode 300 in file 3 (v<=301, v~=301)."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "position-keyed library-name cipher (a-(key+i))%256 for bit32 function names, file 2 only, key varies per site (3,11,33,50,106)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0a9b7b521ec080e5.lua",
+       "offset": 75728,
+       "quote": "return h(e)end)(\"\\142\\150\\140\\142\\140\\155\",3"
+      },
+      {
+       "file": "0a9b7b521ec080e5.lua",
+       "offset": 56767,
+       "quote": "f[k]=n(c(37,99),(a-(e+k))%256)"
+      }
+     ]
+    }
+   ],
+   "note": "Files 1 and 3 have no keyed step; their cipher stages are keyless (base85 33/85, Huffman, MTF, BWT) and file 2's key is a different literal per call."
+  }
+ }
+}

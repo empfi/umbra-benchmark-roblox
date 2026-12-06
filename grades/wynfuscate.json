@@ -1,0 +1,1152 @@
+{
+ "group": "wynfuscate",
+ "samples": {
+  "0328d8538171db08.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 890035,
+      "quote": "while Gh>0 do local G3=AS[Ar]local G2=(G3==nil)if G2 then local G6=Ar+63"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 986674,
+      "quote": "if AY==218 then Ab[AS[Ar]]=#Ab[AU[Ar]]AX=true end"
+     }
+    ],
+    "note": "Interpreter loop reads one instruction at a time from opcode/operand arrays decoded block by block; handlers use register fields from the decoded arrays (e.g. the length handler). Not source-level code."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 890663,
+      "quote": "if AY<=85 then if AY<=28 then if AY<=15 then if AY<=9 then"
+     }
+    ],
+    "note": "Nested if/elseif comparisons of the opcode against numbers. Binary-search style tree of <= comparisons."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 928615,
+      "quote": "local _ytu=(3284378731+Ar*73+(0)*17)%65536 local _fkk=_ytu%256 _kxh=g8(_kxh,_fkk)_tlz=g8(_tlz,(_ytu-_fkk)/256)AS[Ar]=_kxh+256 AU[Ar]=_tlz"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 882291,
+      "quote": "local WG=g8(g0[JV[45352]],g8(Wx,g8(Wa,g8(WB,g8(WW,WA)))))WG=g8(WG,g3[(6+46)]or 0)%n5"
+     }
+    ],
+    "note": "Operands stay encrypted in the arrays: whole 64-instruction blocks are decrypted on first execution with a keyed stream, and individual handlers decrypt their own operand fields from a per-position key when first run (and write the result back)."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 986674,
+      "quote": "if AY==218 then Ab[AS[Ar]]=#Ab[AU[Ar]]AX=true end"
+     }
+    ],
+    "note": "Handlers do one VM operation each; the only look-ahead is a peek at the next opcode."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 937794,
+      "quote": "if AY==69 then GT=AU[Ar]+(Ac[Ar]*((2*14)+228))GT=(GT<(4096*8))and GT or(GT-(4096*16))Ab[AS[Ar]]=GT AX=true end"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 959780,
+      "quote": "if AY==130 then GT=AU[Ar]+(Ac[Ar]*((2*14)+228))GT=(GT<(4096*8))and GT or(GT-(4096*16))Ab[AS[Ar]]=GT AX=true end"
+     }
+    ],
+    "note": "Identical handler bodies are present under two different opcodes."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 880674,
+      "quote": "if WY[8882]then return end if WR~=x4 then return end if Wn~=Cu then return end"
+     }
+    ],
+    "note": "Deserializer and block decoder are sequential readers with guard returns; no state-number blocks."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 711211,
+      "quote": "<>:*UZa97b8eziGmtjOp2Y?yf!+E/6RL5JFB10CcxNl[DV=WS4M-vgqXT#P]n}%{s(h@r.HQ$K3kIw^)&Adou"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 882291,
+      "quote": "local WG=g8(g0[JV[45352]],g8(Wx,g8(Wa,g8(WB,g8(WW,WA)))))WG=g8(WG,g3[(6+46)]or 0)%n5"
+     }
+    ],
+    "note": "Custom 91-symbol text decode, LZ-style decompression, then a keyed XOR stream per 64-instruction block whose seed mixes block data hashes and fixed seeds, rolled with a state value."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 722484,
+      "quote": "local pB=(g0[JV[64568]]+Hz+(wd*py))%n5 Cu=g8(Cu,pB)%n5"
+     }
+    ],
+    "note": "Constants are fetched by id through three decryptor functions at the moment an instruction uses them, with a rolling guard key (the state value must match). Per-string stream keyed by id and length."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Re-implemented the text decode (custom base91), the LZ decompression and the offset table in Python for the first sample: 464 records and every record length matched the offset table, but the per-string XOR stream is seeded from a fingerprint of the Roblox runtime (ClassName values, Vector3 maths, a raycast distance) mixed into the key; my reconstruction of that value gave unreadable output, so no program string was recovered. Bytecode blocks are additionally keyed by a rolling state.",
+    "count_decoded": 0,
+    "count_total": 0,
+    "count_method": "not decoded",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 711211,
+      "quote": "<>:*UZa97b8eziGmtjOp2Y?yf!+E/6RL5JFB10CcxNl[DV=WS4M-vgqXT#P]n}%{s(h@r.HQ$K3kIw^)&Adou"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 722484,
+      "quote": "local pB=(g0[JV[64568]]+Hz+(wd*py))%n5 Cu=g8(Cu,pB)%n5"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found outside the virtualized interpreter."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only environment globals (as escape strings) and the obfuscator's own fingerprint probes (Players, Folder, GetService) are readable; those are machinery, not program text."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 878291,
+      "quote": "if WJ~=Wb then do local Wr=(WJ+1);repeat Wr=(Wr*1103515245+12345)%n9 until Wr==0 end end",
+      "purpose": "Compares a hash of the data table with an expected value; on mismatch loops forever.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 34799,
+      "quote": "if _ENV~=g3 then J4=1;Rg((0-((100*9661+109*1056-1080104)%n9)))end",
+      "purpose": "Compares _ENV with the expected table; flags integrity state and calls the error/loop helper.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 34920,
+      "quote": "if Re~=(42-17)then J4=1;Rg((Re or 0)+1)end",
+      "purpose": "Counts the entries of _ENV and compares with 25; flags integrity state on mismatch.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 890492,
+      "quote": "local kr=G9 or G5 or kg or kJ or kb or kw if kr then vQ[9992]=0 return end",
+      "purpose": "Compares pcall/rawget/type/debug functions against saved originals every 64th instruction or block; zeroes the key state and returns (corrupts execution).",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     }
+    ],
+    "note": "Checks are plain Lua outside the encrypted data."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator runtime (fingerprint probes, decoders, interpreter) was established; no program action was recovered.",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 890035,
+      "quote": "while Gh>0 do local G3=AS[Ar]local G2=(G3==nil)if G2 then local G6=Ar+63"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 7566,
+      "quote": "local bN=(bF+J1+(bu*257)+(bD%65536)+21417)%bb"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 722484,
+      "quote": "local pB=(g0[JV[64568]]+Hz+(wd*py))%n5 Cu=g8(Cu,pB)%n5"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 882291,
+      "quote": "local WG=g8(g0[JV[45352]],g8(Wx,g8(Wa,g8(WB,g8(WW,WA)))))WG=g8(WG,g3[(6+46)]or 0)%n5"
+     }
+    ],
+    "note": "Integrity values (environment fingerprint l3/l5, hook-test results, hash of data) are mixed into the name-decoder key, the rolling string guard key, the block key chain and, for strings, the AG key; tampering silently corrupts decoding."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 928615,
+      "quote": "local _ytu=(3284378731+Ar*73+(0)*17)%65536 local _fkk=_ytu%256 _kxh=g8(_kxh,_fkk)_tlz=g8(_tlz,(_ytu-_fkk)/256)AS[Ar]=_kxh+256 AU[Ar]=_tlz"
+     },
+     {
+      "file": "0328d8538171db08.lua",
+      "offset": 890035,
+      "quote": "while Gh>0 do local G3=AS[Ar]local G2=(G3==nil)if G2 then local G6=Ar+63"
+     }
+    ],
+    "note": "Blocks are decoded into the instruction arrays on first execution and handlers write decrypted operands back (flag +256); after that they stay plain. The rolling key only orders decryption, it does not re-encrypt."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 711211,
+        "quote": "<>:*UZa97b8eziGmtjOp2Y?yf!+E/6RL5JFB10CcxNl[DV=WS4M-vgqXT#P]n}%{s(h@r.HQ$K3kIw^)&Adou"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless text encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 882291,
+        "quote": "local WG=g8(g0[JV[45352]],g8(Wx,g8(Wa,g8(WB,g8(WW,WA)))))WG=g8(WG,g3[(6+46)]or 0)%n5"
+       },
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 890035,
+        "quote": "while Gh>0 do local G3=AS[Ar]local G2=(G3==nil)if G2 then local G6=Ar+63"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Seeds are literal constants in the file and the rest of the key chain comes from block data, so it is recomputable; a wrong guess is detectable because decoded opcodes must fall in the valid range.",
+      "key_evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 878514,
+        "quote": "g0[JV[55568]]=2107625576 g0[JV[7028]]=110184898 g0[JV[10975]]=266365097 g0[JV[45352]]=1427518237"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 928615,
+        "quote": "local _ytu=(3284378731+Ar*73+(0)*17)%65536 local _fkk=_ytu%256 _kxh=g8(_kxh,_fkk)_tlz=g8(_tlz,(_ytu-_fkk)/256)AS[Ar]=_kxh+256 AU[Ar]=_tlz"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Key is a literal constant plus the instruction position, so it is computable from the file; operands are range-checkable after unmasking.",
+      "key_evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 928615,
+        "quote": "local _ytu=(3284378731+Ar*73+(0)*17)%65536 local _fkk=_ytu%256 _kxh=g8(_kxh,_fkk)_tlz=g8(_tlz,(_ytu-_fkk)/256)AS[Ar]=_kxh+256 AU[Ar]=_tlz"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 723284,
+        "quote": "pE=((pE*1664525)+1013904223+(wd*pj)+(HW*131)+(HE*17)+((0%65536)*3)+1831565813)%n9"
+       },
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 722484,
+        "quote": "local pB=(g0[JV[64568]]+Hz+(wd*py))%n5 Cu=g8(Cu,pB)%n5"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 31,
+      "bruteforce": true,
+      "bruteforce_how": "Key seed adds a runtime fingerprint of up to 31 bits to a file constant; try every value and accept the one where each record decodes to printable text of the length in the offset table (I could not reproduce the fingerprint by hand).",
+      "key_evidence": [
+       {
+        "file": "0328d8538171db08.lua",
+        "offset": 722484,
+        "quote": "local pB=(g0[JV[64568]]+Hz+(wd*py))%n5 Cu=g8(Cu,pB)%n5"
+       }
+      ]
+     }
+    ],
+    "note": "Text decode (base91-like) plus decompression at load; instruction blocks XORed with an LCG-derived keystream (software bitwise XOR loop) decrypted when the block first runs; operand pairs unmasked with a per-position key on first run and written back; strings use a per-byte LCG keystream decrypted at first use and cached."
+   }
+  },
+  "040ef632a468e001.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 169740,
+      "quote": "while DW>0 do local Dn=pe[po]local Dm=(Dn==nil)if Dm then K9[lb[18940]](Bb,po,fl,BJ)end"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 220983,
+      "quote": "if pS==131 then DR=pj[pL[po]]pj[pe[po]]=#DR ph=true end"
+     }
+    ],
+    "note": "Interpreter loop reads one instruction at a time from opcode/operand arrays decoded block by block; handlers use register fields from the decoded arrays (e.g. the length handler). Not source-level code."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 170280,
+      "quote": "if pS<=85 then if pS<=29 then if pS<=18 then if pS<=7 then"
+     }
+    ],
+    "note": "Nested if/elseif comparisons of the opcode against numbers. Binary-search style tree of <= comparisons."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 200360,
+      "quote": "local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536 local _rpq=_aei%256 _eux=K8(_eux,_rpq)_nuz=K8(_nuz,(_aei-_rpq)/256)pL[po]=_eux+256 pw[po]=_nuz"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 166201,
+      "quote": "local cc=K8(K9[lb[65093]],K8(cR,K8(ct,K8(cU,K8(ci,cY)))))cc=K8(cc,K1[((230-3-178))]or 0)%Md"
+     }
+    ],
+    "note": "Operands stay encrypted in the arrays: whole 64-instruction blocks are decrypted on first execution with a keyed stream, and individual handlers decrypt their own operand fields from a per-position key when first run (and write the result back)."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 220983,
+      "quote": "if pS==131 then DR=pj[pL[po]]pj[pe[po]]=#DR ph=true end"
+     }
+    ],
+    "note": "Handlers do one VM operation each; the only look-ahead is a peek at the next opcode."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 200271,
+      "quote": "if pS==49 then DU=DJ[po]do local _eux=pL[po]or 0 local _nuz=pw[po]or 0 if _eux<=255 then local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 239596,
+      "quote": "if pS==156 then DU=DJ[po]do local _eux=pL[po]or 0 local _nuz=pw[po]or 0 if _eux<=255 then local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536"
+     }
+    ],
+    "note": "Identical handler bodies are present under two different opcodes."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 164588,
+      "quote": "if Y7[9837]then return end if cd~=BJ then return end if cl~=fl then return end"
+     }
+    ],
+    "note": "Deserializer and block decoder are sequential readers with guard returns; no state-number blocks."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 74815,
+      "quote": "!m>5#luf3p)Ebxgrd*OL-nFDhBjP9Za:+z1J8Gecv62W&K}%yUqR@(wks]oIT[t^S?V$NA=YH07{XCi4<./QM"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 166201,
+      "quote": "local cc=K8(K9[lb[65093]],K8(cR,K8(ct,K8(cU,K8(ci,cY)))))cc=K8(cc,K1[((230-3-178))]or 0)%Md"
+     }
+    ],
+    "note": "Custom 91-symbol text decode, LZ-style decompression, then a keyed XOR stream per 64-instruction block whose seed mixes block data hashes and fixed seeds, rolled with a state value."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 85594,
+      "quote": "local kh=(K9[lb[55567]]+fi+(jJ*kV))%Md fl=K8(fl,kh)%Md"
+     }
+    ],
+    "note": "Constants are fetched by id through three decryptor functions at the moment an instruction uses them, with a rolling guard key (the state value must match). Per-string stream keyed by id and length. The key also takes a Roblox environment fingerprint."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Re-implemented the text decode (custom base91), the LZ decompression and the offset table in Python for the first sample: 464 records and every record length matched the offset table, but the per-string XOR stream is seeded from a fingerprint of the Roblox runtime (ClassName values, Vector3 maths, a raycast distance) mixed into the key; my reconstruction of that value gave unreadable output, so no program string was recovered. Bytecode blocks are additionally keyed by a rolling state.",
+    "count_decoded": 0,
+    "count_total": 0,
+    "count_method": "not decoded",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 74815,
+      "quote": "!m>5#luf3p)Ebxgrd*OL-nFDhBjP9Za:+z1J8Gecv62W&K}%yUqR@(wks]oIT[t^S?V$NA=YH07{XCi4<./QM"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 85594,
+      "quote": "local kh=(K9[lb[55567]]+fi+(jJ*kV))%Md fl=K8(fl,kh)%Md"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 77890,
+      "quote": "K9[lb[21200]]=(function()local Ad={}local Ax=MM(Al)"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 76744,
+      "quote": "local function fT(fN,fQ)local fg={}local fV,fz=1,1 while fz<=fQ do"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 80795,
+      "quote": "Ag=(Ag*299+Am+117)%Md local Ab=((90*2429+88*7832+1618285368)%Ml)AG=(AG+Ag)%Ml"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found outside the virtualized interpreter."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only environment globals (as escape strings) and the obfuscator's own fingerprint probes (Players, Folder, GetService) are readable; those are machinery, not program text."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 162187,
+      "quote": "if Y3~=Y0 then do local Y8=(Y3+1);repeat Y8=(Y8*1103515245+12345)%Ml until Y8==0 end end",
+      "purpose": "Compares a hash of the data table with an expected value; on mismatch loops forever.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 35572,
+      "quote": "if _ENV~=K1 then l5=1;Mj((0-((79*2429+84*7832-848870)%Ml)))end",
+      "purpose": "Compares _ENV with the expected table; flags integrity state and calls the error/loop helper.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 35690,
+      "quote": "if Mn~=(42-17)then l5=1;Mj((Mn or 0)+1)end",
+      "purpose": "Counts the entries of _ENV and compares with 25; flags integrity state on mismatch.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 170109,
+      "quote": "local D0=D4 or D9 or D6 or D1 or D2 or D3 if D0 then Bb[9596]=0 return end",
+      "purpose": "Compares pcall/rawget/type/debug functions against saved originals every 64th instruction or block; zeroes the key state and returns (corrupts execution).",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 106825,
+      "quote": "if th>1 then K9[lb[le[46087]]](K0,K9[lb[le[50184]]],K9[lb[14078]])",
+      "purpose": "Self-test of string.match behaviour (hook detection); more than one failure triggers a corrupting helper.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     }
+    ],
+    "note": "Checks are plain Lua outside the encrypted data."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator runtime (fingerprint probes, decoders, interpreter) was established; no program action was recovered.",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 169740,
+      "quote": "while DW>0 do local Dn=pe[po]local Dm=(Dn==nil)if Dm then K9[lb[18940]](Bb,po,fl,BJ)end"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 7553,
+      "quote": "local dW=(dV+l3+(da*257)+(dr%65536)+21417)%dj"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 85594,
+      "quote": "local kh=(K9[lb[55567]]+fi+(jJ*kV))%Md fl=K8(fl,kh)%Md"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 166201,
+      "quote": "local cc=K8(K9[lb[65093]],K8(cR,K8(ct,K8(cU,K8(ci,cY)))))cc=K8(cc,K1[((230-3-178))]or 0)%Md"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 80795,
+      "quote": "Ag=(Ag*299+Am+117)%Md local Ab=((90*2429+88*7832+1618285368)%Ml)AG=(AG+Ag)%Ml"
+     }
+    ],
+    "note": "Integrity values (environment fingerprint l3/l5, hook-test results, hash of data) are mixed into the name-decoder key, the rolling string guard key, the block key chain and, for strings, the AG key; tampering silently corrupts decoding."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 200360,
+      "quote": "local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536 local _rpq=_aei%256 _eux=K8(_eux,_rpq)_nuz=K8(_nuz,(_aei-_rpq)/256)pL[po]=_eux+256 pw[po]=_nuz"
+     },
+     {
+      "file": "040ef632a468e001.lua",
+      "offset": 169740,
+      "quote": "while DW>0 do local Dn=pe[po]local Dm=(Dn==nil)if Dm then K9[lb[18940]](Bb,po,fl,BJ)end"
+     }
+    ],
+    "note": "Blocks are decoded into the instruction arrays on first execution and handlers write decrypted operands back (flag +256); after that they stay plain. The rolling key only orders decryption, it does not re-encrypt."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 74815,
+        "quote": "!m>5#luf3p)Ebxgrd*OL-nFDhBjP9Za:+z1J8Gecv62W&K}%yUqR@(wks]oIT[t^S?V$NA=YH07{XCi4<./QM"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless text encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 166201,
+        "quote": "local cc=K8(K9[lb[65093]],K8(cR,K8(ct,K8(cU,K8(ci,cY)))))cc=K8(cc,K1[((230-3-178))]or 0)%Md"
+       },
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 169740,
+        "quote": "while DW>0 do local Dn=pe[po]local Dm=(Dn==nil)if Dm then K9[lb[18940]](Bb,po,fl,BJ)end"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Seeds are literal constants in the file and the rest of the key chain comes from block data, so it is recomputable; a wrong guess is detectable because decoded opcodes must fall in the valid range.",
+      "key_evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 162409,
+        "quote": "K9[lb[59316]]=334343893 K9[lb[57138]]=116688751 K9[lb[35696]]=2022575560 K9[lb[65093]]=979898037"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 200360,
+        "quote": "local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536 local _rpq=_aei%256 _eux=K8(_eux,_rpq)_nuz=K8(_nuz,(_aei-_rpq)/256)pL[po]=_eux+256 pw[po]=_nuz"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Key is a literal constant plus the instruction position, so it is computable from the file; operands are range-checkable after unmasking.",
+      "key_evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 200360,
+        "quote": "local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536 local _rpq=_aei%256 _eux=K8(_eux,_rpq)_nuz=K8(_nuz,(_aei-_rpq)/256)pL[po]=_eux+256 pw[po]=_nuz"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 86123,
+        "quote": "local kb=(AG+(jJ*kz)+(fL*131)+58214+32085+((0%65536)*17)+21417)%Ml"
+       },
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 85594,
+        "quote": "local kh=(K9[lb[55567]]+fi+(jJ*kV))%Md fl=K8(fl,kh)%Md"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 31,
+      "bruteforce": true,
+      "bruteforce_how": "Key seed adds a runtime fingerprint of up to 31 bits to a file constant; try every value and accept the one where each record decodes to printable text of the length in the offset table (I could not reproduce the fingerprint by hand).",
+      "key_evidence": [
+       {
+        "file": "040ef632a468e001.lua",
+        "offset": 80795,
+        "quote": "Ag=(Ag*299+Am+117)%Md local Ab=((90*2429+88*7832+1618285368)%Ml)AG=(AG+Ag)%Ml"
+       }
+      ]
+     }
+    ],
+    "note": "Text decode (base91-like) plus decompression at load; instruction blocks XORed with an LCG-derived keystream (software bitwise XOR loop) decrypted when the block first runs; operand pairs unmasked with a per-position key on first run and written back; strings use a per-byte LCG keystream decrypted at first use and cached."
+   }
+  },
+  "05416e0e3b7ea617.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 222964,
+      "quote": "while Ng>0 do local NE=vP[vT]local Nb=(NE==nil)if Nb then f2[gS[46306]](z4,vT,wH,zT)end"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 248099,
+      "quote": "elseif kU<=6 then v3=vL[vU[vT]]vL[vP[vT]]=#v3"
+     }
+    ],
+    "note": "Interpreter loop reads one instruction at a time from opcode/operand arrays decoded block by block; handlers use register fields from the decoded arrays (e.g. the length handler). Not source-level code."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 223196,
+      "quote": "if nw==1 then if kU<=80 then if kU<=28 then if kU<=10 then"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 223167,
+      "quote": "local nw=nR[(kU or 0)+1]or 0"
+     }
+    ],
+    "note": "Nested if/elseif comparisons of the opcode against numbers. The opcode is first mapped to one of 8 handler families by a fixed table (nR), each family having its own comparison tree."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 305555,
+      "quote": "local _mhu=(3176932931+vT*73+(0)*17)%65536 local _hqw=_mhu%256 _slh=gg(_slh,_hqw)_brl=gg(_brl,(_mhu-_hqw)/256)vP[vT]=_slh+256 vU[vT]=_brl"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 215495,
+      "quote": "local Bx=gg(f2[gS[54089]],gg(Bq,gg(Bz,gg(BG,gg(Bv,BD)))))Bx=gg(Bx,f0[(56-49)]or 0)%Fa"
+     }
+    ],
+    "note": "Operands stay encrypted in the arrays: whole 64-instruction blocks are decrypted on first execution with a keyed stream, and individual handlers decrypt their own operand fields from a per-position key when first run (and write the result back)."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 248099,
+      "quote": "elseif kU<=6 then v3=vL[vU[vT]]vL[vP[vT]]=#v3"
+     }
+    ],
+    "note": "Handlers do one VM operation each; the only look-ahead is a peek at the next opcode."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 251674,
+      "quote": "v3=vP[vT]v8=vU[vT]v2=vX[vT]local NS=vO or 0 local t3=false v7=vL[v3]if v8==0 then v5=vO-v3-1 else v5=v8-1 end if v2==0 t"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 261375,
+      "quote": "v3=vP[vT]v8=vU[vT]v2=vX[vT]local NS=vO or 0 local t3=false v7=vL[v3]if v8==0 then v5=vO-v3-1 else v5=v8-1 end if v2==0 t"
+     }
+    ],
+    "note": "Identical handler bodies are present under two different opcodes in different handler families."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 214266,
+      "quote": "if x5[2488]then return end if Bf~=zT then return end if x9~=wH then return end"
+     }
+    ],
+    "note": "Deserializer and block decoder are sequential readers with guard returns; no state-number blocks."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 63141,
+      "quote": "en3Bht1i!}a.bf+M7udw9qVrjv(*C2N/pUL%?DyS@$TO&^)AxmZXYcJW[E><l:P4KgF{#GzQs]-0R=8kI6Ho5"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 215495,
+      "quote": "local Bx=gg(f2[gS[54089]],gg(Bq,gg(Bz,gg(BG,gg(Bv,BD)))))Bx=gg(Bx,f0[(56-49)]or 0)%Fa"
+     }
+    ],
+    "note": "Custom 91-symbol text decode, LZ-style decompression, then a keyed XOR stream per 64-instruction block whose seed mixes block data hashes and fixed seeds, rolled with a state value."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 71923,
+      "quote": "local j3=(f2[gS[48937]]+wu+(it*po))%Fa wH=gg(wH,j3)%Fa"
+     }
+    ],
+    "note": "Constants are fetched by id through three decryptor functions at the moment an instruction uses them, with a rolling guard key (the state value must match). Per-string stream keyed by id and length."
+   },
+   "static_decode": {
+    "answer": "not_decoded",
+    "decoded": [],
+    "method": "Re-implemented the text decode (custom base91), the LZ decompression and the offset table in Python for the first sample: 464 records and every record length matched the offset table, but the per-string XOR stream is seeded from a fingerprint of the Roblox runtime (ClassName values, Vector3 maths, a raycast distance) mixed into the key; my reconstruction of that value gave unreadable output, so no program string was recovered. Bytecode blocks are additionally keyed by a rolling state.",
+    "count_decoded": 0,
+    "count_total": 0,
+    "count_method": "not decoded",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 63141,
+      "quote": "en3Bht1i!}a.bf+M7udw9qVrjv(*C2N/pUL%?DyS@$TO&^)AxmZXYcJW[E><l:P4KgF{#GzQs]-0R=8kI6Ho5"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 71923,
+      "quote": "local j3=(f2[gS[48937]]+wu+(it*po))%Fa wH=gg(wH,j3)%Fa"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found outside the virtualized interpreter."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only environment globals (as escape strings) and the obfuscator's own fingerprint probes (Players, Folder, GetService) are readable; those are machinery, not program text."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 164766,
+      "quote": "if va~=ve then do local vV=(va+1);repeat vV=(vV*1103515245+12345)%FN until vV==0 end end",
+      "purpose": "Compares a hash of the data table with an expected value; on mismatch loops forever.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 27927,
+      "quote": "if _ENV~=f0 then sf=1;Fe((0-((67*7445+146*6192-1401854)%FN)))end",
+      "purpose": "Compares _ENV with the expected table; flags integrity state and calls the error/loop helper.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 28047,
+      "quote": "if Rw~=(42-17)then sf=1;Fe((Rw or 0)+1)end",
+      "purpose": "Counts the entries of _ENV and compares with 25; flags integrity state on mismatch.",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on detection it spins in a silent LCG loop (Rg) or zeroes the key state; no message."
+     }
+    ],
+    "note": "Checks are plain Lua outside the encrypted data."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only the obfuscator runtime (fingerprint probes, decoders, interpreter) was established; no program action was recovered.",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 222964,
+      "quote": "while Ng>0 do local NE=vP[vT]local Nb=(NE==nil)if Nb then f2[gS[46306]](z4,vT,wH,zT)end"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 7545,
+      "quote": "local sX=(sA+g1+(sW*257)+(sl%65536)+21417)%sF"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 71923,
+      "quote": "local j3=(f2[gS[48937]]+wu+(it*po))%Fa wH=gg(wH,j3)%Fa"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 215495,
+      "quote": "local Bx=gg(f2[gS[54089]],gg(Bq,gg(Bz,gg(BG,gg(Bv,BD)))))Bx=gg(Bx,f0[(56-49)]or 0)%Fa"
+     }
+    ],
+    "note": "Integrity values (environment fingerprint l3/l5, hook-test results, hash of data) are mixed into the name-decoder key, the rolling string guard key, the block key chain and, for strings, the AG key; tampering silently corrupts decoding."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 305555,
+      "quote": "local _mhu=(3176932931+vT*73+(0)*17)%65536 local _hqw=_mhu%256 _slh=gg(_slh,_hqw)_brl=gg(_brl,(_mhu-_hqw)/256)vP[vT]=_slh+256 vU[vT]=_brl"
+     },
+     {
+      "file": "05416e0e3b7ea617.lua",
+      "offset": 222964,
+      "quote": "while Ng>0 do local NE=vP[vT]local Nb=(NE==nil)if Nb then f2[gS[46306]](z4,vT,wH,zT)end"
+     }
+    ],
+    "note": "Blocks are decoded into the instruction arrays on first execution and handlers write decrypted operands back (flag +256); after that they stay plain. The rolling key only orders decryption, it does not re-encrypt."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 63141,
+        "quote": "en3Bht1i!}a.bf+M7udw9qVrjv(*C2N/pUL%?DyS@$TO&^)AxmZXYcJW[E><l:P4KgF{#GzQs]-0R=8kI6Ho5"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless text encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "instructions",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 215495,
+        "quote": "local Bx=gg(f2[gS[54089]],gg(Bq,gg(Bz,gg(BG,gg(Bv,BD)))))Bx=gg(Bx,f0[(56-49)]or 0)%Fa"
+       },
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 222964,
+        "quote": "while Ng>0 do local NE=vP[vT]local Nb=(NE==nil)if Nb then f2[gS[46306]](z4,vT,wH,zT)end"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Seeds are literal constants in the file and the rest of the key chain comes from block data, so it is recomputable; a wrong guess is detectable because decoded opcodes must fall in the valid range.",
+      "key_evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 212103,
+        "quote": "f2[gS[11701]]=2102983620 f2[gS[60663]]=32861766 f2[gS[32063]]=172400447 f2[gS[54089]]=1026301916"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 305555,
+        "quote": "local _mhu=(3176932931+vT*73+(0)*17)%65536 local _hqw=_mhu%256 _slh=gg(_slh,_hqw)_brl=gg(_brl,(_mhu-_hqw)/256)vP[vT]=_slh+256 vU[vT]=_brl"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": true,
+      "bruteforce_how": "Key is a literal constant plus the instruction position, so it is computable from the file; operands are range-checkable after unmasking.",
+      "key_evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 305555,
+        "quote": "local _mhu=(3176932931+vT*73+(0)*17)%65536 local _hqw=_mhu%256 _slh=gg(_slh,_hqw)_brl=gg(_brl,(_mhu-_hqw)/256)vP[vT]=_slh+256 vU[vT]=_brl"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 72840,
+        "quote": "pt=((pt*1664525)+1013904223+(it*pq)+(wm*131)+(Hg*17)+((0%65536)*3)+1831565813)%FN"
+       },
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 71923,
+        "quote": "local j3=(f2[gS[48937]]+wu+(it*po))%Fa wH=gg(wH,j3)%Fa"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 31,
+      "bruteforce": true,
+      "bruteforce_how": "Key seed adds a runtime fingerprint of up to 31 bits to a file constant; try every value and accept the one where each record decodes to printable text of the length in the offset table (I could not reproduce the fingerprint by hand).",
+      "key_evidence": [
+       {
+        "file": "05416e0e3b7ea617.lua",
+        "offset": 71923,
+        "quote": "local j3=(f2[gS[48937]]+wu+(it*po))%Fa wH=gg(wH,j3)%Fa"
+       }
+      ]
+     }
+    ],
+    "note": "Text decode (base91-like) plus decompression at load; instruction blocks XORed with an LCG-derived keystream (software bitwise XOR loop) decrypted when the block first runs; operand pairs unmasked with a per-position key on first run and written back; strings use a per-byte LCG keystream decrypted at first use and cached."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "0328d8538171db08.lua",
+     "offset": 711211,
+     "quote": "<>:*UZa97b8eziGmtjOp2Y?yf!+E/6RL5JFB10CcxNl[DV=WS4M-vgqXT#P]n}%{s(h@r.HQ$K3kIw^)&Adou"
+    },
+    {
+     "file": "040ef632a468e001.lua",
+     "offset": 74815,
+     "quote": "!m>5#luf3p)Ebxgrd*OL-nFDhBjP9Za:+z1J8Gecv62W&K}%yUqR@(wks]oIT[t^S?V$NA=YH07{XCi4<./QM"
+    },
+    {
+     "file": "05416e0e3b7ea617.lua",
+     "offset": 63141,
+     "quote": "en3Bht1i!}a.bf+M7udw9qVrjv(*C2N/pUL%?DyS@$TO&^)AxmZXYcJW[E><l:P4KgF{#GzQs]-0R=8kI6Ho5"
+    }
+   ],
+   "note": "Text decode alphabet (91-symbol table kept in the loader and the 85-symbol table) is a different permutation in each sample, and each loader starts from a different initial state; a decoder for one sample decodes garbage on another. The overall structure (decode, decompress, offset table) is the same."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "The same operation reads the same operand fields in each sample (destination first field, source second); only key constants change."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "0328d8538171db08.lua",
+     "offset": 986674,
+     "quote": "if AY==218 then Ab[AS[Ar]]=#Ab[AU[Ar]]AX=true end"
+    },
+    {
+     "file": "040ef632a468e001.lua",
+     "offset": 220983,
+     "quote": "if pS==131 then DR=pj[pL[po]]pj[pe[po]]=#DR ph=true end"
+    },
+    {
+     "file": "05416e0e3b7ea617.lua",
+     "offset": 248099,
+     "quote": "elseif kU<=6 then v3=vL[vU[vT]]vL[vP[vT]]=#v3"
+    }
+   ],
+   "note": "Length handler is opcode 218 in one sample, 131 in another, and opcode 6 inside a handler family in the third."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "initial rolling guard/state key",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0328d8538171db08.lua",
+       "offset": 711381,
+       "quote": "local Cu=(1132485560+14291)"
+      },
+      {
+       "file": "040ef632a468e001.lua",
+       "offset": 75480,
+       "quote": "local fl=(606084548+30151)"
+      },
+      {
+       "file": "05416e0e3b7ea617.lua",
+       "offset": 63373,
+       "quote": "local wH=(1024493811+2712)"
+      }
+     ]
+    },
+    {
+     "stage": "block-key seeds",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0328d8538171db08.lua",
+       "offset": 878514,
+       "quote": "g0[JV[55568]]=2107625576 g0[JV[7028]]=110184898 g0[JV[10975]]=266365097 g0[JV[45352]]=1427518237"
+      },
+      {
+       "file": "040ef632a468e001.lua",
+       "offset": 162409,
+       "quote": "K9[lb[59316]]=334343893 K9[lb[57138]]=116688751 K9[lb[35696]]=2022575560 K9[lb[65093]]=979898037"
+      },
+      {
+       "file": "05416e0e3b7ea617.lua",
+       "offset": 212103,
+       "quote": "f2[gS[11701]]=2102983620 f2[gS[60663]]=32861766 f2[gS[32063]]=172400447 f2[gS[54089]]=1026301916"
+      }
+     ]
+    },
+    {
+     "stage": "operand first-run key base",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0328d8538171db08.lua",
+       "offset": 928615,
+       "quote": "local _ytu=(3284378731+Ar*73+(0)*17)%65536 local _fkk=_ytu%256 _kxh=g8(_kxh,_fkk)_tlz=g8(_tlz,(_ytu-_fkk)/256)AS[Ar]=_kxh+256 AU[Ar]=_tlz"
+      },
+      {
+       "file": "040ef632a468e001.lua",
+       "offset": 200360,
+       "quote": "local _aei=(2758591749+po*73+((pe[po]or 0))*17)%65536 local _rpq=_aei%256 _eux=K8(_eux,_rpq)_nuz=K8(_nuz,(_aei-_rpq)/256)pL[po]=_eux+256 pw[po]=_nuz"
+      },
+      {
+       "file": "05416e0e3b7ea617.lua",
+       "offset": 305555,
+       "quote": "local _mhu=(3176932931+vT*73+(0)*17)%65536 local _hqw=_mhu%256 _slh=gg(_slh,_hqw)_brl=gg(_brl,(_mhu-_hqw)/256)vP[vT]=_slh+256 vU[vT]=_brl"
+      }
+     ]
+    },
+    {
+     "stage": "name-decoder key (fingerprint mixed)",
+     "same_in_all": true,
+     "evidence": [
+      {
+       "file": "0328d8538171db08.lua",
+       "offset": 7566,
+       "quote": "local bN=(bF+J1+(bu*257)+(bD%65536)+21417)%bb"
+      },
+      {
+       "file": "040ef632a468e001.lua",
+       "offset": 7553,
+       "quote": "local dW=(dV+l3+(da*257)+(dr%65536)+21417)%dj"
+      },
+      {
+       "file": "05416e0e3b7ea617.lua",
+       "offset": 7545,
+       "quote": "local sX=(sA+g1+(sW*257)+(sl%65536)+21417)%sF"
+      }
+     ]
+    }
+   ],
+   "note": "Per-sample constants differ; the key-derivation code shape is the same."
+  }
+ }
+}

@@ -1,0 +1,1391 @@
+{
+ "group": "lps",
+ "samples": {
+  "39104baedcc749df.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 2317,
+      "quote": "while(R.My)do local ty=vE;local pU=ty[69];vE=ty[72];if((pU%11)==0 and R:AD(R,ty,69,79,89,77,oM,Nd))then"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "Instruction tables ty with opcode ty[69], operands ty[79]/ty[89]/ty[77], next pointer ty[72]; interpreter loop reads them one at a time.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 2463,
+      "quote": "if pU<122 then if(pU<60)then if(pU<30)then if pU<12 then"
+     }
+    ],
+    "note": "Binary comparison tree on pU.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "operand_decoding": {
+    "answer": "decoded_on_load",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 47279,
+      "quote": "zn.GA=zn.sb(zn.sb(zn.As,zn.fy),zn.CW);"
+     }
+    ],
+    "note": "Bytecode stream is read through a chained XOR reader (key = previous plaintext byte, start 231) while deserializing; handlers then read ty[..] plainly. Per-instruction checksum (AD) is verification only.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "Handlers do single operations.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 4142,
+      "quote": "(qc)[ty[79]]=qc[ty[89]];"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 14708,
+      "quote": "(qc)[ty[79]]=qc[ty[89]];"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 12070,
+      "quote": "(qc)[ty[79]]=qc[ty[89]]+qc[ty[77]];"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 24950,
+      "quote": "(qc)[ty[79]]=qc[ty[89]]+qc[ty[77]];"
+     }
+    ],
+    "note": "MOVE (R[a]=R[b]) and ADD each implemented by two opcode branches.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     }
+    ],
+    "note": "Deserializer reader functions are state-number blocks (if(701==oc)... elseif(799==oc)...).",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 34257,
+      "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 44013,
+      "quote": "Dv=Enum.CompressionAlgorithm.Zstd"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     }
+    ],
+    "note": "ascii85-style text, Zstd, then keyed chained XOR stream.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 32691,
+      "quote": "fK=Co.Nu(Th[1]or Co.ZI,\".\",function(Vn)local HV=Co.tK(Vn,1,1)if(HV==nil)then HV=0 end local sU=Co.sb(HV,jB)jB=sU%256 return Co.OI[sU]or Co.ZI end)"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 20498,
+      "quote": "(qc)[ty[79]]=qc[ty[89]][R:Tc(U,ty[77])]"
+     }
+    ],
+    "note": "String constants kept as {raw,seed}; decrypted by a running-key XOR on first index through __index/Tc, then cached.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Pew and LPS say Hi!",
+     "https://ib2.dev/absent/lua/loader.lua",
+     ":(%d+):",
+     "Aimbot",
+     "antiCrack",
+     "getthreadidentity",
+     "HapticService"
+    ],
+    "method": "Python: drop 'LPS/' prefix, ascii85 (LE words), Zstd to inner file, then same chain as eb54 sample.",
+    "count_decoded": 729,
+    "count_total": 729,
+    "count_method": "tag 0x13 string records of the inner constant pool",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.lua",
+      "offset": 0,
+      "quote": "return(function(a,b,c,d,e,f,g,h,i,j,k,l,m,n)local function o(p)local j=e(p,\"[^!-uz]\",j)"
+     },
+     {
+      "file": "39104baedcc749df.lua",
+      "offset": 48484,
+      "quote": "Enum.CompressionAlgorithm.Zstd,setmetatable,\"\",(loadstring or load),buffer.fromstring,buffer.tostring,game:GetService(\"EncodingService\"))(...)"
+     }
+    ],
+    "note": "Pool mostly decoy-like env names."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 44712,
+      "quote": "Rz=(((((Li)or 0))*257)+(((sk[DR])~=nil)and 3 or 1)+(((sk[Pm])~=nil)and 5 or 2)+(((sk[CR])~=nil)and 7 or 4))%65521",
+      "purpose": "per-instruction field checksum compared with stored value (AD); mismatch diverts to junk path wG and returns silently",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on mismatch it jumps to a terminate sentinel or a junk path; no message."
+     }
+    ],
+    "note": "Called every 11th opcode.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "behavior": "Same program as eb54 sample; only partially understood.",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.lua",
+      "offset": 417,
+      "quote": "local a=n:DecompressBuffer(a,h)local a=m(a)return k(a)end)"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 44712,
+      "quote": "Rz=(((((Li)or 0))*257)+(((sk[DR])~=nil)and 3 or 1)+(((sk[Pm])~=nil)and 5 or 2)+(((sk[CR])~=nil)and 7 or 4))%65521"
+     },
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 2317,
+      "quote": "while(R.My)do local ty=vE;local pU=ty[69];vE=ty[72];if((pU%11)==0 and R:AD(R,ty,69,79,89,77,oM,Nd))then"
+     }
+    ],
+    "note": "Instruction checksum mismatch silently diverts control flow (wG).",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "39104baedcc749df.layer.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "No writes into instruction tables found.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 34257,
+        "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+       },
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 44013,
+        "quote": "Dv=Enum.CompressionAlgorithm.Zstd"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 46070,
+        "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "Start key is derived in plain Lua from small constants (As,fy,CW); only 256 values, and the decoded header/constant-pool tags must parse.",
+      "key_evidence": [
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 47279,
+        "quote": "zn.GA=zn.sb(zn.sb(zn.As,zn.fy),zn.CW);"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 32691,
+        "quote": "fK=Co.Nu(Th[1]or Co.ZI,\".\",function(Vn)local HV=Co.tK(Vn,1,1)if(HV==nil)then HV=0 end local sU=Co.sb(HV,jB)jB=sU%256 return Co.OI[sU]or Co.ZI end)"
+       },
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 20498,
+        "quote": "(qc)[ty[79]]=qc[ty[89]][R:Tc(U,ty[77])]"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "Per-string seed is the running stream state recorded by the loader (readable code); 256 seeds, result must map to printable text.",
+      "key_evidence": [
+       {
+        "file": "39104baedcc749df.layer.lua",
+        "offset": 41211,
+        "quote": "if(not(pl~=19))then dp=true;local LC=FL:uE(FL.GA);local fd=FL.oq;local pP=(FL.GA or 0);"
+       }
+      ]
+     }
+    ],
+    "note": "Chained XOR over the stream, plus a second chained XOR per string at first use.",
+    "reviewer": "Reviewer: the packed VM is now quoted from its unpacked layer 39104baedcc749df.layer.lua (umbra/layers.py, ascii85 then Zstd, no key), which is byte-identical to eb54f21f1ed0d40d.lua, so this answer and its quotes are that sample's; changed from the baseline answer."
+   }
+  },
+  "3d0fc85d29575cd4.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24084,
+      "quote": "while((Eg.Ef and(RV~=Sq))or false)do local vs=MU;local WQ=vs[xR];MU=vs[Ll];"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24931,
+      "quote": "(qD)[vs[KR]]=qD[vs[jN]]^qD[vs[Ce]];"
+     }
+    ],
+    "note": "Register VM (qD) over instruction tables vs with field indices read from a per-function header; closures kept outside the VM."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24316,
+      "quote": "if(WQ<326_46)then if WQ<0B_1000_0_1100011_0_00_ then if WQ<0X2100 then"
+     }
+    ],
+    "note": "Nested numeric comparison tree on decrypted opcode WQ."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24251,
+      "quote": "WQ=(((((WQ or 0)+0x6_CBB)*0xD7E9)+0x_DA0F__)%0B1111111111110001);"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 86909,
+      "quote": "YK=((((bo:vo(bo.yI)*0X17)+0B11001010))%0_X100);"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24193,
+      "quote": "if((uR or 0)~=Nx)then WQ=Sq;else uR=0;end;"
+     }
+    ],
+    "note": "Opcode stored encrypted (affine mod 65521) and decrypted every time an instruction runs; operand fields also tied to a counter check."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24931,
+      "quote": "(qD)[vs[KR]]=qD[vs[jN]]^qD[vs[Ce]];"
+     }
+    ],
+    "note": "No handler with four or more chained VM operations found."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24698,
+      "quote": "(qD)[vs[KR]]=QW(vs[jN]);"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 29886,
+      "quote": "(qD)[vs[KR]]=QW(vs[jN]);"
+     }
+    ],
+    "note": "Same constant-load handler reached through different opcode branches."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 84144,
+      "quote": "Ps=function(xm)local jd;local ne;local mP;local sz;local rv;local uc;local RQ;local Qa;local Yg=(0);"
+     }
+    ],
+    "note": "Prototype deserializer Ps is a state machine selected by rD."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 60706,
+      "quote": "Av=HX.Cc(Av,\"[^!-uz]\",HX.Xi);"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 60818,
+      "quote": "Av=HX.Cc(Av,\"z\",\"!!!!!\");"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 13150,
+      "quote": "B=E.Ju(E.gS,E.QK+1);E.yI=B;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 1529958,
+      "quote": "px.yI=px.AS(px.AS(px.eR,px.tg),px.yZ);"
+     }
+    ],
+    "note": "ascii85, Zstd, chained XOR keyed stream, plus affine opcode encoding."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 86169,
+      "quote": "for Ul=1,#jp do TG=TG..bo.oN[bo.AS(bo.Mm(jp,Ul,Ul),ZK)];ZK=((ZK*0b10_00001)+fH+vX+ef+(Ul*7))%256;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 85220,
+      "quote": "if(ZX==33)then MD=true;local xE=bo:yF();ne[oJ]=xE;jd[oJ]=nil;end;"
+     }
+    ],
+    "note": "Constants hold a numeric id; the cipher key is derived from that id; string decrypted when indexed, flag byte, then cached."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "AK ADMIN",
+     "enter authentication key...",
+     "!toggleui",
+     "Destroys all AK Admin GUIs and stops all functions.",
+     "AKAdminLoaded",
+     "queue_on_teleport",
+     "invalid_key",
+     "Authenticate"
+    ],
+    "method": "Python: ascii85, zstd, chained XOR (start 171), read tail offset table, string table at JN (varint id, u32 len, raw bytes, chain continues), then per-id key ZK=(id//12)%256 with ZK=(ZK*65+fH+vX+ef+i*7)%256 XOR; first byte is a flag.",
+    "count_decoded": 1273,
+    "count_total": 1276,
+    "count_method": "entries in the string table (IU=1276); 1273 decrypt with flag byte 1, 1259 fully printable",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 86169,
+      "quote": "for Ul=1,#jp do TG=TG..bo.oN[bo.AS(bo.Mm(jp,Ul,Ul),ZK)];ZK=((ZK*0b10_00001)+fH+vX+ef+(Ul*7))%256;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 85220,
+      "quote": "if(ZX==33)then MD=true;local xE=bo:yF();ne[oJ]=xE;jd[oJ]=nil;end;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 60706,
+      "quote": "Av=HX.Cc(Av,\"[^!-uz]\",HX.Xi);"
+     }
+    ],
+    "note": "A few short random-looking strings may be decoys; most are used by the AK ADMIN GUI."
+   },
+   "opt_out": {
+    "items": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 8,
+      "end": 5374,
+      "quote": "Ec=function(a,a)return function()local b=a[1][12]()[a[2][5]]"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 6087,
+      "end": 6970,
+      "quote": "Lz=function(a,a)return function(b)if not b then return nil e"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 7203,
+      "end": 7546,
+      "quote": "Eh=function(a,a)return function(b)local c,d=0.1,100 a[1][a[1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 8361,
+      "end": 8714,
+      "quote": "gM=function(a,a)return function()if a[1][8]()or a[2][12]()th"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 8715,
+      "end": 10550,
+      "quote": "PK=function(a,a)return function(b)local c={};if not b then r"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 13891,
+      "end": 14176,
+      "quote": "dN=function(a,a)return function()local b=a[1][10]()(a[2][7],"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 15173,
+      "end": 15434,
+      "quote": "lw=function(a,a)return function(b)local c=a[1][a[1][1]]().fl"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 15497,
+      "end": 18149,
+      "quote": "JR=function(a,a)return function(b)if not a[1][8]()or not a[2"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 18728,
+      "end": 19317,
+      "quote": "MW=function(a,a)return function()if not a[1][9]()[a[2][14]]o"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 20758,
+      "end": 21157,
+      "quote": "cG=function(a,a)return function()a[1][13]()[a[2][5]](a[3][14"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 21158,
+      "end": 21668,
+      "quote": "ao=function(a,a)return function()a[2][14](a[1][10]);local b="
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 22973,
+      "end": 23496,
+      "quote": "NG=function(a,a)return function(b)local c=b[a[1][3]]if not c"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 58989,
+      "end": 59437,
+      "quote": "eP=function(a,a)return function(b)a[1][9](b);if b==a[2][11]t"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 59504,
+      "end": 60115,
+      "quote": "PS=function(a,a)return function()local b=#a[1][12]()[a[2][11"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 61669,
+      "end": 62460,
+      "quote": "uB=function(a,a)return function()while a[1][7]()[a[2][3]](a["
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 62461,
+      "end": 63985,
+      "quote": "Ux=function(a,a)return function()if not a[1][3]()[a[2][14]]t"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 65160,
+      "end": 65551,
+      "quote": "Rd=function(a,a)return function(b,c)local d,e=#b,#c local f="
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 65581,
+      "end": 68940,
+      "quote": "Yw=function(a,a)return function(b,c)if a[1][13]()then a[2][1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 68969,
+      "end": 69456,
+      "quote": "CY=function(a,a)return function(b,c,d,e)if d then if a[1][5]"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 69457,
+      "end": 69937,
+      "quote": "Pg=function(a,a)return function(b)if not b or b==a[1][13]the"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 70707,
+      "end": 71037,
+      "quote": "DN=function(a,a)return function(b,c,d)local e=a[1][13]()[a[2"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 71054,
+      "end": 71900,
+      "quote": "Gh=function(a,a)return function()local b=a[1][3]()()if not b"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 71916,
+      "end": 72441,
+      "quote": "tx=function(a,a)return function()a[2][5](a[1][15]);local b=a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 72442,
+      "end": 73108,
+      "quote": "cz=function(a,a)return function(b)if not b or not b[a[3][11]"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 73109,
+      "end": 74516,
+      "quote": "nu=function(a,a)return function(b,c)local b=a[1][12]()[a[2]["
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 74532,
+      "end": 75397,
+      "quote": "JL=function(a,a)return function(b)if b.UserInputType~=a[1][a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 75398,
+      "end": 75745,
+      "quote": "dP=function(a,a)return function()while a[1][5]()and a[1][5]("
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 76245,
+      "end": 76643,
+      "quote": "zV=function(a,a)return function()if a[1][14]()or not a[2][14"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 77632,
+      "end": 77977,
+      "quote": "VT=function(a,a)return function(b)local c,d=0.1,100 a[1][a[1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 78818,
+      "end": 79104,
+      "quote": "Cu=function(a,a)return function(b)a[1][13]()[b[a[2][3]]]=nil"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 79212,
+      "end": 79916,
+      "quote": "Ox=function(a,a)return function(b)local c=a[1][3]if b and b~"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 90920,
+      "end": 92567,
+      "quote": "Dt=function(a,a)return function()return function(b)local c=a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 92577,
+      "end": 94569,
+      "quote": "WF=function(a,a)return function(b,c)if c then return end if "
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 94583,
+      "end": 94787,
+      "quote": "sk=function(a,a)return function()while a[1][9]()<#a[2][14]()"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 94804,
+      "end": 94988,
+      "quote": "fE=function(a,a)return function(b)local c={};if not b then r"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 94994,
+      "end": 95444,
+      "quote": "Pn=function(a,a)return function(b,c)local d=a[1][4]()[a[2][1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 95457,
+      "end": 95964,
+      "quote": "rN=function(a,a)return function(b,c,d)if b[a[1][15]]then a[2"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 95996,
+      "end": 96550,
+      "quote": "Ma=function(a,a)return function(b,c)b[a[1][8]]=a[2][13]()[a["
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 96551,
+      "end": 96900,
+      "quote": "wY=function(a,a)return function()local b,c=a[1][15]()(a[2][1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 97069,
+      "end": 97405,
+      "quote": "my=function(a,a)return function()if not a[1][4]()or not a[2]"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 97425,
+      "end": 97966,
+      "quote": "Kp=function(a,a)return function(b)b[a[1][7]][a[12][9]](b[a[1"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 97982,
+      "end": 103048,
+      "quote": "VE=function(a,a)return function()local b=a[1][7]()[a[2][5]]["
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1523796,
+      "end": 1524035,
+      "quote": "nn=function(a,a)return function(b)a[1][a[1][2]](0.2+b*4.8);a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1524050,
+      "end": 1525500,
+      "quote": "gZ=function(a,a)return function(b)if not a[1][8]()or not a[2"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1526803,
+      "end": 1527686,
+      "quote": "fI=function(a,a)return function(b)for c,d in a[1][12]()do if"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1527687,
+      "end": 1527897,
+      "quote": "LU=function(a,a)return function()local b=a[1][10]while a[2]["
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1536048,
+      "end": 1536682,
+      "quote": "MX=function(a,a)return function(b)local c=(a[1][7]()[a[3][13"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1536683,
+      "end": 1536977,
+      "quote": "jQ=function(a,a)return function(b)if b.UserInputType==a[1][a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1536997,
+      "end": 1537748,
+      "quote": "kL=function(a,a)return function(b)local c=a[1][14]()(b)if c="
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1537749,
+      "end": 1538985,
+      "quote": "ZR=function(a,a)return function()if not a[1][15]()[a[2][9]]t"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1539697,
+      "end": 1540043,
+      "quote": "Vj=function(a,a)return function()if a[1][a[1][1]]()then retu"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1542245,
+      "end": 1544695,
+      "quote": "nr=function(a,a)return function()local b=a[1][5]for c,c in a"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "start": 1544696,
+      "end": 1545047,
+      "quote": "Cb=function(a,a)return function()a[3][11](a[1][10]()[a[2][4]"
+     }
+    ],
+    "note": "Closure factories X=function(a,a)return function(...) hold GUI/program logic with literal messages; constants fetched through a[i][j]."
+   },
+   "exposed_plaintext": {
+    "items": [
+     "[\"Synapse X\"]=Color3.fromRGB(150,100,255)",
+     "Celery=Color3.fromRGB(100,255,100)",
+     "Arceus=Color3.fromRGB(255,215,0)",
+     "Delta=Color3.fromRGB(160,80,255)"
+    ],
+    "note": "Executor color table readable outside closures."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24193,
+      "quote": "if((uR or 0)~=Nx)then WQ=Sq;else uR=0;end;",
+      "purpose": "instruction counter compared; mismatch sets opcode to terminate sentinel",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on mismatch it jumps to a terminate sentinel or a junk path; no message."
+     }
+    ],
+    "note": ""
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "An admin GUI ('AK ADMIN') with key authentication, command bar (!toggleui, !destroy, !reanim), auto-execute and server browser.",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 86169,
+      "quote": "for Ul=1,#jp do TG=TG..bo.oN[bo.AS(bo.Mm(jp,Ul,Ul),ZK)];ZK=((ZK*0b10_00001)+fH+vX+ef+(Ul*7))%256;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 92936,
+      "quote": "a[5][a[5][1]]()(\"Cancelled\",a[4][a[4][1]]().fromRGB(160,160,160),2)"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24193,
+      "quote": "if((uR or 0)~=Nx)then WQ=Sq;else uR=0;end;"
+     },
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 87974,
+      "quote": "Ot[bo.Rl]=(((((((YK)or 0))*0_B1_000_0_0_001_)+(((Wx)~=nil)and 3 or 1)"
+     }
+    ],
+    "note": "Instruction checksums and counter check silently alter execution."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "3d0fc85d29575cd4.lua",
+      "offset": 24251,
+      "quote": "WQ=(((((WQ or 0)+0x6_CBB)*0xD7E9)+0x_DA0F__)%0B1111111111110001);"
+     }
+    ],
+    "note": "Opcode decrypted per use, not written back."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 60706,
+        "quote": "Av=HX.Cc(Av,\"[^!-uz]\",HX.Xi);"
+       },
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 60818,
+        "quote": "Av=HX.Cc(Av,\"z\",\"!!!!!\");"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 13150,
+        "quote": "B=E.Ju(E.gS,E.QK+1);E.yI=B;"
+       },
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 1529958,
+        "quote": "px.yI=px.AS(px.AS(px.eR,px.tg),px.yZ);"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "Start key is a one-byte value built in plain Lua from three constants; 256 candidates, valid header counts and table offsets confirm it.",
+      "key_evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 1529958,
+        "quote": "px.yI=px.AS(px.AS(px.eR,px.tg),px.yZ);"
+       }
+      ]
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "every_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 24251,
+        "quote": "WQ=(((((WQ or 0)+0x6_CBB)*0xD7E9)+0x_DA0F__)%0B1111111111110001);"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 32,
+      "bruteforce": true,
+      "bruteforce_how": "Affine constants are literals in the dispatch code; opcodes must fall in the handler range, so candidates are checkable.",
+      "key_evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 24251,
+        "quote": "WQ=(((((WQ or 0)+0x6_CBB)*0xD7E9)+0x_DA0F__)%0B1111111111110001);"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 86169,
+        "quote": "for Ul=1,#jp do TG=TG..bo.oN[bo.AS(bo.Mm(jp,Ul,Ul),ZK)];ZK=((ZK*0b10_00001)+fH+vX+ef+(Ul*7))%256;"
+       },
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 85220,
+        "quote": "if(ZX==33)then MD=true;local xE=bo:yF();ne[oJ]=xE;jd[oJ]=nil;end;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 32,
+      "bruteforce": true,
+      "bruteforce_how": "Key is computed from the numeric id stored in the constant; a known flag byte (1) at the start of every plaintext confirms it.",
+      "key_evidence": [
+       {
+        "file": "3d0fc85d29575cd4.lua",
+        "offset": 85220,
+        "quote": "if(ZX==33)then MD=true;local xE=bo:yF();ne[oJ]=xE;jd[oJ]=nil;end;"
+       }
+      ]
+     }
+    ],
+    "note": ""
+   }
+  },
+  "eb54f21f1ed0d40d.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 2317,
+      "quote": "while(R.My)do local ty=vE;local pU=ty[69];vE=ty[72];if((pU%11)==0 and R:AD(R,ty,69,79,89,77,oM,Nd))then"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "Instruction tables ty with opcode ty[69], operands ty[79]/ty[89]/ty[77], next pointer ty[72]; interpreter loop reads them one at a time."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 2463,
+      "quote": "if pU<122 then if(pU<60)then if(pU<30)then if pU<12 then"
+     }
+    ],
+    "note": "Binary comparison tree on pU."
+   },
+   "operand_decoding": {
+    "answer": "decoded_on_load",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 47279,
+      "quote": "zn.GA=zn.sb(zn.sb(zn.As,zn.fy),zn.CW);"
+     }
+    ],
+    "note": "Bytecode stream is read through a chained XOR reader (key = previous plaintext byte, start 231) while deserializing; handlers then read ty[..] plainly. Per-instruction checksum (AD) is verification only."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "Handlers do single operations."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 4142,
+      "quote": "(qc)[ty[79]]=qc[ty[89]];"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 14708,
+      "quote": "(qc)[ty[79]]=qc[ty[89]];"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 12070,
+      "quote": "(qc)[ty[79]]=qc[ty[89]]+qc[ty[77]];"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 24950,
+      "quote": "(qc)[ty[79]]=qc[ty[89]]+qc[ty[77]];"
+     }
+    ],
+    "note": "MOVE (R[a]=R[b]) and ADD each implemented by two opcode branches."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     }
+    ],
+    "note": "Deserializer reader functions are state-number blocks (if(701==oc)... elseif(799==oc)...)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 34257,
+      "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 44013,
+      "quote": "Dv=Enum.CompressionAlgorithm.Zstd"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     }
+    ],
+    "note": "ascii85-style text, Zstd, then keyed chained XOR stream."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 32691,
+      "quote": "fK=Co.Nu(Th[1]or Co.ZI,\".\",function(Vn)local HV=Co.tK(Vn,1,1)if(HV==nil)then HV=0 end local sU=Co.sb(HV,jB)jB=sU%256 return Co.OI[sU]or Co.ZI end)"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 20498,
+      "quote": "(qc)[ty[79]]=qc[ty[89]][R:Tc(U,ty[77])]"
+     }
+    ],
+    "note": "String constants kept as {raw,seed}; decrypted by a running-key XOR on first index through __index/Tc, then cached."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Pew and LPS say Hi!",
+     "https://ib2.dev/absent/lua/loader.lua",
+     ":(%d+):",
+     "Aimbot",
+     "antiCrack",
+     "getthreadidentity",
+     "HapticService"
+    ],
+    "method": "Python: strip LPS/ prefix, ascii85 (z->!!!!!, LE words), zstd, then chained XOR (key=prev plaintext byte, start 231), parse constant pool (tag 0x13 string len32, 0x0c double).",
+    "count_decoded": 729,
+    "count_total": 729,
+    "count_method": "count of tag 0x13 string records in the constant pool (741 records, 12 are doubles)",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 34257,
+      "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 44013,
+      "quote": "Dv=Enum.CompressionAlgorithm.Zstd"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 46070,
+      "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 41211,
+      "quote": "if(not(pl~=19))then dp=true;local LC=FL:uE(FL.GA);local fd=FL.oq;local pP=(FL.GA or 0);"
+     }
+    ],
+    "note": "Pool holds ~700 Roblox/executor global names that look like decoys; only a few (message, URL, traceback pattern) look program-specific."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only obfuscator machinery and escaped env names are readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 44712,
+      "quote": "Rz=(((((Li)or 0))*257)+(((sk[DR])~=nil)and 3 or 1)+(((sk[Pm])~=nil)and 5 or 2)+(((sk[CR])~=nil)and 7 or 4))%65521",
+      "purpose": "per-instruction field checksum compared with stored value (AD); mismatch diverts to junk path wG and returns silently",
+      "visible_error": false,
+      "reviewer": "Reviewer: visible_error false: on mismatch it jumps to a terminate sentinel or a junk path; no message."
+     }
+    ],
+    "note": "Called every 11th opcode."
+   },
+   "recovery": {
+    "scope": "partial_application",
+    "behavior": "Program strings recovered (message 'Pew and LPS say Hi!', loader URL, traceback line pattern) but not tied to specific actions through handlers.",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 41211,
+      "quote": "if(not(pl~=19))then dp=true;local LC=FL:uE(FL.GA);local fd=FL.oq;local pP=(FL.GA or 0);"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 44712,
+      "quote": "Rz=(((((Li)or 0))*257)+(((sk[DR])~=nil)and 3 or 1)+(((sk[Pm])~=nil)and 5 or 2)+(((sk[CR])~=nil)and 7 or 4))%65521"
+     },
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 2317,
+      "quote": "while(R.My)do local ty=vE;local pU=ty[69];vE=ty[72];if((pU%11)==0 and R:AD(R,ty,69,79,89,77,oM,Nd))then"
+     }
+    ],
+    "note": "Instruction checksum mismatch silently diverts control flow (wG)."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "eb54f21f1ed0d40d.lua",
+      "offset": 11947,
+      "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+     }
+    ],
+    "note": "No writes into instruction tables found."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 34257,
+        "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+       },
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 44013,
+        "quote": "Dv=Enum.CompressionAlgorithm.Zstd"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "keystream",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 46070,
+        "quote": "SD=function(ie)local Is,La;local oc=(739-(18+20));while true do if(701==oc)then Is,La=ie.tK(ie.Av,ie.oq,ie.oq+2)Is=ie.sb(Is,(ie.GA or 231));"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "Start key is derived in plain Lua from small constants (As,fy,CW); only 256 values, and the decoded header/constant-pool tags must parse.",
+      "key_evidence": [
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 47279,
+        "quote": "zn.GA=zn.sb(zn.sb(zn.As,zn.fy),zn.CW);"
+       }
+      ]
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 32691,
+        "quote": "fK=Co.Nu(Th[1]or Co.ZI,\".\",function(Vn)local HV=Co.tK(Vn,1,1)if(HV==nil)then HV=0 end local sU=Co.sb(HV,jB)jB=sU%256 return Co.OI[sU]or Co.ZI end)"
+       },
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 20498,
+        "quote": "(qc)[ty[79]]=qc[ty[89]][R:Tc(U,ty[77])]"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 8,
+      "bruteforce": true,
+      "bruteforce_how": "Per-string seed is the running stream state recorded by the loader (readable code); 256 seeds, result must map to printable text.",
+      "key_evidence": [
+       {
+        "file": "eb54f21f1ed0d40d.lua",
+        "offset": 41211,
+        "quote": "if(not(pl~=19))then dp=true;local LC=FL:uE(FL.GA);local fd=FL.oq;local pP=(FL.GA or 0);"
+       }
+      ]
+     }
+    ],
+    "note": "Chained XOR over the stream, plus a second chained XOR per string at first use."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "eb54f21f1ed0d40d.lua",
+     "offset": 41211,
+     "quote": "if(not(pl~=19))then dp=true;local LC=FL:uE(FL.GA);local fd=FL.oq;local pP=(FL.GA or 0);"
+    },
+    {
+     "file": "3d0fc85d29575cd4.lua",
+     "offset": 85220,
+     "quote": "if(ZX==33)then MD=true;local xE=bo:yF();ne[oJ]=xE;jd[oJ]=nil;end;"
+    }
+   ],
+   "note": "eb54 uses tags 12/19/23/29 with inline strings and a 4-byte reader; 3d0f uses tags 0x13/0x1b/0x21/0x22, varints, an end-of-stream offset table and a separate string table; a decoder for one fails on the other."
+  },
+  "operand_layout_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "eb54f21f1ed0d40d.lua",
+     "offset": 11947,
+     "quote": "qc[ty[79]]=R.CR(U[ty[89]],qc[ty[77]])"
+    },
+    {
+     "file": "3d0fc85d29575cd4.lua",
+     "offset": 24931,
+     "quote": "(qD)[vs[KR]]=qD[vs[jN]]^qD[vs[Ce]];"
+    }
+   ],
+   "note": "eb54 fixed fields ty[79]/ty[89]/ty[77]; 3d0f field indices come from a per-function header and opcodes are encrypted."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "eb54f21f1ed0d40d.lua",
+     "offset": 3208,
+     "quote": "if(pU==12 or pU<12)then(qc)[ty[79]]=qc[ty[89]]^qc[ty[77]]"
+    },
+    {
+     "file": "3d0fc85d29575cd4.lua",
+     "offset": 24931,
+     "quote": "(qD)[vs[KR]]=qD[vs[jN]]^qD[vs[Ce]];"
+    }
+   ],
+   "note": "Power handler: opcode 12 in eb54, behind an encrypted opcode tree in 3d0f."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "stream chained XOR initial key",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "eb54f21f1ed0d40d.lua",
+       "offset": 47279,
+       "quote": "zn.GA=zn.sb(zn.sb(zn.As,zn.fy),zn.CW);"
+      },
+      {
+       "file": "3d0fc85d29575cd4.lua",
+       "offset": 1529958,
+       "quote": "px.yI=px.AS(px.AS(px.eR,px.tg),px.yZ);"
+      }
+     ]
+    },
+    {
+     "stage": "string key",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "eb54f21f1ed0d40d.lua",
+       "offset": 32691,
+       "quote": "fK=Co.Nu(Th[1]or Co.ZI,\".\",function(Vn)local HV=Co.tK(Vn,1,1)if(HV==nil)then HV=0 end local sU=Co.sb(HV,jB)jB=sU%256 return Co.OI[sU]or Co.ZI end)"
+      },
+      {
+       "file": "3d0fc85d29575cd4.lua",
+       "offset": 86169,
+       "quote": "for Ul=1,#jp do TG=TG..bo.oN[bo.AS(bo.Mm(jp,Ul,Ul),ZK)];ZK=((ZK*0b10_00001)+fH+vX+ef+(Ul*7))%256;"
+      }
+     ]
+    },
+    {
+     "stage": "ascii85 text decoding (keyless)",
+     "same_in_all": true,
+     "evidence": [
+      {
+       "file": "eb54f21f1ed0d40d.lua",
+       "offset": 34257,
+       "quote": "KI=KU.QZ({},{__index=function(dq,lp)local oO,Nc,eb,rK,Fu=KU.tK(lp,1,5)"
+      },
+      {
+       "file": "3d0fc85d29575cd4.lua",
+       "offset": 60911,
+       "quote": "HT=HX.WC({},{__index=function(pW,DS)local eJ,cr,Ak,xO,Ic=HX.Mm(DS,1,5)"
+      }
+     ]
+    }
+   ],
+   "note": "Initial chain key observed as 231 (eb54) vs 171 (3d0f)."
+  }
+ }
+}

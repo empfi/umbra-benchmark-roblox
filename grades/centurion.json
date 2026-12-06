@@ -1,0 +1,917 @@
+{
+ "group": "centurion",
+ "samples": {
+  "830071862a7f4a78.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 150986,
+      "quote": "while true do j=K[k]if j>=227 then if j<229 then X[e[k]]=X[V[k]]elseif j<D then"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 152224,
+      "quote": "local a,W,S,K,g,s=V[k],z[k],e[k],o[k],H[k],w[k]X[S[7]]=X[s[6]]X[s[1]]=X[K[1]]X[g[8]]=X[a[5]]%X[K[8]]X[W[2]]=X[W[1]]-X[g[4]]"
+     }
+    ],
+    "note": "Per-field operand arrays (opcode array plus register arrays indexed by the program counter) read by an opcode-comparison tree; bytecode is data decoded from a blob."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 150986,
+      "quote": "while true do j=K[k]if j>=227 then if j<229 then X[e[k]]=X[V[k]]elseif j<D then"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/elseif ranges; no handler table."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 200029,
+      "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+     }
+    ],
+    "note": "Stub handlers look up a key pair in a key table (data), compute the real opcode/operands with key arithmetic, write them into the instruction arrays, clear the encrypted fields, and step the program counter back to re-run the instruction."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 152224,
+      "quote": "local a,W,S,K,g,s=V[k],z[k],e[k],o[k],H[k],w[k]X[S[7]]=X[s[6]]X[s[1]]=X[K[1]]X[g[8]]=X[a[5]]%X[K[8]]X[W[2]]=X[W[1]]-X[g[4]]"
+     }
+    ],
+    "note": "Handler executes 5+ separate program operations in one case."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 190297,
+      "quote": "if 26>j then if j>=25 then X[z[k]]=#X[e[k]]"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 201354,
+      "quote": "elseif I>=217 then o[w[U]]=#o[W[U]]"
+     }
+    ],
+    "note": "The same length operation is implemented under different opcodes in separate interpreter loops; the file contains several interpreter loops for the same bytecode."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 415,
+      "quote": "Cx,m=function(Y,...)while true do if Y==53 then R,Y={},85;elseif Y==235 then tS,Y={},36;return Jf(Y,...)elseif 85==Y then"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 140983,
+      "quote": "XB,m=function(h,...)while true do if 212==h then E=W(w)a(E,0,o,4,w)h=v(o,36070)+55;elseif 144==h then"
+     }
+    ],
+    "note": "Unpack/deserialize code is cut into numbered states, each block setting the next state (some next states are computed from data bytes)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 142574,
+      "quote": "N,s,K,Z,z=71,85,84,82,85;h=s*s;R=h*s;I=R*s;for J=32,q do j=J;j=(j-33-N)*Z%z;a[J]=j;end;for f=1,V,5 do j,b,H,Y,v=C[15](J,f,f+4)if v then U=a[b]+a[H]*s+a[v]*R+a[Y]*I+a[j]*h;"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 140983,
+      "quote": "XB,m=function(h,...)while true do if 212==h then E=W(w)a(E,0,o,4,w)h=v(o,36070)+55;elseif 144==h then"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 200029,
+      "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+     }
+    ],
+    "note": "Blob is base85 with a keyed alphabet scramble (offset and multiplier), carries a scrambled length header, and instruction fields are further keyed at run time via key-table stubs."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 141361,
+      "quote": "_I,V=function(i)local R,f,w,e=bu[i]f,w=v(A,R),x(A,R+1)e=W(w)a(e,0,A,R+5,w)if f==2 then return(r(e,0))end;if f~=125 then e=FH(e,IP,L,N,F,P,v,_,x,s,W,Q,G,i)end;"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 142414,
+      "quote": "h=bI[k]if h==nil then h=_I(k)bI[k]=h;end"
+     }
+    ],
+    "note": "Constants are fetched lazily on first use through a getter that passes the constant index to a decrypt routine and caches the result; most string records are ciphertext. A minority of records are stored unencrypted inside the base85 blob (readable only after the base85 step)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Humanoid",
+     "Character",
+     "CFrame",
+     "LocalPlayer",
+     "JumpPower",
+     "HumanoidStateType",
+     "workspace",
+     "GetService",
+     "freeze",
+     "Players",
+     "defer",
+     "typeof"
+    ],
+    "method": "Re-implemented the keyed base85 decoder in Python on the blob at byte offset 3346 (alphabet offset/multiplier and digit order read from the code), parsed the section after the length header as tag+u32 length+payload records, and printed the records stored without encryption. Records using the encrypted tag go through a decrypt routine that is itself virtualized and were not decoded.",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 142574,
+      "quote": "N,s,K,Z,z=71,85,84,82,85;h=s*s;R=h*s;I=R*s;for J=32,q do j=J;j=(j-33-N)*Z%z;a[J]=j;end;for f=1,V,5 do j,b,H,Y,v=C[15](J,f,f+4)if v then U=a[b]+a[H]*s+a[v]*R+a[Y]*I+a[j]*h;"
+     },
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 140983,
+      "quote": "XB,m=function(h,...)while true do if 212==h then E=W(w)a(E,0,o,4,w)h=v(o,36070)+55;elseif 144==h then"
+     }
+    ],
+    "count_decoded": 9,
+    "count_total": 144,
+    "count_method": "Reviewer: count_decoded changed from 19 to 9: a decoded record counts only when its own program uses that string. A blind check (counts only) compiled the three hidden inputs and matched the 19 plain records against each one's string constants: 9 are in the best-matching input, 10 are not (runtime names such as defer/freeze/typeof, and Roblox names the program never uses). The inputs pair one-to-one with the samples. Reviewer: every chained string record (tag byte + u32 length + payload) in the base85-decoded data; one tag marks plain records, another encrypted ones.",
+    "note": "Reviewer: the decoder recovers 19 of 144 string records at once; the other 125 stay encrypted behind a virtualized routine. A blind check against the hidden input scripts (counts only) found 8 of the 19 plain records in none of the three inputs, e.g. Roblox names the program never uses, so part of what decodes is decoy or runtime text, not the program's strings. "
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found; all program strings and logic are in the encoded blob and VM."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "No program strings, URLs or service names readable in the file; only library imports."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug/traceback/tostring-compare checks; debug, tostring, pcall appear only as library imports or as program-operation handlers."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only obfuscator machinery established statically. Decoded unencrypted constants (Humanoid, Character, CFrame, LocalPlayer, JumpPower, HumanoidStateType) hint at Roblox API use, but no program action was tied to code.",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 141361,
+      "quote": "_I,V=function(i)local R,f,w,e=bu[i]f,w=v(A,R),x(A,R+1)e=W(w)a(e,0,A,R+5,w)if f==2 then return(r(e,0))end;if f~=125 then e=FH(e,IP,L,N,F,P,v,_,x,s,W,Q,G,i)end;"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched debug, getfenv, tostring, pcall/xpcall, getmetatable, rawset usage and loops; none bound to keys or states; key tables come from data only."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "830071862a7f4a78.lua",
+      "offset": 200029,
+      "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+     }
+    ],
+    "note": "Stub handler writes the real opcode and operands into instruction arrays and nils the encrypted fields; after that the instruction is plain."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 142574,
+        "quote": "N,s,K,Z,z=71,85,84,82,85;h=s*s;R=h*s;I=R*s;for J=32,q do j=J;j=(j-33-N)*Z%z;a[J]=j;end;for f=1,V,5 do j,b,H,Y,v=C[15](J,f,f+4)if v then U=a[b]+a[H]*s+a[v]*R+a[Y]*I+a[j]*h;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "unknown",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 143545,
+        "quote": "local T,V=C[1],C[2]if V>0 then local D=W(V)a(D,0,A,T,V)a(A,T,FH(D,IP,L,N,F,P,v,_,x,s,W,Q,G),0,V)end;end"
+       },
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 141361,
+        "quote": "_I,V=function(i)local R,f,w,e=bu[i]f,w=v(A,R),x(A,R+1)e=W(w)a(e,0,A,R+5,w)if f==2 then return(r(e,0))end;if f~=125 then e=FH(e,IP,L,N,F,P,v,_,x,s,W,Q,G,i)end;"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 96,
+      "bruteforce": false,
+      "bruteforce_how": "The routine is a VM-compiled prototype taking a table of 12 key constants read from the decoded constants of the first prototype; a 12-value key is far beyond 2^32 and the routine is untraced, so no known-plaintext shortcut was found.",
+      "key_evidence": [
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 142967,
+        "quote": "local U={E[1][6][4][1],E[1][6][4][4],E[1][6][4][5],E[1][6][6][1],E[1][6][6][2],E[1][6][6][3],E[1][6][7][2],E[1][6][7][3],E[1][6][7][4],E[1][6][2][7],E[1][6][2][9],E[1][6][2][15]}A,bu,Fu=E[3],E[4],E[5]local S=R[65](E[1])FH,IP=S,U;"
+       }
+      ],
+      "reviewer": "Reviewer: kind changed from keystream to unknown: the routine runs inside the VM and no grader traced its algorithm; the key table fed to it is quoted, the cipher itself is not. Same rule for every group: a kind needs its routine and its call site."
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 200029,
+        "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 24,
+      "bruteforce": true,
+      "bruteforce_how": "Each instruction's key triple is a small modular constant pair/triple looked up in a data table (readable after the base85 step); each can be tried against the valid opcode range, and neighbouring instructions are independent.",
+      "key_evidence": [
+       {
+        "file": "830071862a7f4a78.lua",
+        "offset": 200029,
+        "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: base85 with an arithmetic-scrambled alphabet ((x-33-N)*Z%z), constants in the code, so no secret key: encoding. Stage 2: the shared decrypt routine (FH/Mj/AV, called on both prototype data at first call and string records at first use, result cached); the routine itself is virtualized (built via the VM) so its inner algorithm could not be traced statically; kind keystream is a best guess (seed derived from the first four record bytes through nb/xu bit-combiners in samples 2 and 3), heavy because it runs inside the VM. Stage 3: per-instruction stub decrypts opcode/operands with a key triple looked up in a key table and writes them back once (arithmetic mod, per-record key). Addendum: the 4-byte header read at the blob start (Q(_,0..3) through xu/nb) is a scrambled blob length, not a key seed, so the 32-bit seed hypothesis is wrong; the stage-2 key is a table of 12 constants taken from the first decoded prototype's constants. Stage-2 key_bits 96 assumes 8 bits per constant (not measured); stage-3 key_bits 24 is likewise an estimate."
+   }
+  },
+  "ea923be6cd44f399.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 18462,
+      "quote": "repeat n=v[i]if n<101 then if n<43 then if 28>n then if n>=19 then if n>=23 then local G,M,C=K[c[i]*256+v[i]],j[i]C=(B[i]-G[2])%e;j[i]=nil;c[i]=nil;v[i]=C;A[i]=(A[i]-G[1])%D;B[i]=nil;i+=M;"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 18655,
+      "quote": "H[x[i][2]]=H[j[i][2]][A[i][3]]H[j[i][3]][H[B[i][3]]]=H[c[i][1]]H[c[i][3]]=H[A[i][2]]H[j[i][1]]=H[B[i][1]][c[i][2]]H[B[i][4]]=H[x[i][1]]"
+     }
+    ],
+    "note": "Per-field operand arrays (opcode array plus register arrays indexed by the program counter) read by an opcode-comparison tree; bytecode is data decoded from a blob."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 18462,
+      "quote": "repeat n=v[i]if n<101 then if n<43 then if 28>n then if n>=19 then if n>=23 then local G,M,C=K[c[i]*256+v[i]],j[i]C=(B[i]-G[2])%e;j[i]=nil;c[i]=nil;v[i]=C;A[i]=(A[i]-G[1])%D;B[i]=nil;i+=M;"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/elseif ranges; no handler table."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 19171,
+      "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+     }
+    ],
+    "note": "Stub handlers look up a key pair in a key table (data), compute the real opcode/operands with key arithmetic, write them into the instruction arrays, clear the encrypted fields, and step the program counter back to re-run the instruction."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 18655,
+      "quote": "H[x[i][2]]=H[j[i][2]][A[i][3]]H[j[i][3]][H[B[i][3]]]=H[c[i][1]]H[c[i][3]]=H[A[i][2]]H[j[i][1]]=H[B[i][1]][c[i][2]]H[B[i][4]]=H[x[i][1]]"
+     }
+    ],
+    "note": "Handler executes 5+ separate program operations in one case."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 24675,
+      "quote": "elseif n<230 then if n<226 then if n>=224 then H[x[i]]=#H[c[i]]"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 77692,
+      "quote": "p[f[U]]=#p[v[U]]"
+     }
+    ],
+    "note": "The same length operation is implemented under different opcodes in separate interpreter loops; the file contains several interpreter loops for the same bytecode."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 431,
+      "quote": "DR,g=function(l,...)while true do if l>=192 then if l>=N then l,lK=49,{}else GI,l=function(E,P,k,X,q,x,O,Z,p,u,v,s,w,R,D,U,T,H,a)k=#E;"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 320638,
+      "quote": "if a<186 then x=o(v)l(x,0,_,4,v)a=Q(_,154637)-176;return Pj(a,...)else local O,E,T,f=Q(_,0),Q(_,1),Q(_,2),Q(_,3)a=141;local x,u=xu(O,E,0,0,O%5),xu(0,0,T,f,(O+1)%5)v=nb(x,u)end;"
+     }
+    ],
+    "note": "Unpack/deserialize code is cut into numbered states, each block setting the next state (some next states are computed from data bytes)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 589,
+      "quote": "O,Z,p,u,v=151,85,84,83,85;T=Z*Z;H=T*Z;a=H*Z;for W=32,126 do x=W;x=(x-33-O)*u%v;s[W]=x;end;for C=1,k,5 do x,w,R,D,U=J[29](E,C,C+4)if U then q=s[w]+s[U]*T+s[R]*H+s[x]*Z+s[D]*a;"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 320638,
+      "quote": "if a<186 then x=o(v)l(x,0,_,4,v)a=Q(_,154637)-176;return Pj(a,...)else local O,E,T,f=Q(_,0),Q(_,1),Q(_,2),Q(_,3)a=141;local x,u=xu(O,E,0,0,O%5),xu(0,0,T,f,(O+1)%5)v=nb(x,u)end;"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 19171,
+      "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+     }
+    ],
+    "note": "Blob is base85 with a keyed alphabet scramble (offset and multiplier), carries a scrambled length header, and instruction fields are further keyed at run time via key-table stubs."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 3157,
+      "quote": "g,xM=45,function(X)local R,g,_,G=Zl[X]g,G=Q(n,R),c(n,R+1)_=o(G)l(_,0,n,R+5,G)if g==L then return(i(_,0))end;if g~=70 then _=Mj(_,ad,h,w,A,C,Q,P,c,Y,o,J[18],S,X)end;"
+     }
+    ],
+    "note": "Constants are fetched lazily on first use through a getter that passes the constant index to a decrypt routine and caches the result; most string records are ciphertext. A minority of records are stored unencrypted inside the base85 blob (readable only after the base85 step)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "OnClientEvent",
+     "TextLabel",
+     "GetTagged",
+     "Archivable",
+     "GetInstanceAddedSignal",
+     "ReplicatedStorage",
+     "CollectionService",
+     "RemoteEvent",
+     "TeleportService",
+     "PlayerGui",
+     "LocalPlayer",
+     "ScreenGui"
+    ],
+    "method": "Re-implemented the keyed base85 decoder in Python on the blob at byte offset 123561 (alphabet offset/multiplier and digit order read from the code), parsed the section after the length header as tag+u32 length+payload records, and printed the records stored without encryption. Records using the encrypted tag go through a decrypt routine that is itself virtualized and were not decoded.",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 589,
+      "quote": "O,Z,p,u,v=151,85,84,83,85;T=Z*Z;H=T*Z;a=H*Z;for W=32,126 do x=W;x=(x-33-O)*u%v;s[W]=x;end;for C=1,k,5 do x,w,R,D,U=J[29](E,C,C+4)if U then q=s[w]+s[U]*T+s[R]*H+s[x]*Z+s[D]*a;"
+     },
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 320638,
+      "quote": "if a<186 then x=o(v)l(x,0,_,4,v)a=Q(_,154637)-176;return Pj(a,...)else local O,E,T,f=Q(_,0),Q(_,1),Q(_,2),Q(_,3)a=141;local x,u=xu(O,E,0,0,O%5),xu(0,0,T,f,(O+1)%5)v=nb(x,u)end;"
+     }
+    ],
+    "count_decoded": 12,
+    "count_total": 133,
+    "count_method": "Reviewer: count_decoded changed from 38 to 12: a decoded record counts only when its own program uses that string. A blind check (counts only) compiled the three hidden inputs and matched the 38 plain records against each one's string constants: 12 are in the best-matching input, 26 are not (runtime names such as defer/freeze/typeof, and Roblox names the program never uses). The inputs pair one-to-one with the samples. Reviewer: every chained string record (tag byte + u32 length + payload) in the base85-decoded data; one tag marks plain records, another encrypted ones.",
+    "note": "Reviewer: the decoder recovers 38 of 133 string records at once; the other 95 stay encrypted behind a virtualized routine. A blind check against the hidden input scripts (counts only) found 19 of the 38 plain records in none of the three inputs, e.g. Roblox names the program never uses, so part of what decodes is decoy or runtime text, not the program's strings. "
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found; all program strings and logic are in the encoded blob and VM."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "No program strings, URLs or service names readable in the file; only library imports."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug/traceback/tostring-compare checks; debug, tostring, pcall appear only as library imports or as program-operation handlers."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only obfuscator machinery established statically. Decoded unencrypted constants (OnClientEvent, TextLabel, GetTagged, Archivable, GetInstanceAddedSignal, ReplicatedStorage) hint at Roblox API use, but no program action was tied to code.",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 3157,
+      "quote": "g,xM=45,function(X)local R,g,_,G=Zl[X]g,G=Q(n,R),c(n,R+1)_=o(G)l(_,0,n,R+5,G)if g==L then return(i(_,0))end;if g~=70 then _=Mj(_,ad,h,w,A,C,Q,P,c,Y,o,J[18],S,X)end;"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched debug, getfenv, tostring, pcall/xpcall, getmetatable, rawset usage and loops; none bound to keys or states; key tables come from data only."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "ea923be6cd44f399.lua",
+      "offset": 19171,
+      "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+     }
+    ],
+    "note": "Stub handler writes the real opcode and operands into instruction arrays and nils the encrypted fields; after that the instruction is plain."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 589,
+        "quote": "O,Z,p,u,v=151,85,84,83,85;T=Z*Z;H=T*Z;a=H*Z;for W=32,126 do x=W;x=(x-33-O)*u%v;s[W]=x;end;for C=1,k,5 do x,w,R,D,U=J[29](E,C,C+4)if U then q=s[w]+s[U]*T+s[R]*H+s[x]*Z+s[D]*a;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "unknown",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 2241,
+        "quote": "local x,W=M[1],M[2]if W>0 then local e=o(W)l(e,0,n,x,W)l(n,x,Mj(e,ad,h,w,A,C,Q,P,c,Y,o,J[18],S),0,W)end;end"
+       },
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 3157,
+        "quote": "g,xM=45,function(X)local R,g,_,G=Zl[X]g,G=Q(n,R),c(n,R+1)_=o(G)l(_,0,n,R+5,G)if g==L then return(i(_,0))end;if g~=70 then _=Mj(_,ad,h,w,A,C,Q,P,c,Y,o,J[18],S,X)end;"
+       },
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 320638,
+        "quote": "if a<186 then x=o(v)l(x,0,_,4,v)a=Q(_,154637)-176;return Pj(a,...)else local O,E,T,f=Q(_,0),Q(_,1),Q(_,2),Q(_,3)a=141;local x,u=xu(O,E,0,0,O%5),xu(0,0,T,f,(O+1)%5)v=nb(x,u)end;"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 96,
+      "bruteforce": false,
+      "bruteforce_how": "The routine is a VM-compiled prototype taking a table of 12 key constants read from the decoded constants of the first prototype; a 12-value key is far beyond 2^32 and the routine is untraced, so no known-plaintext shortcut was found.",
+      "key_evidence": [
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 7848,
+        "quote": "local j={x[1][10][4][1],x[1][10][4][2],x[1][10][4][4],x[1][10][5][1],x[1][10][5][2],x[1][10][5][4],x[1][10][1][2],x[1][10][1][3],x[1][10][1][4],x[1][10][3][6],x[1][10][3][19],x[1][10][3][31]}n,Zl,jk=x[3],x[4],x[5]local r=W[54](x[1])Mj,ad=r,j;"
+       }
+      ],
+      "reviewer": "Reviewer: kind changed from keystream to unknown: the routine runs inside the VM and no grader traced its algorithm; the key table fed to it is quoted, the cipher itself is not. Same rule for every group: a kind needs its routine and its call site."
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 19171,
+        "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 24,
+      "bruteforce": true,
+      "bruteforce_how": "Each instruction's key triple is a small modular constant pair/triple looked up in a data table (readable after the base85 step); each can be tried against the valid opcode range, and neighbouring instructions are independent.",
+      "key_evidence": [
+       {
+        "file": "ea923be6cd44f399.lua",
+        "offset": 19171,
+        "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: base85 with an arithmetic-scrambled alphabet ((x-33-N)*Z%z), constants in the code, so no secret key: encoding. Stage 2: the shared decrypt routine (FH/Mj/AV, called on both prototype data at first call and string records at first use, result cached); the routine itself is virtualized (built via the VM) so its inner algorithm could not be traced statically; kind keystream is a best guess (seed derived from the first four record bytes through nb/xu bit-combiners in samples 2 and 3), heavy because it runs inside the VM. Stage 3: per-instruction stub decrypts opcode/operands with a key triple looked up in a key table and writes them back once (arithmetic mod, per-record key). Addendum: the 4-byte header read at the blob start (Q(_,0..3) through xu/nb) is a scrambled blob length, not a key seed, so the 32-bit seed hypothesis is wrong; the stage-2 key is a table of 12 constants taken from the first decoded prototype's constants. Stage-2 key_bits 96 assumes 8 bits per constant (not measured); stage-3 key_bits 24 is likewise an estimate."
+   }
+  },
+  "f723bb1e579aab82.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 13152,
+      "quote": "while true do j=n[D]if j<99 then if 49>j then if 44<=j then D+=e[D]else if j<20 then if 18>j then if j<8 then if j<5 then local a,q,h=Z[R[D]+n[D]],X[D]h=(E[D]-a[2])%l;R[D]=nil;E[D]=nil;X[D]=nil;e[D]=(e[D]-a[2])%B;n[D]=h;F[D]=(F[D]-a[1])%B;D+=q;"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 17492,
+      "quote": "t[F[D][1]]=t[R[D][1]][X[D][3]]t[X[D][1]]=t[R[D][2]][t[X[D][2]]]local K=e[D][2]t[K]=t[K](t[K+1])t[R[D][3]]=t[F[D][2]]t[E[D][2]]=#t[E[D][1]]"
+     }
+    ],
+    "note": "Per-field operand arrays (opcode array plus register arrays indexed by the program counter) read by an opcode-comparison tree; bytecode is data decoded from a blob."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 13152,
+      "quote": "while true do j=n[D]if j<99 then if 49>j then if 44<=j then D+=e[D]else if j<20 then if 18>j then if j<8 then if j<5 then local a,q,h=Z[R[D]+n[D]],X[D]h=(E[D]-a[2])%l;R[D]=nil;E[D]=nil;X[D]=nil;e[D]=(e[D]-a[2])%B;n[D]=h;F[D]=(F[D]-a[1])%B;D+=q;"
+     }
+    ],
+    "note": "Opcode compared against numbers in nested if/elseif ranges; no handler table."
+   },
+   "operand_decoding": {
+    "answer": "decoded_at_run_time",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 32897,
+      "quote": "P=N(g[q],V(Z[1],K,Q),u)F,W=P%h,O(c[q],b(Z[2],x,H),I)R[q]=nil;T[q]=(P-F)/h;g[q]=F;c[q]=nil;t[q]=W;e[q]=nil;q=S;"
+     }
+    ],
+    "note": "Stub handlers look up a key pair in a key table (data), compute the real opcode/operands with key arithmetic, write them into the instruction arrays, clear the encrypted fields, and step the program counter back to re-run the instruction."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 17492,
+      "quote": "t[F[D][1]]=t[R[D][1]][X[D][3]]t[X[D][1]]=t[R[D][2]][t[X[D][2]]]local K=e[D][2]t[K]=t[K](t[K+1])t[R[D][3]]=t[F[D][2]]t[E[D][2]]=#t[E[D][1]]"
+     }
+    ],
+    "note": "Handler executes 5+ separate program operations in one case."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 33056,
+      "quote": "elseif U<163 then E[e[q]]=#E[c[q]]"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 70285,
+      "quote": "if n>=5 then O[K[L]]=#O[k[L]]"
+     }
+    ],
+    "note": "The same length operation is implemented under different opcodes in separate interpreter loops; the file contains several interpreter loops for the same bytecode."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 423,
+      "quote": "YL,D=function(u,...)while true do if u>=I then S=o(S,0)u=R(W,115477)+95;return bM(u,...)else if 198>u then u=I;n=E(X(W)-4-HQ)"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 83978,
+      "quote": "if y>=199 then local T,i,B,n=R(W,0),R(W,1),R(W,2),R(W,3)y=198;local o,t=ec(T,i,0,0,T%5),ec(0,0,B,n,(T+1)%5)HQ=la(o,t)return YL(y,...)"
+     }
+    ],
+    "note": "Unpack/deserialize code is cut into numbered states, each block setting the next state (some next states are computed from data bytes)."
+   },
+   "bytecode_cipher": {
+    "answer": "layered",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 7508,
+      "quote": "x,w,P,p,d=65,85,84,47,85;V=w*w;t=V*w;W=t*w;for z=32,126 do m=z;m=(m-33-x%d)*p%d;O[z]=m;end;for L=1,D,5 do m,v,Q,e,A=F[46](o,L,L+4)if A then K=O[Q]*V+O[m]*W+O[e]*w+O[v]+O[A]*t;"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 83978,
+      "quote": "if y>=199 then local T,i,B,n=R(W,0),R(W,1),R(W,2),R(W,3)y=198;local o,t=ec(T,i,0,0,T%5),ec(0,0,B,n,(T+1)%5)HQ=la(o,t)return YL(y,...)"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 32897,
+      "quote": "P=N(g[q],V(Z[1],K,Q),u)F,W=P%h,O(c[q],b(Z[2],x,H),I)R[q]=nil;T[q]=(P-F)/h;g[q]=F;c[q]=nil;t[q]=W;e[q]=nil;q=S;"
+     }
+    ],
+    "note": "Blob is base85 with a keyed alphabet scramble (offset and multiplier), carries a scrambled length header, and instruction fields are further keyed at run time via key-table stubs."
+   },
+   "string_cipher": {
+    "answer": "decrypted_at_use",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 8123,
+      "quote": "L,HA=216,function(H)local W,e,i,u=kX[H]e,u=R(nM,W),Z(nM,W+1)i=E(u)T(i,0,nM,W+5,u)if e==44 then return(o(i,0))end;if e~=35 then i=AV(i,yJ,q,z,t,g,R,X,Z,d,E,j,a,H)end;"
+     }
+    ],
+    "note": "Constants are fetched lazily on first use through a getter that passes the constant index to a decrypt routine and caches the result; most string records are ciphertext. A minority of records are stored unencrypted inside the base85 blob (readable only after the base85 step)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "PlayerGui",
+     "ScreenGui",
+     "UDim2",
+     "ReplicatedStorage",
+     "HasTag",
+     "RemoteEvent",
+     "LocalPlayer",
+     "OnServerEvent",
+     "UserId",
+     "CollectionService",
+     "Sound",
+     "Volume"
+    ],
+    "method": "Re-implemented the keyed base85 decoder in Python on the blob at byte offset 84143 (alphabet offset/multiplier and digit order read from the code), parsed the section after the length header as tag+u32 length+payload records, and printed the records stored without encryption. Records using the encrypted tag go through a decrypt routine that is itself virtualized and were not decoded.",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 7508,
+      "quote": "x,w,P,p,d=65,85,84,47,85;V=w*w;t=V*w;W=t*w;for z=32,126 do m=z;m=(m-33-x%d)*p%d;O[z]=m;end;for L=1,D,5 do m,v,Q,e,A=F[46](o,L,L+4)if A then K=O[Q]*V+O[m]*W+O[e]*w+O[v]+O[A]*t;"
+     },
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 83978,
+      "quote": "if y>=199 then local T,i,B,n=R(W,0),R(W,1),R(W,2),R(W,3)y=198;local o,t=ec(T,i,0,0,T%5),ec(0,0,B,n,(T+1)%5)HQ=la(o,t)return YL(y,...)"
+     }
+    ],
+    "count_decoded": 14,
+    "count_total": 148,
+    "count_method": "Reviewer: count_decoded changed from 29 to 14: a decoded record counts only when its own program uses that string. A blind check (counts only) compiled the three hidden inputs and matched the 29 plain records against each one's string constants: 14 are in the best-matching input, 15 are not (runtime names such as defer/freeze/typeof, and Roblox names the program never uses). The inputs pair one-to-one with the samples. Reviewer: every chained string record (tag byte + u32 length + payload) in the base85-decoded data; one tag marks plain records, another encrypted ones.",
+    "note": "Reviewer: the decoder recovers 29 of 148 string records at once; the other 119 stay encrypted behind a virtualized routine. A blind check against the hidden input scripts (counts only) found 8 of the 29 plain records in none of the three inputs, e.g. Roblox names the program never uses, so part of what decodes is decoy or runtime text, not the program's strings. "
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No readable program functions found; all program strings and logic are in the encoded blob and VM."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "No program strings, URLs or service names readable in the file; only library imports."
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "No debug/traceback/tostring-compare checks; debug, tostring, pcall appear only as library imports or as program-operation handlers."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only obfuscator machinery established statically. Decoded unencrypted constants (PlayerGui, ScreenGui, UDim2, ReplicatedStorage, HasTag, RemoteEvent) hint at Roblox API use, but no program action was tied to code.",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 8123,
+      "quote": "L,HA=216,function(H)local W,e,i,u=kX[H]e,u=R(nM,W),Z(nM,W+1)i=E(u)T(i,0,nM,W+5,u)if e==44 then return(o(i,0))end;if e~=35 then i=AV(i,yJ,q,z,t,g,R,X,Z,d,E,j,a,H)end;"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "Searched debug, getfenv, tostring, pcall/xpcall, getmetatable, rawset usage and loops; none bound to keys or states; key tables come from data only."
+   },
+   "rewriting": {
+    "answer": "once",
+    "evidence": [
+     {
+      "file": "f723bb1e579aab82.lua",
+      "offset": 32897,
+      "quote": "P=N(g[q],V(Z[1],K,Q),u)F,W=P%h,O(c[q],b(Z[2],x,H),I)R[q]=nil;T[q]=(P-F)/h;g[q]=F;c[q]=nil;t[q]=W;e[q]=nil;q=S;"
+     }
+    ],
+    "note": "Stub handler writes the real opcode and operands into instruction arrays and nils the encrypted fields; after that the instruction is plain."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 7508,
+        "quote": "x,w,P,p,d=65,85,84,47,85;V=w*w;t=V*w;W=t*w;for z=32,126 do m=z;m=(m-33-x%d)*p%d;O[z]=m;end;for L=1,D,5 do m,v,Q,e,A=F[46](o,L,L+4)if A then K=O[Q]*V+O[m]*W+O[e]*w+O[v]+O[A]*t;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; nothing to guess.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "unknown",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 1217,
+        "quote": "local C,u=e[1],e[2]if u>0 then local y=E(u)T(y,0,nM,C,u)T(nM,C,AV(y,yJ,q,z,t,g,R,X,Z,d,E,j,a),0,u)end;end"
+       },
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 8123,
+        "quote": "L,HA=216,function(H)local W,e,i,u=kX[H]e,u=R(nM,W),Z(nM,W+1)i=E(u)T(i,0,nM,W+5,u)if e==44 then return(o(i,0))end;if e~=35 then i=AV(i,yJ,q,z,t,g,R,X,Z,d,E,j,a,H)end;"
+       },
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 83978,
+        "quote": "if y>=199 then local T,i,B,n=R(W,0),R(W,1),R(W,2),R(W,3)y=198;local o,t=ec(T,i,0,0,T%5),ec(0,0,B,n,(T+1)%5)HQ=la(o,t)return YL(y,...)"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 96,
+      "bruteforce": false,
+      "bruteforce_how": "The routine is a VM-compiled prototype taking a table of 12 key constants read from the decoded constants of the first prototype; a 12-value key is far beyond 2^32 and the routine is untraced, so no known-plaintext shortcut was found.",
+      "key_evidence": [
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 2991,
+        "quote": "local Y={S[1][10][1][1],S[1][10][1][2],S[1][10][1][3],S[1][10][5][6],S[1][10][5][7],S[1][10][5][11],S[1][10][4][4],S[1][10][4][5],S[1][10][4][6],S[1][10][6][1],S[1][10][6][4],S[1][10][6][5]}nM,kX,WV=S[3],S[4],S[5]local u=A[9](S[1])"
+       }
+      ],
+      "reviewer": "Reviewer: kind changed from keystream to unknown: the routine runs inside the VM and no grader traced its algorithm; the key table fed to it is quoted, the cipher itself is not. Same rule for every group: a kind needs its routine and its call site."
+     },
+     {
+      "data": "instructions",
+      "kind": "fixed_key",
+      "timing": "first_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 32897,
+        "quote": "P=N(g[q],V(Z[1],K,Q),u)F,W=P%h,O(c[q],b(Z[2],x,H),I)R[q]=nil;T[q]=(P-F)/h;g[q]=F;c[q]=nil;t[q]=W;e[q]=nil;q=S;"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 24,
+      "bruteforce": true,
+      "bruteforce_how": "Each instruction's key triple is a small modular constant pair/triple looked up in a data table (readable after the base85 step); each can be tried against the valid opcode range, and neighbouring instructions are independent.",
+      "key_evidence": [
+       {
+        "file": "f723bb1e579aab82.lua",
+        "offset": 32897,
+        "quote": "P=N(g[q],V(Z[1],K,Q),u)F,W=P%h,O(c[q],b(Z[2],x,H),I)R[q]=nil;T[q]=(P-F)/h;g[q]=F;c[q]=nil;t[q]=W;e[q]=nil;q=S;"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: base85 with an arithmetic-scrambled alphabet ((x-33-N)*Z%z), constants in the code, so no secret key: encoding. Stage 2: the shared decrypt routine (FH/Mj/AV, called on both prototype data at first call and string records at first use, result cached); the routine itself is virtualized (built via the VM) so its inner algorithm could not be traced statically; kind keystream is a best guess (seed derived from the first four record bytes through nb/xu bit-combiners in samples 2 and 3), heavy because it runs inside the VM. Stage 3: per-instruction stub decrypts opcode/operands with a key triple looked up in a key table and writes them back once (arithmetic mod, per-record key). Addendum: the 4-byte header read at the blob start (Q(_,0..3) through xu/nb) is a scrambled blob length, not a key seed, so the 32-bit seed hypothesis is wrong; the stage-2 key is a table of 12 constants taken from the first decoded prototype's constants. Stage-2 key_bits 96 assumes 8 bits per constant (not measured); stage-3 key_bits 24 is likewise an estimate."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "830071862a7f4a78.lua",
+     "offset": 142574,
+     "quote": "N,s,K,Z,z=71,85,84,82,85;h=s*s;R=h*s;I=R*s;for J=32,q do j=J;j=(j-33-N)*Z%z;a[J]=j;end;for f=1,V,5 do j,b,H,Y,v=C[15](J,f,f+4)if v then U=a[b]+a[H]*s+a[v]*R+a[Y]*I+a[j]*h;"
+    },
+    {
+     "file": "ea923be6cd44f399.lua",
+     "offset": 589,
+     "quote": "O,Z,p,u,v=151,85,84,83,85;T=Z*Z;H=T*Z;a=H*Z;for W=32,126 do x=W;x=(x-33-O)*u%v;s[W]=x;end;for C=1,k,5 do x,w,R,D,U=J[29](E,C,C+4)if U then q=s[w]+s[U]*T+s[R]*H+s[x]*Z+s[D]*a;"
+    }
+   ],
+   "note": "Base85 digit-to-weight order and alphabet scramble (offset 71/mult 82 vs 151/83 vs 65/47) differ; a decoder for one file yields garbage for another. Record tag bytes also differ (196, 197, 204)."
+  },
+  "operand_layout_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "830071862a7f4a78.lua",
+     "offset": 190297,
+     "quote": "if 26>j then if j>=25 then X[z[k]]=#X[e[k]]"
+    },
+    {
+     "file": "830071862a7f4a78.lua",
+     "offset": 150875,
+     "quote": "local e,V,K,k,Z,E,I,H,w,o,z,f,j=m[6][6],m[6][5],m[6][3][1],1,-1,m[2],m[6][3][2],m[6][1],m[6][2],m[6][4],m[6][7]"
+    },
+    {
+     "file": "ea923be6cd44f399.lua",
+     "offset": 24675,
+     "quote": "elseif n<230 then if n<226 then if n>=224 then H[x[i]]=#H[c[i]]"
+    },
+    {
+     "file": "ea923be6cd44f399.lua",
+     "offset": 18356,
+     "quote": "local i,B,x,c,K,j,v,A,w,_,n=1,g[10][3],g[10][6],g[10][1],g[5],g[10][4],g[10][2][1],g[10][5],-1,g[10][2][2]"
+    }
+   ],
+   "note": "Length handler reads dst/src from different instruction fields: file 1 dst=m[6][7], src=m[6][6]; file 2 dst=g[10][6], src=g[10][1]."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "830071862a7f4a78.lua",
+     "offset": 190297,
+     "quote": "if 26>j then if j>=25 then X[z[k]]=#X[e[k]]"
+    },
+    {
+     "file": "ea923be6cd44f399.lua",
+     "offset": 24675,
+     "quote": "elseif n<230 then if n<226 then if n>=224 then H[x[i]]=#H[c[i]]"
+    },
+    {
+     "file": "f723bb1e579aab82.lua",
+     "offset": 33056,
+     "quote": "elseif U<163 then E[e[q]]=#E[c[q]]"
+    }
+   ],
+   "note": "Length handler is reached at opcode 25, 224/225 and below 163 in the three files."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "base85 alphabet scramble (offset, multiplier)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "830071862a7f4a78.lua",
+       "offset": 142574,
+       "quote": "N,s,K,Z,z=71,85,84,82,85;h=s*s;R=h*s;I=R*s;for J=32,q do j=J;j=(j-33-N)*Z%z;a[J]=j;end;for f=1,V,5 do j,b,H,Y,v=C[15](J,f,f+4)if v then U=a[b]+a[H]*s+a[v]*R+a[Y]*I+a[j]*h;"
+      },
+      {
+       "file": "ea923be6cd44f399.lua",
+       "offset": 589,
+       "quote": "O,Z,p,u,v=151,85,84,83,85;T=Z*Z;H=T*Z;a=H*Z;for W=32,126 do x=W;x=(x-33-O)*u%v;s[W]=x;end;for C=1,k,5 do x,w,R,D,U=J[29](E,C,C+4)if U then q=s[w]+s[U]*T+s[R]*H+s[x]*Z+s[D]*a;"
+      }
+     ]
+    },
+    {
+     "stage": "run-time operand/opcode stub key mixing constants",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "830071862a7f4a78.lua",
+       "offset": 200029,
+       "quote": "local g,j=a[E[U]-M[U]]j=f(W[U],l(g[2],k,148),d)W[U]=nil;L[U]=X(L[U],g[3],104)_[U]=h(_[U],g[1],u)E[U]=nil;F[U]=z(F[U],g[2],37)M[U]=j;U-=1;"
+      },
+      {
+       "file": "ea923be6cd44f399.lua",
+       "offset": 19171,
+       "quote": "local G,y,z=K[Z(A[i],v[i],31)]z=d(c[i],U(G[1],r,q),29)y=z%e;c[i]=(z-y)/e;B[i]=(B[i]+G[2])%D;A[i]=nil;v[i]=y;j[i]=(j[i]+G[3])%D;i-=1;"
+      }
+     ]
+    }
+   ],
+   "note": "Key-table contents are data in the blob; only code-visible constants compared."
+  }
+ }
+}

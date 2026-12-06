@@ -1,0 +1,732 @@
+{
+ "group": "prometheus",
+ "samples": {
+  "018839c8301ad17d.lua": {
+   "logic_form": {
+    "answer": "transformed_source",
+    "evidence": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 17026,
+      "quote": "while s do if s<9265078-984749 then if s<5765219-(989321+36741)then if s<1338723-(-1003806)then if s<286384-(-778571)then if s<474535-62556 then if s<-229985+481743 then if s<-781440-(-916007)then if s<-146652-(317663+-582665)then mD[345250+-345035]="
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 18153,
+      "quote": "mD[204471+-204238]=mD[-129821-(-130053)](mD[((-11063+577854)-563120)+(-158688-(-542537+(575224+-187938)))],mD[247786-247551])mD[(-270264-214470)-(-484964)]=mD[528121-527890][mD[-810512+810745]]mD[-1034041+1034273]=F[w[(212318-654788)-(-442475)]]O=mD["
+     }
+    ],
+    "note": "Program is still Lua code rearranged into blocks selected by a state number in a nested if s<N tree, with constant-index register writes like mD[203]=mD[x](mD[y],mD[z]); no operation data is decoded and dispatched."
+   },
+   "dispatch": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "operand_decoding": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "bytecode_cipher": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "string_cipher": {
+    "answer": "position_keyed",
+    "evidence": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 105656,
+      "quote": "14091752-886136 then s=200933+1618425 else k=F[w[291543-291541]]i=-774097+(-412671+1186785)V=k*i k=11325202341416-688127 R=V+k k=(234186-(((-600206+48319)+(-827455-(-1119659-(-668683))))+1765659))+(253832-(-349276))V=-599490+35184372688322 s=R%V F[w[168161-168"
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 84905,
+      "quote": "u(-472013+472563)j=F[w[(-245411+-180395)-(-425808)]]T=j(S,M)Ke=u(-137346-(-137807))R=x[T]j=F[w[338623+((-1222348-164010)-(-1047738))]]C=R x=j[Y]V=x T=F[w[998229+-998228]]se=u((-906259+229706)-(-677037))S=F[w[17284-17282]]M=S(Ke,D)j=T[M]L=j T=V[L]L=T M={L(V,C)}be=31395565651180-(-671018)Ke=F[w[-26564"
+     }
+    ],
+    "note": "Strings sit in a constant array under a custom-alphabet base64 (keyless), then program strings are binary and decrypted at use by a seeded LCG keystream with rolling previous byte; each call passes its own 45-bit seed (117 numeric string seeds, per-string key). Library names/random identifiers stay only base64-encoded."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "http://vpaste.net/QdSFw",
+     "loadstring",
+     "No held item found!",
+     "MouseButton1Click",
+     "Color3",
+     "Color",
+     "fromHSV",
+     "task",
+     "wait",
+     "__index"
+    ],
+    "method": "Python re-implementation reading the file as data: parse the escaped constant array, apply the three reversal ranges, decode custom-alphabet base64, then resolve each decrypt call site (encrypted constant index + seed literal) and run the LCG keystream (mul45=17, add45=11325201653289, mod 2^45, root mul 78, initial prev byte 121).",
+    "count_decoded": 204,
+    "count_total": 205,
+    "count_method": "count_total = entries of the constant array (all strings incl. obfuscator library names); decoded = base64 entries that are printable (87) + binary entries decrypted by my decoder (117 of 118 binary); 1 binary entries not paired with a seed. Random 12-14 char alphanumeric strings are mostly decoy/obfuscator names.",
+    "evidence": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 14024,
+      "quote": "if E(V)==\"\\115\\116\\114\\105\\110\\103\"then local E=b(V)local X={}local k=(-206240+669542)+-463301 local B=-51204+(795269-744065)local e=848808+-848808 while k<=E do local K=w(V,k,k)local s=u[K]if s then B=B+s*(-486845+(-540765-(-1027674)))^((9944+(-979044-(-969103)))-e)e=e+(-643502-(-643503))if e==4279"
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 84905,
+      "quote": "u(-472013+472563)j=F[w[(-245411+-180395)-(-425808)]]T=j(S,M)Ke=u(-137346-(-137807))R=x[T]j=F[w[338623+((-1222348-164010)-(-1047738))]]C=R x=j[Y]V=x T=F[w[998229+-998228]]se=u((-906259+229706)-(-677037))S=F[w[17284-17282]]M=S(Ke,D)j=T[M]L=j T=V[L]L=T M={L(V,C)}be=31395565651180-(-671018)Ke=F[w[-26564"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No VM; no unprotected regions."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Every string is a decimal-escape literal in the constant array (base64 and further encrypted); only Lua keywords and environment globals (getfenv, unpack, newproxy, setmetatable) are readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 110594,
+      "quote": "L=u(339596-339208)p=P[L]L=u(-1048206+(793117+255566))r=p~=L s=r and 6336+(785793+7054386)or(9381248-(-190137+-388060))-655241 end end end else if s<16283383-(-293878+974249)then if s<14839625-(-736880)then if s<989018+14579585 then s=5543498-(-1041655)else de=-242898-(-242899)me=",
+      "purpose": "anti-hook test: debug.getinfo(<function>).what compared with 'C' (strings via constant array); failure path leads toward error('Tamper Detected!')",
+      "visible_error": true,
+      "reviewer": "Reviewer: visible_error true: 'Tamper Detected!' (with error, getinfo, traceback, sethook) decodes statically from this sample's constant array."
+     }
+    ],
+    "note": "Check code is block Lua with strings fetched by index; consequence at the error call quoted in anti_tamper."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "A Roblox GUI script: builds a draggable Frame with UIStroke and a TextButton; on MouseButton1Click it runs a pcall'd HTTP fetch of http://vpaste.net/QdSFw executed via loadstring, prints 'HTTP request successful.', and warns 'No held item found!' when the player holds no tool.",
+    "evidence": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 84905,
+      "quote": "u(-472013+472563)j=F[w[(-245411+-180395)-(-425808)]]T=j(S,M)Ke=u(-137346-(-137807))R=x[T]j=F[w[338623+((-1222348-164010)-(-1047738))]]C=R x=j[Y]V=x T=F[w[998229+-998228]]se=u((-906259+229706)-(-677037))S=F[w[17284-17282]]M=S(Ke,D)j=T[M]L=j T=V[L]L=T M={L(V,C)}be=31395565651180-(-671018)Ke=F[w[-26564"
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 33781,
+      "quote": "u(-1043021-(-1043442))Ee=V(z)Y=Ee fe=F[w[-116290+116291]]te=F[w[-763725-(43318+-807045)]]Fe=te(Re,Ve)we=fe[Fe]te=F[w[(870927+-1463949)-(-593025)]]Y=we fe=te[Y]V=fe Re=116991+(16195074-307292)te=V(y)Y=te Fe=Y()V=Fe V=Re end else if s<3234612-(-395250)then V=f[1036738-1036737]k=f[(-1330718-(609469+-10"
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 92307,
+      "quote": "u(29511+-29122)mD[(501302-655699)+154661]=F[w[675422+-675421]]mD[-479914-(-480179)]=F[w[(867211+-1505005)-(-637796)]]mD[-706797+((-631045+(723731-(-274539)))+(871406-531568))]=mD[-908401+(1197891-289225)](mD[-962335-((528470-559201)+-931871)],mD[-30801-(-31069)])mD[(1106008-777792)-(1117418-789465)]"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "readable_checks",
+    "evidence": [
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 110594,
+      "quote": "L=u(339596-339208)p=P[L]L=u(-1048206+(793117+255566))r=p~=L s=r and 6336+(785793+7054386)or(9381248-(-190137+-388060))-655241 end end end else if s<16283383-(-293878+974249)then if s<14839625-(-736880)then if s<989018+14579585 then s=5543498-(-1041655)else de=-242898-(-242899)me="
+     },
+     {
+      "file": "018839c8301ad17d.lua",
+      "offset": 100119,
+      "quote": "R=u((-153456+-723301)+877161)s=K[R]V=u(-485457+(116406-(-369453)))R=s(V)s=K[u(145940+-145386)]R={}end end else if s<12401132-(924578-541300)then if s<(929234+-672817)+11747393 then s=9608799-(-499125)"
+     }
+    ],
+    "note": "Prometheus-style AntiTamper: getinfo/.what, traceback line parsing (':(%d*):'), sethook/dump/newproxy probes and error('Tamper Detected!') are explicit visible failures; I found no integrity value mixed into the string seeds or state numbers (seeds are literals)."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "No instruction storage; not a VM."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "strings",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "018839c8301ad17d.lua",
+        "offset": 14024,
+        "quote": "if E(V)==\"\\115\\116\\114\\105\\110\\103\"then local E=b(V)local X={}local k=(-206240+669542)+-463301 local B=-51204+(795269-744065)local e=848808+-848808 while k<=E do local K=w(V,k,k)local s=u[K]if s then B=B+s*(-486845+(-540765-(-1027674)))^((9944+(-979044-(-969103)))-e)e=e+(-643502-(-643503))if e==4279"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; the alphabet table and decode loop are plain Lua outside the block code.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "018839c8301ad17d.lua",
+        "offset": 105656,
+        "quote": "14091752-886136 then s=200933+1618425 else k=F[w[291543-291541]]i=-774097+(-412671+1186785)V=k*i k=11325202341416-688127 R=V+k k=(234186-(((-600206+48319)+(-827455-(-1119659-(-668683))))+1765659))+(253832-(-349276))V=-599490+35184372688322 s=R%V F[w[168161-168"
+       },
+       {
+        "file": "018839c8301ad17d.lua",
+        "offset": 84905,
+        "quote": "u(-472013+472563)j=F[w[(-245411+-180395)-(-425808)]]T=j(S,M)Ke=u(-137346-(-137807))R=x[T]j=F[w[338623+((-1222348-164010)-(-1047738))]]C=R x=j[Y]V=x T=F[w[998229+-998228]]se=u((-906259+229706)-(-677037))S=F[w[17284-17282]]M=S(Ke,D)j=T[M]L=j T=V[L]L=T M={L(V,C)}be=31395565651180-(-671018)Ke=F[w[-26564"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 45,
+      "bruteforce": false,
+      "bruteforce_how": "The seed is a 45-bit literal at each call site (readable in the file), but the routine is compiled into the block code and, if the seed were hidden, 2^45 candidates exceed the ~2^32 limit and one known plaintext does not fix it.",
+      "key_evidence": [
+       {
+        "file": "018839c8301ad17d.lua",
+        "offset": 84905,
+        "quote": "u(-472013+472563)j=F[w[(-245411+-180395)-(-425808)]]T=j(S,M)Ke=u(-137346-(-137807))R=x[T]j=F[w[338623+((-1222348-164010)-(-1047738))]]C=R x=j[Y]V=x T=F[w[998229+-998228]]se=u((-906259+229706)-(-677037))S=F[w[17284-17282]]M=S(Ke,D)j=T[M]L=j T=V[L]L=T M={L(V,C)}be=31395565651180-(-671018)Ke=F[w[-26564"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: custom-alphabet base64 over the whole constant array, run once at load. Stage 2: per-string seeded LCG keystream (mod 2^45) with rolling previous byte, decrypted by a function compiled into the block code, called at each use with a per-string seed; result cached by seed (cache table seen as an empty table before the loop; not individually quoted). Numeric constants are only arithmetic-expression obfuscated (no cipher)."
+   }
+  },
+  "01a5ef4d1c5fba06.lua": {
+   "logic_form": {
+    "answer": "transformed_source",
+    "evidence": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 64629,
+      "quote": "while X do if X<(-461164-(-392886))+8185994 then if X<-34872+4085597 then if X<2182155-(721868-474570)then if X<784208-(-330641)then if X<(-620073-327662)+((2358990-454871)-410001)then if X<-123143-(-425756)then if X<-832583+1005838 then if X<921826+"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 66850,
+      "quote": "Jw[-584914+585109]=Jw[-310527+(242577+68144)](Jw[-932799+932995],Jw[403373+(920091+-1323267)])Jw[-876269-(-704433-172028)]=Jw[401385-401192][Jw[6404+-6209]]SK=Jw[(7536+-125961)+118617]Jw[(-266770+395033)+-128061]=(6088835209501-(-426250))-(-688700)Jw"
+     }
+    ],
+    "note": "Program is still Lua code rearranged into blocks selected by a state number in a nested if s<N tree, with constant-index register writes like mD[203]=mD[x](mD[y],mD[z]); no operation data is decoded and dispatched."
+   },
+   "dispatch": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "operand_decoding": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "bytecode_cipher": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "string_cipher": {
+    "answer": "position_keyed",
+    "evidence": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 512937,
+      "quote": "3617990-(-41036)or 14111283-88523 else d=-11573+11770 T=x[D[-163102-(((-133948-869391)-(-995190))+-154955)]]G=T*d T=-823665+17322961982066 Q=G+T G=35184371634536-(453032+-907328)X=Q%G x[D[55941+-55939]]=X G=x[D[(-973836+1947786)+-973947]]T=(1035306-28272)-1007"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 122418,
+      "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+     }
+    ],
+    "note": "Strings sit in a constant array under a custom-alphabet base64 (keyless), then program strings are binary and decrypted at use by a seeded LCG keystream with rolling previous byte; each call passes its own 45-bit seed (1035 numeric string seeds, per-string key). Library names/random identifiers stay only base64-encoded."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "[DeltaAim] Loaded.",
+     "AIMBOT: AKTIF",
+     "createESPForPlayer",
+     "BULLET_SPEED",
+     "Enum",
+     "HighlightDepthMode",
+     "Occluded",
+     "charConn",
+     "SHOW_FOV",
+     "math"
+    ],
+    "method": "Python re-implementation reading the file as data: parse the escaped constant array, apply the three reversal ranges, decode custom-alphabet base64, then resolve each decrypt call site (encrypted constant index + seed literal) and run the LCG keystream (mul45=197, add45=17322961158401, mod 2^45, root mul 96, initial prev byte 48).",
+    "count_decoded": 1145,
+    "count_total": 1148,
+    "count_method": "count_total = entries of the constant array (all strings incl. obfuscator library names); decoded = base64 entries that are printable (110) + binary entries decrypted by my decoder (1035 of 1038 binary); 3 binary entries not paired with a seed. Random 12-14 char alphanumeric strings are mostly decoy/obfuscator names.",
+    "evidence": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 62549,
+      "quote": "if D(G)==\"\\115\\116\\114\\105\\110\\103\"then local D=Z(G)local z={}local T=-510324+(-509450+((-952645+228982)+1743438))local a=-1011894+1011894 local S=-448187-(-448187)while T<=D do local h=O(G,T,T)local Z=R[h]if Z then a=a+Z*(818885+-818821)^((-589221-(-589224))-S)S=S+(-863151+863152)if S==(-390114+334"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 122418,
+      "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No VM; no unprotected regions."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Every string is a decimal-escape literal in the constant array (base64 and further encrypted); only Lua keywords and environment globals (getfenv, unpack, newproxy, setmetatable) are readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 528127,
+      "quote": "I=Z(8584+((2085562-999384)-1029424))s=B[I]I=Z(((25350+-287908)-297822)+626540)p=s~=I X=p and(5039635-(-474550))-(-932248)or 936163-205337 else X=1548869-(-198176)end end else if X<-477160+(13081261-603692)then if X<11436851-(-1130903-(-601457))then Jw[223913-220830]=13730080-5404",
+      "purpose": "anti-hook test: debug.getinfo(<function>).what compared with 'C' (strings via constant array); failure path leads toward error('Tamper Detected!')",
+      "visible_error": true,
+      "reviewer": "Reviewer: visible_error true: 'Tamper Detected!' (with error, getinfo, traceback, sethook) decodes statically from this sample's constant array."
+     }
+    ],
+    "note": "Check code is block Lua with strings fetched by index; consequence at the error call quoted in anti_tamper."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "A Roblox aimbot/ESP script ('[DeltaAim] Loaded.'): creates Highlight/BillboardGui ESP per player (createESPForPlayer, removeESPForPlayer), an FOV circle and an AIMBOT AKTIF/NONAKTIF toggle with smoothing, prediction (BULLET_SPEED) and LOCK_PART settings.",
+    "evidence": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 122418,
+      "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 376000,
+      "quote": "Z(((-370750+484394)+207041)-255659)Jw[-906433+908774]=-415311+8957257639381 Jw[-765047+(57456-(-709928))]=311444+-311443 Jw[-356606+358942]=d[Jw[-1002130+1004467]]Jw[(-609932+595733)-(-16533)]=Jw[489940+-487605][Jw[(1675107-924168)+-748603]]Jw[1015933-1013597]=x[D[364855+-364853]]G=Jw[-560209+(-3613"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 68791,
+      "quote": "Z((((-243065-(-401953))-(-388431))+(((-248286+635706)+394799)+-390521))+(373564+-1247076))Jw[-93481-(-93597)]=Jw[143323-(574548+-431340)](Jw[727900-727783],Jw[-980438+(1661941-681385)])Jw[(-535666+-164346)-(-700125)]=Jw[-884368-(-884482)][Jw[(-598828-(-25233))-(-573711)]]eK=Jw[(-1644062-(-1005715))-"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "readable_checks",
+    "evidence": [
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 528127,
+      "quote": "I=Z(8584+((2085562-999384)-1029424))s=B[I]I=Z(((25350+-287908)-297822)+626540)p=s~=I X=p and(5039635-(-474550))-(-932248)or 936163-205337 else X=1548869-(-198176)end end else if X<-477160+(13081261-603692)then if X<11436851-(-1130903-(-601457))then Jw[223913-220830]=13730080-5404"
+     },
+     {
+      "file": "01a5ef4d1c5fba06.lua",
+      "offset": 137582,
+      "quote": "Q=Z(-54396+119821)X=h[Q]G=Z((-687443+748396)+4479)Q=X(G)Q={}X=h[Z(917595+(120849-973236))]else Jw[767558-764088]=16214694-1031794 Jw[796064+-792595]=G<Jw[643208-(1028326+-388588)]X=Jw[(-127659-((29453"
+     }
+    ],
+    "note": "Prometheus-style AntiTamper: getinfo/.what, traceback line parsing (':(%d*):'), sethook/dump/newproxy probes and error('Tamper Detected!') are explicit visible failures; I found no integrity value mixed into the string seeds or state numbers (seeds are literals)."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "No instruction storage; not a VM."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "strings",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "01a5ef4d1c5fba06.lua",
+        "offset": 62549,
+        "quote": "if D(G)==\"\\115\\116\\114\\105\\110\\103\"then local D=Z(G)local z={}local T=-510324+(-509450+((-952645+228982)+1743438))local a=-1011894+1011894 local S=-448187-(-448187)while T<=D do local h=O(G,T,T)local Z=R[h]if Z then a=a+Z*(818885+-818821)^((-589221-(-589224))-S)S=S+(-863151+863152)if S==(-390114+334"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; the alphabet table and decode loop are plain Lua outside the block code.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "01a5ef4d1c5fba06.lua",
+        "offset": 512937,
+        "quote": "3617990-(-41036)or 14111283-88523 else d=-11573+11770 T=x[D[-163102-(((-133948-869391)-(-995190))+-154955)]]G=T*d T=-823665+17322961982066 Q=G+T G=35184371634536-(453032+-907328)X=Q%G x[D[55941+-55939]]=X G=x[D[(-973836+1947786)+-973947]]T=(1035306-28272)-1007"
+       },
+       {
+        "file": "01a5ef4d1c5fba06.lua",
+        "offset": 122418,
+        "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 45,
+      "bruteforce": false,
+      "bruteforce_how": "The seed is a 45-bit literal at each call site (readable in the file), but the routine is compiled into the block code and, if the seed were hidden, 2^45 candidates exceed the ~2^32 limit and one known plaintext does not fix it.",
+      "key_evidence": [
+       {
+        "file": "01a5ef4d1c5fba06.lua",
+        "offset": 122418,
+        "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: custom-alphabet base64 over the whole constant array, run once at load. Stage 2: per-string seeded LCG keystream (mod 2^45) with rolling previous byte, decrypted by a function compiled into the block code, called at each use with a per-string seed; result cached by seed (cache table seen as an empty table before the loop; not individually quoted). Numeric constants are only arithmetic-expression obfuscated (no cipher)."
+   }
+  },
+  "01dc3f3ff7fe34e1.lua": {
+   "logic_form": {
+    "answer": "transformed_source",
+    "evidence": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 16028,
+      "quote": "while p do if p<-254530+((995645+-1835443)+(7791495-(-381576)))then if p<597323+(2760094-(-644820))then if p<2438205-(-214331-(-567742))then if p<((486394-(-689445))-(-1743553-((-1803460-(-539622))-(-285060))))-794862 then if p<955384+-324711 then if"
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 20182,
+      "quote": "uj[(62894-252396)+189563]=uj[116537+-116477](uj[-391994+(-500801-(-892857))],uj[777326-777263])a=uj[-110261+110314]uj[-659342+659400]=uj[528671-(953403-424791)][uj[1023759+-1023698]]uj[-600719-((326807+-1186960)+259378)]=uj[(674651-(526535+100844))-4"
+     }
+    ],
+    "note": "Program is still Lua code rearranged into blocks selected by a state number in a nested if s<N tree, with constant-index register writes like mD[203]=mD[x](mD[y],mD[z]); no operation data is decoded and dispatched."
+   },
+   "dispatch": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "operand_decoding": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "duplicate_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [],
+    "note": "Not a bytecode VM; no instruction stream or loader."
+   },
+   "bytecode_cipher": {
+    "answer": "not_applicable",
+    "evidence": [],
+    "note": "No bytecode: Prometheus-style block code (state-selected blocks writing constant-index registers), not an instruction interpreter."
+   },
+   "string_cipher": {
+    "answer": "position_keyed",
+    "evidence": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 53508,
+      "quote": "then if p<6985078-(50818+-639033)then i=y[v[-377891+377893]]x=-375953+376162 d=i*x i=-687485+15481388947442 c=d+i d=35184372766092-677260 i=-242563-(-242564)p=c%d y[v[309377+-309375]]=p d=y[v[321531+(-1204275-(-882747))]]c=d~=i p=-312677+11021908 else p={}K=w("
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 94297,
+      "quote": "w(-686355-(-699829))Q=uj[290178-(218461-(-71539))]uj[-51726+51908]=uj[(170405-(-612025))-782249](uj[-128529-(-128712)],uj[833459-833275])uj[-416384-(-416563)]=uj[(397883+-1367292)-(-969589)][uj[-916503+916685]]uj[-1015374-((513833+(-1638379-745703))-(-854694))]=y[v[-326986+326988]]uj[375509+-375327]"
+     }
+    ],
+    "note": "Strings sit in a constant array under a custom-alphabet base64 (keyless), then program strings are binary and decrypted at use by a seeded LCG keystream with rolling previous byte; each call passes its own 45-bit seed (109 numeric string seeds, per-string key). Library names/random identifiers stay only base64-encoded."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "Hardware ID:",
+     " has executed the script.",
+     "POST",
+     "**Your script has been executed!**",
+     "YGC3LSYcqwwujA",
+     "http",
+     "request",
+     "game",
+     "HttpService",
+     "GetService"
+    ],
+    "method": "Python re-implementation reading the file as data: parse the escaped constant array, apply the three reversal ranges, decode custom-alphabet base64, then resolve each decrypt call site (encrypted constant index + seed literal) and run the LCG keystream (mul45=209, add45=15481388259957, mod 2^45, root mul 78, initial prev byte 145).",
+    "count_decoded": 196,
+    "count_total": 197,
+    "count_method": "count_total = entries of the constant array (all strings incl. obfuscator library names); decoded = base64 entries that are printable (87) + binary entries decrypted by my decoder (109 of 110 binary); 1 binary entries not paired with a seed. Random 12-14 char alphanumeric strings are mostly decoy/obfuscator names.",
+    "evidence": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 14099,
+      "quote": "if c(d)==\"\\115\\116\\114\\105\\110\\103\"then local c=E(d)local G={}local i=(808766+-96155)+-712610 local Y=-278505+278505 local P=-729958-(-729958)while i<=c do local O=v(d,i,i)local B=b[O]if B then Y=Y+B*(497814+-497750)^((150949-150946)-P)P=P+(-45833+45834)if P==-262610-(776149-1038763)then P=((94026-("
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 94297,
+      "quote": "w(-686355-(-699829))Q=uj[290178-(218461-(-71539))]uj[-51726+51908]=uj[(170405-(-612025))-782249](uj[-128529-(-128712)],uj[833459-833275])uj[-416384-(-416563)]=uj[(397883+-1367292)-(-969589)][uj[-916503+916685]]uj[-1015374-((513833+(-1638379-745703))-(-854694))]=y[v[-326986+326988]]uj[375509+-375327]"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "No VM; no unprotected regions."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Every string is a decimal-escape literal in the constant array (base64 and further encrypted); only Lua keywords and environment globals (getfenv, unpack, newproxy, setmetatable) are readable."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 59397,
+      "quote": "J=w(-548736+562166)R=C[J]J=w((-1378157-(-406529))+(549996-(-435067)))X=R~=J p=X and 140077+6283283 or 943486+(74045+7414530)end else if p<9704180-(-615217)then x=w(-817889+(-395991+1227201))i=O[x]x=w(729888-716542)d=i[x]x=y[v[-954596-(-954597)]]i={d(x)}p=O[w((535417-1014286)-(-49",
+      "purpose": "anti-hook test: debug.getinfo(<function>).what compared with 'C' (strings via constant array); failure path leads toward error('Tamper Detected!')",
+      "visible_error": true,
+      "reviewer": "Reviewer: visible_error true: 'Tamper Detected!' (with error, getinfo, traceback, sethook) decodes statically from this sample's constant array."
+     }
+    ],
+    "note": "Check code is block Lua with strings fetched by index; consequence at the error call quoted in anti_tamper."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "A Roblox executor logger: collects DisplayName, 'Hardware ID:' (RbxAnalyticsService GetClientId) and part count, sends a JSONEncoded POST via request/syn/fluxus with headers, and shows a StarterGui SendNotification 'Your script has been executed!'.",
+    "evidence": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 94297,
+      "quote": "w(-686355-(-699829))Q=uj[290178-(218461-(-71539))]uj[-51726+51908]=uj[(170405-(-612025))-782249](uj[-128529-(-128712)],uj[833459-833275])uj[-416384-(-416563)]=uj[(397883+-1367292)-(-969589)][uj[-916503+916685]]uj[-1015374-((513833+(-1638379-745703))-(-854694))]=y[v[-326986+326988]]uj[375509+-375327]"
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 79960,
+      "quote": "w(182422-168937)uj[-786332+786466]=-736749+23594167638276 f=uj[(664657-45029)-619514]g=uj[(-785710+(768833-(-398051)))-381059]uj[-322001-(-322213)]=w(-728097+((-379212-(-915263))+205536))uj[24522+-24301]=24471480574953-(-266234)uj[964606-964488]=296534+10809323 uj[462990-462828]=7043989582317-(12615"
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 96253,
+      "quote": "w(797941+-784524)uj[-37762-(-37955)]=w(293225+-279796)uj[860744+(-718580-141974)]=y[v[712508-712506]]X=uj[(617647+422838)-1040297]uj[-955601-(-316873-638919)]=y[v[-281038-(-281041)]]uj[-327890+((-411237-(-632496))-(-106823))]=uj[(216177+50619)-266605](uj[336839-(99580+237066)],uj[-621027+621221])uj["
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "readable_checks",
+    "evidence": [
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 59397,
+      "quote": "J=w(-548736+562166)R=C[J]J=w((-1378157-(-406529))+(549996-(-435067)))X=R~=J p=X and 140077+6283283 or 943486+(74045+7414530)end else if p<9704180-(-615217)then x=w(-817889+(-395991+1227201))i=O[x]x=w(729888-716542)d=i[x]x=y[v[-954596-(-954597)]]i={d(x)}p=O[w((535417-1014286)-(-49"
+     },
+     {
+      "file": "01dc3f3ff7fe34e1.lua",
+      "offset": 34712,
+      "quote": "Z=w(316012-302507)Y=O[Z]Z=w(-280685-(-294106))x=c(Y,Z,P)else p=y[v[-33608-(-33609)]]Z=y[v[546188+(509378+-1055565)]]Y=Z[x]Z=(-437518+-163570)-(-601089)c=Y-Z Z=(-921643+1933425)-(-400715+1412496)Y=Z+i "
+     }
+    ],
+    "note": "Prometheus-style AntiTamper: getinfo/.what, traceback line parsing (':(%d*):'), sethook/dump/newproxy probes and error('Tamper Detected!') are explicit visible failures; I found no integrity value mixed into the string seeds or state numbers (seeds are literals)."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "No instruction storage; not a VM."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "strings",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "01dc3f3ff7fe34e1.lua",
+        "offset": 14099,
+        "quote": "if c(d)==\"\\115\\116\\114\\105\\110\\103\"then local c=E(d)local G={}local i=(808766+-96155)+-712610 local Y=-278505+278505 local P=-729958-(-729958)while i<=c do local O=v(d,i,i)local B=b[O]if B then Y=Y+B*(497814+-497750)^((150949-150946)-P)P=P+(-45833+45834)if P==-262610-(776149-1038763)then P=((94026-("
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "Keyless encoding; the alphabet table and decode loop are plain Lua outside the block code.",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "keystream",
+      "timing": "first_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "01dc3f3ff7fe34e1.lua",
+        "offset": 53508,
+        "quote": "then if p<6985078-(50818+-639033)then i=y[v[-377891+377893]]x=-375953+376162 d=i*x i=-687485+15481388947442 c=d+i d=35184372766092-677260 i=-242563-(-242564)p=c%d y[v[309377+-309375]]=p d=y[v[321531+(-1204275-(-882747))]]c=d~=i p=-312677+11021908 else p={}K=w("
+       },
+       {
+        "file": "01dc3f3ff7fe34e1.lua",
+        "offset": 94297,
+        "quote": "w(-686355-(-699829))Q=uj[290178-(218461-(-71539))]uj[-51726+51908]=uj[(170405-(-612025))-782249](uj[-128529-(-128712)],uj[833459-833275])uj[-416384-(-416563)]=uj[(397883+-1367292)-(-969589)][uj[-916503+916685]]uj[-1015374-((513833+(-1638379-745703))-(-854694))]=y[v[-326986+326988]]uj[375509+-375327]"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 45,
+      "bruteforce": false,
+      "bruteforce_how": "The seed is a 45-bit literal at each call site (readable in the file), but the routine is compiled into the block code and, if the seed were hidden, 2^45 candidates exceed the ~2^32 limit and one known plaintext does not fix it.",
+      "key_evidence": [
+       {
+        "file": "01dc3f3ff7fe34e1.lua",
+        "offset": 94297,
+        "quote": "w(-686355-(-699829))Q=uj[290178-(218461-(-71539))]uj[-51726+51908]=uj[(170405-(-612025))-782249](uj[-128529-(-128712)],uj[833459-833275])uj[-416384-(-416563)]=uj[(397883+-1367292)-(-969589)][uj[-916503+916685]]uj[-1015374-((513833+(-1638379-745703))-(-854694))]=y[v[-326986+326988]]uj[375509+-375327]"
+       }
+      ]
+     }
+    ],
+    "note": "Stage 1: custom-alphabet base64 over the whole constant array, run once at load. Stage 2: per-string seeded LCG keystream (mod 2^45) with rolling previous byte, decrypted by a function compiled into the block code, called at each use with a per-string seed; result cached by seed (cache table seen as an empty table before the loop; not individually quoted). Numeric constants are only arithmetic-expression obfuscated (no cipher)."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "018839c8301ad17d.lua",
+     "offset": 12140,
+     "quote": "do local u={a=(-313540+527235)+-213693,[\"\\057\"]=-946718-(-946735);Z=-987057+987112,z=((625342-405864)-5351)-214127;G=(-1080977-(-390142))-(-690859),J=(921217+-642651)-(-452677+731190),[\"\\043\"]=(-1606892-(-732502))+(((680702-411837)+744439)+-138862);f=(-763706+"
+    },
+    {
+     "file": "01a5ef4d1c5fba06.lua",
+     "offset": 60679,
+     "quote": "do local Z=string.len local X=string.char local w=table.concat local O=string.sub local D=type local K=math.floor local R={t=-139483-(-139530);M=342242-342208;C=(570648+-1255139)+684551;K=(-900725+1631707)+(((148111-(-307203))-813655)+-372631);[\"\\049\"]=(727906"
+    }
+   ],
+   "note": "Reviewer: changed from false to true: the base64 alphabet of the constant-array loader is shuffled per build. The same rule as Luraph, Centurion and wYnFuscate, whose alphabet changes were credited. Agent's note: The constant-array loader is the same algorithm in all samples (escaped array, up to three reversal ranges, 64-symbol base64 loop with 4-to-3 byte grouping). Only the shuffled alphabet, the range numbers and the accessor offset differ, which are key-like values, so a decoder written for one works on another after re-reading them."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "No instruction format exists (block code, not bytecode)."
+  },
+  "opcode_numbering_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "No opcodes; blocks are selected by state numbers that are per-program."
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "custom base64 alphabet (shuffled 64 symbols) of the constant array",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "018839c8301ad17d.lua",
+       "offset": 12140,
+       "quote": "do local u={a=(-313540+527235)+-213693,[\"\\057\"]=-946718-(-946735);Z=-987057+987112,z=((625342-405864)-5351)-214127;G=(-1080977-(-390142))-(-690859),J=(921217+-642651)-(-452677+731190),[\"\\043\"]=(-1606892-(-732502))+(((680702-411837)+744439)+-138862);f=(-763706+"
+      },
+      {
+       "file": "01a5ef4d1c5fba06.lua",
+       "offset": 60679,
+       "quote": "do local Z=string.len local X=string.char local w=table.concat local O=string.sub local D=type local K=math.floor local R={t=-139483-(-139530);M=342242-342208;C=(570648+-1255139)+684551;K=(-900725+1631707)+(((148111-(-307203))-813655)+-372631);[\"\\049\"]=(727906"
+      }
+     ]
+    },
+    {
+     "stage": "constant-array reversal ranges (rotation) and accessor offset",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "018839c8301ad17d.lua",
+       "offset": 11715,
+       "quote": "ipairs({{396303-396302;859433+-859228},{-135876-(-135877);-682681-(-682868)},{93692+-93504,810537-((1011044+-769920)-(-569208))}})do while s[872777-872776]<s[-935106-(-935108)]do K[s[110539-110538]],K"
+      },
+      {
+       "file": "01a5ef4d1c5fba06.lua",
+       "offset": 60235,
+       "quote": "ipairs({{881763-(-453817+1335579),-566419-(-567567)};{(878478+(-476357-(-169954)))-(468858+103216);-1026706-(-1027532)},{-302533-(-29994+-273366),-188324-(-189472)}})do while X[124186+(510818+(-800301"
+      }
+     ]
+    },
+    {
+     "stage": "string keystream LCG parameters (multiplier, increment mod 2^45, mul root, initial previous byte: 17/11325201653289/78/121, 197/17322961158401/96/48, 209/15481388259957/78/145)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "018839c8301ad17d.lua",
+       "offset": 105656,
+       "quote": "14091752-886136 then s=200933+1618425 else k=F[w[291543-291541]]i=-774097+(-412671+1186785)V=k*i k=11325202341416-688127 R=V+k k=(234186-(((-600206+48319)+(-827455-(-1119659-(-668683))))+1765659))+(253832-(-349276))V=-599490+35184372688322 s=R%V F[w[168161-168"
+      },
+      {
+       "file": "01a5ef4d1c5fba06.lua",
+       "offset": 512937,
+       "quote": "3617990-(-41036)or 14111283-88523 else d=-11573+11770 T=x[D[-163102-(((-133948-869391)-(-995190))+-154955)]]G=T*d T=-823665+17322961982066 Q=G+T G=35184371634536-(453032+-907328)X=Q%G x[D[55941+-55939]]=X G=x[D[(-973836+1947786)+-973947]]T=(1035306-28272)-1007"
+      }
+     ]
+    },
+    {
+     "stage": "per-string seed passed to the decrypt function (45-bit literal at each call site)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "018839c8301ad17d.lua",
+       "offset": 92307,
+       "quote": "u(29511+-29122)mD[(501302-655699)+154661]=F[w[675422+-675421]]mD[-479914-(-480179)]=F[w[(867211+-1505005)-(-637796)]]mD[-706797+((-631045+(723731-(-274539)))+(871406-531568))]=mD[-908401+(1197891-289225)](mD[-962335-((528470-559201)+-931871)],mD[-30801-(-31069)])mD[(1106008-777792)-(1117418-789465)]"
+      },
+      {
+       "file": "01a5ef4d1c5fba06.lua",
+       "offset": 122418,
+       "quote": "Z(834002+((-572990+993999)+-1189070))I=Jw[-1047838+1051387]eK=Jw[(180050-590030)-(-413525)]Jw[464949+-461402]=DK[eK]vK=Jw[-816230+(-65534-(-885312))]Jw[335000+-331450]=x[D[877596-877590]]eK=Jw[494733-491186]Jw[-721521-(-725072)]=Jw[-850856+854406](V)Jw[-804349+807899]=x[D[-373778+373784]]V=Jw[(43446"
+      }
+     ]
+    }
+   ],
+   "note": "Same algorithm and structure in all samples; every key value is regenerated per sample (and seeds per string)."
+  }
+ }
+}

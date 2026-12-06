@@ -1,0 +1,885 @@
+{
+ "group": "luraph149",
+ "samples": {
+  "1cbbc01d3bdfffc3.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 31867,
+      "quote": "while true do local G=x[t];if not(G<7)then if not(G<10)then if not(G>=12)then if G==11 then if d[51]~=T then l=E[4];k=(E[1]);V=(E[3]);end;E=(E[5]);if d[46]==d[21]then return;end;if d[18]==d[52]then else t+=1.0;(j)[4.0]=d[26](16.0);t+=1.0;(j)[5.0]=B[t];t+=1.0;("
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 65649,
+      "quote": "if C==125 then p[c[I]]=K[I]+O[I];else p[W[I]]=#p[a[I]];"
+     }
+    ],
+    "note": "Layer: opcode fetched from an array by pc (local G=x[t] style), handlers read operands from parallel per-pc arrays; program data comes from a buffer read by the deserializer."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 31867,
+      "quote": "while true do local G=x[t];if not(G<7)then if not(G<10)then if not(G>=12)then if G==11 then if d[51]~=T then l=E[4];k=(E[1]);V=(E[3]);end;E=(E[5]);if d[46]==d[21]then return;end;if d[18]==d[52]then else t+=1.0;(j)[4.0]=d[26](16.0);t+=1.0;(j)[5.0]=B[t];t+=1.0;("
+     }
+    ],
+    "note": "Nested threshold comparisons on the fetched opcode (not(G<7), G>=12, G==11)."
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 65649,
+      "quote": "if C==125 then p[c[I]]=K[I]+O[I];else p[W[I]]=#p[a[I]];"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 32098,
+      "quote": "t+=1.0;(j)[5.0]=B[t];t+=1.0;(j)[6.0]=(K[t]);t+=1.0;(j)[7.0]=(K[t]);t+=1.0;(j)[8.0]=K[t];t+=1.0;(j)[9.0]=(K[t]);t+=1.0;(j)[10.0]=K[t];t+=1.0;(j)[11.0]=K[t];t+=1.0;(j)[12.0]=(K[t]);t+=1.0;(j)[13.0]=(K[t]);end;t+=1.0;if t~=d[16]then("
+     }
+    ],
+    "note": "Operands are read directly (A[N], K[t]) with no per-use decryption or on-load key."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 32098,
+      "quote": "t+=1.0;(j)[5.0]=B[t];t+=1.0;(j)[6.0]=(K[t]);t+=1.0;(j)[7.0]=(K[t]);t+=1.0;(j)[8.0]=K[t];t+=1.0;(j)[9.0]=(K[t]);t+=1.0;(j)[10.0]=K[t];t+=1.0;(j)[11.0]=K[t];t+=1.0;(j)[12.0]=(K[t]);t+=1.0;(j)[13.0]=(K[t]);end;t+=1.0;if t~=d[16]then("
+     }
+    ],
+    "note": "One handler body performs 4+ consecutive register loads advancing pc each time (j[5]=B[t]; j[6]=K[t]; ...)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 31867,
+      "quote": "while true do local G=x[t];if not(G<7)then if not(G<10)then if not(G>=12)then if G==11 then if d[51]~=T then l=E[4];k=(E[1]);V=(E[3]);end;E=(E[5]);if d[46]==d[21]then return;end;if d[18]==d[52]then else t+=1.0;(j)[4.0]=d[26](16.0);t+=1.0;(j)[5.0]=B[t];t+=1.0;("
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 87699,
+      "quote": "while true do local t=x[V];if not(t>=7)then if not(t>=3)then if not(t>=1)then(Z)[6.0]=(B[V]);V+=1.0;if d[38]~=d[8]then else while d[16]do(d)[47]=(46);end;d[30]=d[50]- -177;end;(Z)[7.0]=(K[V]);V+=1.0;Z"
+     }
+    ],
+    "note": "Two separate interpreter loops for the same bytecode in the layer."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 12148,
+      "quote": "Hj=function(s,z,d,_,X)local w;if X==45.0 then repeat local g;for O=108,288,90 do if O<288.0 and O>108.0 then if d[16]~=d[21]then else w,z=s:Vj(z,d);if w==-1 then return-1,z,_,X;end;end;else if O>198.0 then _+=((g>127.0 and g-128.0 or g)*z);z*=128.0;else if not(O<198.0)then else g"
+     }
+    ],
+    "note": "Deserializer pieces are state-number driven (state variable plus returned codes or for-index states), e.g. varint reader split across state-selected branches."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 450,
+      "quote": "j=X(j,\"z\",\"!!!!!\");return X(j,\".....\",e({},{__index=function(N,X)local g,j,z,B,m=J(X,1,5);local P=(m-33)+(B-33)*85+(z-33"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 2071252,
+      "quote": "al g=type;local j=assert;local z=function(B)local m,P,W,Q=0,0xFFFFFFFF,#B,0;local H=function()m=m+1;return J(B,m,m);end;for J=1,5 "
+     }
+    ],
+    "note": "Layers found: Luraph base85 (alphabet 33..117, little-endian pack of 5 chars) then an LZMA range decoder, both keyless. Decompressed data holds plain type-tagged records; only fixed numeric offsets (e.g. reader()-19835) seen, no keystream. Dead LCG helper closures (x*155137+7181353 mod 2^24) exist in the VM but are never called by name."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 450,
+      "quote": "j=X(j,\"z\",\"!!!!!\");return X(j,\".....\",e({},{__index=function(N,X)local g,j,z,B,m=J(X,1,5);local P=(m-33)+(B-33)*85+(z-33"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 2071252,
+      "quote": "al g=type;local j=assert;local z=function(B)local m,P,W,Q=0,0xFFFFFFFF,#B,0;local H=function()m=m+1;return J(B,m,m);end;for J=1,5 "
+     }
+    ],
+    "note": "Strings are stored as length-prefixed plain bytes inside the LZMA-decompressed buffer; nothing is readable in the file itself. Layer confirms no string decryption routine (no bxor/keyed read on string path)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "AbsolutePosition",
+     "AbsoluteSize",
+     "AnchorPoint",
+     "AttributeChanged",
+     "CFrame",
+     "Changed",
+     "ClassName",
+     "Connect",
+     "Connected",
+     "DataModel",
+     "Default",
+     "Destroy"
+    ],
+    "method": "Python port of the in-file base85 (strip 4-char 'LPH?' header, 'z'->'!!!!!', 5 chars -> LE uint32) and of the in-file LZMA range decoder (lc=3,lp=0,pb=0), run on both blobs; blob 1 = VM Lua source, blob 2 = constant/bytecode buffer; then scanned the buffer for tag+length+ASCII string records.",
+    "count_decoded": 217,
+    "count_total": 217,
+    "count_method": "Counted distinct tag(byte)+len+len printable bytes records in the decompressed buffer (325 records, 217 distinct); no encrypted strings were seen so decoded == total.",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 450,
+      "quote": "j=X(j,\"z\",\"!!!!!\");return X(j,\".....\",e({},{__index=function(N,X)local g,j,z,B,m=J(X,1,5);local P=(m-33)+(B-33)*85+(z-33"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 2071252,
+      "quote": "al g=type;local j=assert;local z=function(B)local m,P,W,Q=0,0xFFFFFFFF,#B,0;local H=function()m=m+1;return J(B,m,m);end;for J=1,5 "
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 2071542,
+      "quote": "end;end;return L;end;local function B(L,U)local F,E,K=L[U],P/2048;E=E-E%1;local G=E*F;if Q<G then P=G;E=(2048-F)/32;E=E-E%1;F"
+     }
+    ],
+    "note": "Most recovered strings are the Luraph runtime's own constants/property names rather than the protected program's, so many look unused by the program."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "None found."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only the Luraph banner and the wrapper code are readable; program strings are inside the compressed blobs."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 376,
+      "quote": "if B[1]and k(B[2])~=not B[3]then g=20.0;end",
+      "purpose": "Environment fingerprint: probes loadstring with the Lua bytecode header and tostring(loadstring); a mismatch sets the blob-skip offset to 20 instead of 5, silently corrupting decode.",
+      "visible_error": false
+     }
+    ],
+    "note": "Only one environment check; consequence is silent (wrong substring offset)."
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 376,
+      "quote": "if B[1]and k(B[2])~=not B[3]then g=20.0;end"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 441,
+      "quote": "j=N(j,g);j=X(j,\"z\",\"!!!!!\")"
+     }
+    ],
+    "note": "The loadstring-probe result g feeds string.sub(blob,g) in the base85 decoder, so a hooked/non-Luau loadstring shifts the decoded data silently. In a normal Roblox env g stays 5, so this is a weak binding. No debug.info/traceback, hash or length checks found in the wrapper; the decompressed VM has no debug/pcall/tostring use."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.layer.lua",
+      "offset": 31867,
+      "quote": "while true do local G=x[t];if not(G<7)then if not(G<10)then if not(G>=12)then if G==11 then if d[51]~=T then l=E[4];k=(E[1]);V=(E[3]);end;E=(E[5]);if d[46]==d[21]then return;end;if d[18]==d[52]then else t+=1.0;(j)[4.0]=d[26](16.0);t+=1.0;(j)[5.0]=B[t];t+=1.0;("
+     }
+    ],
+    "note": "No stores into the opcode/operand arrays found in the loop; handlers only write registers."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1cbbc01d3bdfffc3.lua",
+        "offset": 450,
+        "quote": "j=X(j,\"z\",\"!!!!!\");return X(j,\".....\",e({},{__index=function(N,X)local g,j,z,B,m=J(X,1,5);local P=(m-33)+(B-33)*85+(z-33"
+       },
+       {
+        "file": "1cbbc01d3bdfffc3.lua",
+        "offset": 441,
+        "quote": "j=N(j,g);j=X(j,\"z\",\"!!!!!\")"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; fixed base85 alphabet.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1cbbc01d3bdfffc3.lua",
+        "offset": 2071252,
+        "quote": "al g=type;local j=assert;local z=function(B)local m,P,W,Q=0,0xFFFFFFFF,#B,0;local H=function()m=m+1;return J(B,m,m);end;for J=1,5 "
+       },
+       {
+        "file": "1cbbc01d3bdfffc3.lua",
+        "offset": 2071542,
+        "quote": "end;end;return L;end;local function B(L,U)local F,E,K=L[U],P/2048;E=E-E%1;local G=E*F;if Q<G then P=G;E=(2048-F)/32;E=E-E%1;F"
+       },
+       {
+        "file": "1cbbc01d3bdfffc3.lua",
+        "offset": 2073675,
+        "quote": "e=z(N);N=z(X);N=buffer.fromstring(N);X,z=k(v,e,\"Luraph\"..p(\" \",1),nil);j(X and z and g(z)=='function'"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; LZMA-style range decoder.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Two keyless layers over both blobs; no keyed stage found."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only Luraph runtime machinery recovered (runtime constants like Path2D, GetAsync, identifyexecutor, debug-library warnings); no program-specific actions established.",
+    "evidence": [
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 450,
+      "quote": "j=X(j,\"z\",\"!!!!!\");return X(j,\".....\",e({},{__index=function(N,X)local g,j,z,B,m=J(X,1,5);local P=(m-33)+(B-33)*85+(z-33"
+     },
+     {
+      "file": "1cbbc01d3bdfffc3.lua",
+      "offset": 2071252,
+      "quote": "al g=type;local j=assert;local z=function(B)local m,P,W,Q=0,0xFFFFFFFF,#B,0;local H=function()m=m+1;return J(B,m,m);end;for J=1,5 "
+     }
+    ]
+   }
+  },
+  "1d15a018dc5c5b9f.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 28135,
+      "quote": "while true do local Z,V=L[z],(16);if not(Z>=5)then local p=(131);if p~=131 then while V do return p;end;while-K[26]do(K)[32]=(K[50]);end;else if V~=16 then if p>=-127 then(K)[47]=-K[26];(K)[37],K[36]=p,(-K[5]);end;else if Z>=2 then if p==82 then retu"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 90193,
+      "quote": "Q[2.0]=Q[2.0](Q[3.0],Q[4.0]);O=2.0;N+=1.0;if not(not Q[2.0])then else N=A[N];end;"
+     }
+    ],
+    "note": "Layer: opcode fetched from an array by pc (local G=x[t] style), handlers read operands from parallel per-pc arrays; program data comes from a buffer read by the deserializer."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 28135,
+      "quote": "while true do local Z,V=L[z],(16);if not(Z>=5)then local p=(131);if p~=131 then while V do return p;end;while-K[26]do(K)[32]=(K[50]);end;else if V~=16 then if p>=-127 then(K)[47]=-K[26];(K)[37],K[36]=p,(-K[5]);end;else if Z>=2 then if p==82 then retu"
+     }
+    ],
+    "note": "Nested threshold comparisons on the fetched opcode (not(G<7), G>=12, G==11)."
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 90193,
+      "quote": "Q[2.0]=Q[2.0](Q[3.0],Q[4.0]);O=2.0;N+=1.0;if not(not Q[2.0])then else N=A[N];end;"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 31889,
+      "quote": "B+=1.0;(O)[11.0]=y[B];B+=1.0;(O)[12.0]=(y[B]);B+=1.0;(O)[13.0]=(y[B]);B+=1.0;(O)[14.0]=(y[B]);B+=1.0;O[15.0]=y[B];B+=1.0;end;(O)[16.0]=(y[B]);if K[32]==K[37]then else B+=1.0;O[17.0]=(y[B]);B+=1.0;(O)[18.0]=(y[B]);B+=1.0;end;O[19.0"
+     }
+    ],
+    "note": "Operands are read directly (A[N], K[t]) with no per-use decryption or on-load key."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 31889,
+      "quote": "B+=1.0;(O)[11.0]=y[B];B+=1.0;(O)[12.0]=(y[B]);B+=1.0;(O)[13.0]=(y[B]);B+=1.0;(O)[14.0]=(y[B]);B+=1.0;O[15.0]=y[B];B+=1.0;end;(O)[16.0]=(y[B]);if K[32]==K[37]then else B+=1.0;O[17.0]=(y[B]);B+=1.0;(O)[18.0]=(y[B]);B+=1.0;end;O[19.0"
+     }
+    ],
+    "note": "One handler body performs 4+ consecutive register loads advancing pc each time (j[5]=B[t]; j[6]=K[t]; ...)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 28135,
+      "quote": "while true do local Z,V=L[z],(16);if not(Z>=5)then local p=(131);if p~=131 then while V do return p;end;while-K[26]do(K)[32]=(K[50]);end;else if V~=16 then if p>=-127 then(K)[47]=-K[26];(K)[37],K[36]=p,(-K[5]);end;else if Z>=2 then if p==82 then retu"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 87097,
+      "quote": "local h,j,Z;repeat local V=L[N];if K[41]~=K[23]then else if K[33]then return-(62 and 41);end;end;if not(V>=6)then if not(V>=3)then if V>=1 then if K[22]==K[34]then while K[37]do return-248;end;(K)[33]=-21;elseif K[36]==K[37]then r"
+     }
+    ],
+    "note": "Two separate interpreter loops for the same bytecode in the layer."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 93479,
+      "quote": "nW=function(U,F,K,M,Q,e)if K<=30.0 then e=F[32]();return 31671,e,Q,M;else if K~=80.0 then Q=U:dW(Q);return 9642,e,Q,M;else M+=((e>127.0 and e-128.0 or e)*Q);return 31671,e,Q,M;end;end;return nil,e,Q,M;end,u=\"re\\x61d\\10516\",b=function(U,F,K,M)K=48;while true do"
+     }
+    ],
+    "note": "Deserializer pieces are state-number driven (state variable plus returned codes or for-index states), e.g. varint reader split across state-selected branches."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 466,
+      "quote": "X=k(X,\"z\",\"!!!!!\");return k(X,\".....\",o({},{__index=function(k,a)local x,X,B,W,n=m(a,1,5);local U=(n-33)+(W-33)*85+(B-33"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 2416084,
+      "quote": ",\"\";local I=function()B=B+1;return m(X,B,B);end;local m,X=0,0xFFFFFFFF;for L=1,5 do n=n*256+I();end;local function L(R)local N=0;f"
+     }
+    ],
+    "note": "Layers found: Luraph base85 (alphabet 33..117, little-endian pack of 5 chars) then an LZMA range decoder, both keyless. Decompressed data holds plain type-tagged records; only fixed numeric offsets (e.g. reader()-19835) seen, no keystream. Dead LCG helper closures (x*155137+7181353 mod 2^24) exist in the VM but are never called by name."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 466,
+      "quote": "X=k(X,\"z\",\"!!!!!\");return k(X,\".....\",o({},{__index=function(k,a)local x,X,B,W,n=m(a,1,5);local U=(n-33)+(W-33)*85+(B-33"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 2416084,
+      "quote": ",\"\";local I=function()B=B+1;return m(X,B,B);end;local m,X=0,0xFFFFFFFF;for L=1,5 do n=n*256+I();end;local function L(R)local N=0;f"
+     }
+    ],
+    "note": "Strings are stored as length-prefixed plain bytes inside the LZMA-decompressed buffer; nothing is readable in the file itself. Layer confirms no string decryption routine (no bxor/keyed read on string path)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "AbsolutePosition",
+     "AbsoluteSize",
+     "AnchorPoint",
+     "CFrame",
+     "ChildAdded",
+     "ClassName",
+     "Connect",
+     "Connected",
+     "DataModel",
+     "DescendantAdded",
+     "Destroy",
+     "Disconnect"
+    ],
+    "method": "Python port of the in-file base85 (strip 4-char 'LPH?' header, 'z'->'!!!!!', 5 chars -> LE uint32) and of the in-file LZMA range decoder (lc=3,lp=0,pb=0), run on both blobs; blob 1 = VM Lua source, blob 2 = constant/bytecode buffer; then scanned the buffer for tag+length+ASCII string records.",
+    "count_decoded": 219,
+    "count_total": 219,
+    "count_method": "Counted distinct tag(byte)+len+len printable bytes records in the decompressed buffer (258 records, 219 distinct); no encrypted strings were seen so decoded == total.",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 466,
+      "quote": "X=k(X,\"z\",\"!!!!!\");return k(X,\".....\",o({},{__index=function(k,a)local x,X,B,W,n=m(a,1,5);local U=(n-33)+(W-33)*85+(B-33"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 2416084,
+      "quote": ",\"\";local I=function()B=B+1;return m(X,B,B);end;local m,X=0,0xFFFFFFFF;for L=1,5 do n=n*256+I();end;local function L(R)local N=0;f"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 2416362,
+      "quote": ",0,0,0,1,2,3,4,5,6,4,5},0;local function p(e,w)local i,Y,D=X/2048,e[w];i=i-i%1;local F=i*Y;if n<F then X=F;i=(2048-Y)/32;i=i-"
+     }
+    ],
+    "note": "Most recovered strings are the Luraph runtime's own constants/property names rather than the protected program's, so many look unused by the program."
+   },
+   "opt_out": {
+    "items": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "start": 13001,
+      "end": 21125,
+      "quote": "d=function()return function()local U=false;local F={'K\\i\\99k',\"\\z  kic\\x6B\"};local K={Enabled=true,Disabled=false};local M={[69]=2,[138]=3,[207]=4,[276]=5,[345]=6,[414]=7};local Q={1,2,3,4,5};local e="
+     }
+    ],
+    "note": "Readable unvirtualized closure holding program logic (hookfunction on debug.traceback/debug.info, hookmetamethod, FireServer hook, Kick on failure)."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only the Luraph banner and the wrapper code are readable; program strings are inside the compressed blobs."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 392,
+      "quote": "if W[1]and b(W[2])~=not W[3]then a=20.0;end",
+      "purpose": "Environment fingerprint: probes loadstring with the Lua bytecode header and tostring(loadstring); a mismatch sets the blob-skip offset to 20 instead of 5, silently corrupting decode.",
+      "visible_error": false
+     }
+    ],
+    "note": "Only one environment check; consequence is silent (wrong substring offset)."
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 392,
+      "quote": "if W[1]and b(W[2])~=not W[3]then a=20.0;end"
+     },
+     {
+      "file": "1d15a018dc5c5b9f.lua",
+      "offset": 457,
+      "quote": "X=x(X,a);X=k(X,\"z\",\"!!!!!\")"
+     }
+    ],
+    "note": "The loadstring-probe result g feeds string.sub(blob,g) in the base85 decoder, so a hooked/non-Luau loadstring shifts the decoded data silently. In a normal Roblox env g stays 5, so this is a weak binding. No debug.info/traceback, hash or length checks found in the wrapper; the decompressed VM has no debug/pcall/tostring use."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 28135,
+      "quote": "while true do local Z,V=L[z],(16);if not(Z>=5)then local p=(131);if p~=131 then while V do return p;end;while-K[26]do(K)[32]=(K[50]);end;else if V~=16 then if p>=-127 then(K)[47]=-K[26];(K)[37],K[36]=p,(-K[5]);end;else if Z>=2 then if p==82 then retu"
+     }
+    ],
+    "note": "No stores into the opcode/operand arrays found in the loop; handlers only write registers."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1d15a018dc5c5b9f.lua",
+        "offset": 466,
+        "quote": "X=k(X,\"z\",\"!!!!!\");return k(X,\".....\",o({},{__index=function(k,a)local x,X,B,W,n=m(a,1,5);local U=(n-33)+(W-33)*85+(B-33"
+       },
+       {
+        "file": "1d15a018dc5c5b9f.lua",
+        "offset": 457,
+        "quote": "X=x(X,a);X=k(X,\"z\",\"!!!!!\")"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; fixed base85 alphabet.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "1d15a018dc5c5b9f.lua",
+        "offset": 2416084,
+        "quote": ",\"\";local I=function()B=B+1;return m(X,B,B);end;local m,X=0,0xFFFFFFFF;for L=1,5 do n=n*256+I();end;local function L(R)local N=0;f"
+       },
+       {
+        "file": "1d15a018dc5c5b9f.lua",
+        "offset": 2416362,
+        "quote": ",0,0,0,1,2,3,4,5,6,4,5},0;local function p(e,w)local i,Y,D=X/2048,e[w];i=i-i%1;local F=i*Y;if n<F then X=F;i=(2048-Y)/32;i=i-"
+       },
+       {
+        "file": "1d15a018dc5c5b9f.lua",
+        "offset": 2418449,
+        "quote": "G=x(k);k=x(Z);k=buffer.fromstring(k);Z,x=b(_,G,\"Luraph\"..T(\" \",2),nil);d(Z and x and s(x)=='function'"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; LZMA-style range decoder.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Two keyless layers over both blobs; no keyed stage found."
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Opt-out closure hooks debug.traceback and debug.info (hookfunction), __index/__newindex of a script (hookmetamethod), RemoteEvent FireServer timing, and Kicks the player with a '[AethSec]: Bypass failed!' message when a hook fails.",
+    "evidence": [
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 13193,
+      "quote": "local e=cloneref(game:GetService(\""
+     },
+     {
+      "file": "1d15a018dc5c5b9f.layer.lua",
+      "offset": 13001,
+      "quote": "d=function()return function()local U=false;local F={'K\\i\\99k',\"\\z  kic\\x6B\"};local K={Enabled=true,Disabled=false};local M={[69]=2,[138]=3,[207]=4,[276]=5,[345]=6,[414]=7};local Q={1,2,3,4,5};local e="
+     }
+    ]
+   }
+  },
+  "2358f7701ef122a8.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 9986,
+      "quote": "while true do local q=(i[p]);if not(q<7)then if q>=11 then if q>=13 then if q~=14 then p=y[p];else if h[25]==h[27]then else(t)[10.0]=e[r[p]];p+=1.0;t[10.0]=t[10.0][T[p]];p+=1.0;t[11.0]=f[p];p+=1.0;t[12.0]=(t[4.0]);p+=1.0;(t)[13.0]=t[5.0];p+"
+     },
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 66822,
+      "quote": "l+=1.0;(A)[7.0]=T[l];l+=1.0;A[8.0]=(T[l]);l+=1.0;(A)[9.0]=T[l];l+=1.0;A[10.0]=(T[l]);l+=1.0;A[11.0]=(T[l]);l+=1.0;end;A["
+     }
+    ],
+    "note": "Layer: opcode fetched from an array by pc (local G=x[t] style), handlers read operands from parallel per-pc arrays; program data comes from a buffer read by the deserializer."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 9986,
+      "quote": "while true do local q=(i[p]);if not(q<7)then if q>=11 then if q>=13 then if q~=14 then p=y[p];else if h[25]==h[27]then else(t)[10.0]=e[r[p]];p+=1.0;t[10.0]=t[10.0][T[p]];p+=1.0;t[11.0]=f[p];p+=1.0;t[12.0]=(t[4.0]);p+=1.0;(t)[13.0]=t[5.0];p+"
+     }
+    ],
+    "note": "Nested threshold comparisons on the fetched opcode (not(G<7), G>=12, G==11)."
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 66822,
+      "quote": "l+=1.0;(A)[7.0]=T[l];l+=1.0;A[8.0]=(T[l]);l+=1.0;(A)[9.0]=T[l];l+=1.0;A[10.0]=(T[l]);l+=1.0;A[11.0]=(T[l]);l+=1.0;end;A["
+     },
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 66822,
+      "quote": "l+=1.0;(A)[7.0]=T[l];l+=1.0;A[8.0]=(T[l]);l+=1.0;(A)[9.0]=T[l];l+=1.0;A[10.0]=(T[l]);l+=1.0;A[11.0]=(T[l]);l+=1.0;end;A[12.0]=T[l];if h[49]~=l then l+=1.0;(A)[13.0]=T[l];l+=1.0;A[14.0]=T[l];l+=1.0;A[15.0]=T[l];l+=1.0;end;(A)[16.0]"
+     }
+    ],
+    "note": "Operands are read directly (A[N], K[t]) with no per-use decryption or on-load key."
+   },
+   "fused_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 66822,
+      "quote": "l+=1.0;(A)[7.0]=T[l];l+=1.0;A[8.0]=(T[l]);l+=1.0;(A)[9.0]=T[l];l+=1.0;A[10.0]=(T[l]);l+=1.0;A[11.0]=(T[l]);l+=1.0;end;A[12.0]=T[l];if h[49]~=l then l+=1.0;(A)[13.0]=T[l];l+=1.0;A[14.0]=T[l];l+=1.0;A[15.0]=T[l];l+=1.0;end;(A)[16.0]"
+     }
+    ],
+    "note": "One handler body performs 4+ consecutive register loads advancing pc each time (j[5]=B[t]; j[6]=K[t]; ...)."
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 9986,
+      "quote": "while true do local q=(i[p]);if not(q<7)then if q>=11 then if q>=13 then if q~=14 then p=y[p];else if h[25]==h[27]then else(t)[10.0]=e[r[p]];p+=1.0;t[10.0]=t[10.0][T[p]];p+=1.0;t[11.0]=f[p];p+=1.0;t[12.0]=(t[4.0]);p+=1.0;(t)[13.0]=t[5.0];p+"
+     },
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 66246,
+      "quote": "while true do local Y=i[l];if h[48]==h[29]then while-h[6]do return h[37]*84;end;return;else if not(Y<7)then if h[25]~=h[37]then else h[32],h[41]=74,(h[33]);h[51]=184;end;if Y>=10 then if h[51]==h[27]then if not(h[44])then else h[51]=-249>=h"
+     }
+    ],
+    "note": "Two separate interpreter loops for the same bytecode in the layer."
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 8901,
+      "quote": "C_=function(H,H,R,O,h)O=H[31]();H=(24);while true do if H>23.0 then H=23;h+=((O>127.0 and O-128.0 or O)*R);else if H<24.0 then R*=128.0;break;end;end;end;return h,R,O;end,fU=function(H,R,O,h)if h>8.0 then for u=100,207,107 do R=H:VU(u,R,h,O);end;else R=H:dU(O,"
+     }
+    ],
+    "note": "Deserializer pieces are state-number driven (state variable plus returned codes or for-index states), e.g. varint reader split across state-selected branches."
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 488,
+      "quote": "q=d(q,\"z\",\"!!!!!\");return d(q,\".....\",o({},{__index=function(O,d)local m,q,L,_,D=y(d,1,5);local i=(D-33)+(_-33)*85+(L-33"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 1744322,
+      "quote": "eturn y(q,L,L);end;for y=1,5 do _=_*256+i();end;local y,q=0,0xFFFFFFFF;local function Y(U)local p=0;for n=U,1,-1.0 do q=q/2;q=q-q%"
+     }
+    ],
+    "note": "Layers found: Luraph base85 (alphabet 33..117, little-endian pack of 5 chars) then an LZMA range decoder, both keyless. Decompressed data holds plain type-tagged records; only fixed numeric offsets (e.g. reader()-19835) seen, no keystream. Dead LCG helper closures (x*155137+7181353 mod 2^24) exist in the VM but are never called by name."
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 488,
+      "quote": "q=d(q,\"z\",\"!!!!!\");return d(q,\".....\",o({},{__index=function(O,d)local m,q,L,_,D=y(d,1,5);local i=(D-33)+(_-33)*85+(L-33"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 1744322,
+      "quote": "eturn y(q,L,L);end;for y=1,5 do _=_*256+i();end;local y,q=0,0xFFFFFFFF;local function Y(U)local p=0;for n=U,1,-1.0 do q=q/2;q=q-q%"
+     }
+    ],
+    "note": "Strings are stored as length-prefixed plain bytes inside the LZMA-decompressed buffer; nothing is readable in the file itself. Layer confirms no string decryption routine (no bxor/keyed read on string path)."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "AbsolutePosition",
+     "AbsoluteSize",
+     "AnchorPoint",
+     "CFrame",
+     "ChildAdded",
+     "ClassName",
+     "Connect",
+     "Connected",
+     "DataModel",
+     "DescendantRemoving",
+     "Destroy",
+     "Disconnect"
+    ],
+    "method": "Python port of the in-file base85 (strip 4-char 'LPH?' header, 'z'->'!!!!!', 5 chars -> LE uint32) and of the in-file LZMA range decoder (lc=3,lp=0,pb=0), run on both blobs; blob 1 = VM Lua source, blob 2 = constant/bytecode buffer; then scanned the buffer for tag+length+ASCII string records.",
+    "count_decoded": 167,
+    "count_total": 167,
+    "count_method": "Counted distinct tag(byte)+len+len printable bytes records in the decompressed buffer (168 records, 167 distinct); no encrypted strings were seen so decoded == total.",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 488,
+      "quote": "q=d(q,\"z\",\"!!!!!\");return d(q,\".....\",o({},{__index=function(O,d)local m,q,L,_,D=y(d,1,5);local i=(D-33)+(_-33)*85+(L-33"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 1744322,
+      "quote": "eturn y(q,L,L);end;for y=1,5 do _=_*256+i();end;local y,q=0,0xFFFFFFFF;local function Y(U)local p=0;for n=U,1,-1.0 do q=q/2;q=q-q%"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 1744529,
+      "quote": "+i();end;end;return p;end;local function U(p,n)local I,F,w=q/2048,n[p];I=I-I%1;local r=I*F;if _<r then q=r;I=(2048-F)/32;I=I-"
+     }
+    ],
+    "note": "Most recovered strings are the Luraph runtime's own constants/property names rather than the protected program's, so many look unused by the program."
+   },
+   "opt_out": {
+    "items": [],
+    "note": "None found."
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "Only the Luraph banner and the wrapper code are readable; program strings are inside the compressed blobs."
+   },
+   "exposed_checks": {
+    "items": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 408,
+      "quote": "if E[1]and B(E[2])~=not E[3]then m=20.0;end",
+      "purpose": "Environment fingerprint: probes loadstring with the Lua bytecode header and tostring(loadstring); a mismatch sets the blob-skip offset to 20 instead of 5, silently corrupting decode.",
+      "visible_error": false
+     }
+    ],
+    "note": "Only one environment check; consequence is silent (wrong substring offset)."
+   },
+   "anti_tamper": {
+    "answer": "hidden_binding",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 408,
+      "quote": "if E[1]and B(E[2])~=not E[3]then m=20.0;end"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 479,
+      "quote": "q=O(q,m);q=d(q,\"z\",\"!!!!!\")"
+     }
+    ],
+    "note": "The loadstring-probe result g feeds string.sub(blob,g) in the base85 decoder, so a hooked/non-Luau loadstring shifts the decoded data silently. In a normal Roblox env g stays 5, so this is a weak binding. No debug.info/traceback, hash or length checks found in the wrapper; the decompressed VM has no debug/pcall/tostring use."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.layer.lua",
+      "offset": 9986,
+      "quote": "while true do local q=(i[p]);if not(q<7)then if q>=11 then if q>=13 then if q~=14 then p=y[p];else if h[25]==h[27]then else(t)[10.0]=e[r[p]];p+=1.0;t[10.0]=t[10.0][T[p]];p+=1.0;t[11.0]=f[p];p+=1.0;t[12.0]=(t[4.0]);p+=1.0;(t)[13.0]=t[5.0];p+"
+     }
+    ],
+    "note": "No stores into the opcode/operand arrays found in the loop; handlers only write registers."
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2358f7701ef122a8.lua",
+        "offset": 488,
+        "quote": "q=d(q,\"z\",\"!!!!!\");return d(q,\".....\",o({},{__index=function(O,d)local m,q,L,_,D=y(d,1,5);local i=(D-33)+(_-33)*85+(L-33"
+       },
+       {
+        "file": "2358f7701ef122a8.lua",
+        "offset": 479,
+        "quote": "q=O(q,m);q=d(q,\"z\",\"!!!!!\")"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; fixed base85 alphabet.",
+      "key_evidence": []
+     },
+     {
+      "data": "all",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "2358f7701ef122a8.lua",
+        "offset": 1744322,
+        "quote": "eturn y(q,L,L);end;for y=1,5 do _=_*256+i();end;local y,q=0,0xFFFFFFFF;local function Y(U)local p=0;for n=U,1,-1.0 do q=q/2;q=q-q%"
+       },
+       {
+        "file": "2358f7701ef122a8.lua",
+        "offset": 1744529,
+        "quote": "+i();end;end;return p;end;local function U(p,n)local I,F,w=q/2048,n[p];I=I-I%1;local r=I*F;if _<r then q=r;I=(2048-F)/32;I=I-"
+       },
+       {
+        "file": "2358f7701ef122a8.lua",
+        "offset": 1746669,
+        "quote": "G=P(O);O=P(d);O=buffer.fromstring(O);d,P=B(C,G,\"Luraph\"..K(\" \",2),nil);E(d and P and c(P)=='function'"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "No key; LZMA-style range decoder.",
+      "key_evidence": []
+     }
+    ],
+    "note": "Two keyless layers over both blobs; no keyed stage found."
+   },
+   "recovery": {
+    "scope": "wrapper_only",
+    "behavior": "Only Luraph runtime machinery recovered (runtime constants like Path2D, GetAsync, identifyexecutor, debug-library warnings); no program-specific actions established.",
+    "evidence": [
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 488,
+      "quote": "q=d(q,\"z\",\"!!!!!\");return d(q,\".....\",o({},{__index=function(O,d)local m,q,L,_,D=y(d,1,5);local i=(D-33)+(_-33)*85+(L-33"
+     },
+     {
+      "file": "2358f7701ef122a8.lua",
+      "offset": 1744322,
+      "quote": "eturn y(q,L,L);end;for y=1,5 do _=_*256+i();end;local y,q=0,0xFFFFFFFF;local function Y(U)local p=0;for n=U,1,-1.0 do q=q/2;q=q-q%"
+     }
+    ]
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "1cbbc01d3bdfffc3.layer.lua",
+     "offset": 8072,
+     "quote": "if d>148.0 then if d==188.0 then _=z[50]();else _=z[43]();end;else _=(-z[35]());end;"
+    },
+    {
+     "file": "1d15a018dc5c5b9f.layer.lua",
+     "offset": 1031,
+     "quote": "Op=function(U,U,F,K,M)if F==22.0 then if U==205.0 then K=M[44]();else K=(-M[32]());end;"
+    }
+   ],
+   "note": "The constant-type reader uses different tag values and branch structure (188 with a >148 range vs 205 two-way); with the layers' string tags 0xbc vs 0x87 in the decoded buffers, a deserializer for one fails on the other."
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [
+    {
+     "file": "1d15a018dc5c5b9f.layer.lua",
+     "offset": 84267,
+     "quote": "if k==51 then(O)[C[n]]=(#O[A[n]]);"
+    },
+    {
+     "file": "2358f7701ef122a8.layer.lua",
+     "offset": 49573,
+     "quote": "if N<150 then if N~=149 then(P)[M[t]]=(P[y[t]]==f[t]);else P[k[t]]=(#P[M[t]]);"
+    }
+   ],
+   "note": "Same dest/src per-pc array layout; only variable names differ."
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "1d15a018dc5c5b9f.layer.lua",
+     "offset": 84267,
+     "quote": "if k==51 then(O)[C[n]]=(#O[A[n]]);"
+    },
+    {
+     "file": "2358f7701ef122a8.layer.lua",
+     "offset": 49573,
+     "quote": "if N<150 then if N~=149 then(P)[M[t]]=(P[y[t]]==f[t]);else P[k[t]]=(#P[M[t]]);"
+    }
+   ],
+   "note": "Length handler X[a]=#X[b] sits at opcode 51 in 1d15 (k==51) but at 149 in 2358 (N~=149 else branch)."
+  },
+  "key_stages": {
+   "items": [],
+   "note": "No keyed stage found; wrapper layers (base85, LZMA) are keyless."
+  }
+ }
+}

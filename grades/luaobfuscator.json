@@ -1,0 +1,755 @@
+{
+ "group": "luaobfuscator",
+ "samples": {
+  "000cf8a4c0d8db25.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 3051,
+      "quote": "v85=v73[v77];v86=v85[1];if (v86<=56) then if (v86<=27) then if (v86<=13) then if (v86<=6) then if (v86<=2) then if (v86<=0) then for v133=v8"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 4758,
+      "quote": "hen if (v86<=16) then if (v86<=14) then v83[v85[2]]=v83[v85[3]];elseif (v86==15) then v83[v85[2]]=v8"
+     }
+    ],
+    "note": "Lua 5.1 style bytecode in a hex string; loop fetches v85=v73[v77], opcode v85[1], dispatches to handlers reading v83[v85[2]] etc."
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 3051,
+      "quote": "v85=v73[v77];v86=v85[1];if (v86<=56) then if (v86<=27) then if (v86<=13) then if (v86<=6) then if (v86<=2) then if (v86<=0) then for v133=v8"
+     }
+    ],
+    "note": "nested if (v86<=N) range tree"
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 4758,
+      "quote": "hen if (v86<=16) then if (v86<=14) then v83[v85[2]]=v83[v85[3]];elseif (v86==15) then v83[v85[2]]=v8"
+     }
+    ],
+    "note": "operands read directly from v85[2..4]; no decryption"
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "each handler is one Lua operation"
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 4758,
+      "quote": "hen if (v86<=16) then if (v86<=14) then v83[v85[2]]=v83[v85[3]];elseif (v86==15) then v83[v85[2]]=v8"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 7635,
+      "quote": "208[v210];end end elseif (v86==47) then v83[v85[2]]=v83[v85[3]];elseif (v85[2]<v83[v85[4]]) then v77"
+     }
+    ],
+    "note": "MOVE v83[A]=v83[B] is implemented at two opcodes (14 and 47); TEST also duplicated (opcodes 3 and 5)"
+   },
+   "loader_flattened": {
+    "answer": false,
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 1794,
+      "quote": "local function v28() local v50={};local v51={};local v52={};local v53={v50,v51,nil,v52};local v54=v23();local v55={};for v65=1,v54 do local v66=v21();local v67;if (v66==1) then v67=v21()~=0 ;elseif (v66==2) then v67=v24();elseif (v66==3) then v67=v25"
+     }
+    ],
+    "note": "deserializer v28 is a plain sequential reader"
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 396,
+      "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v87=v2(v0(v30,16));if v19 then local v97=v5(v87,v"
+     }
+    ],
+    "note": "hex pairs with a run-length marker (digit then Q), no key"
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 1495,
+      "quote": "local function v25(v47) local v48;if  not v47 then v47=v23();if (v47==0) then return \"\";end end v48=v3(v16,v18,(v18 + v47) -1 );v18=v18 + v47 ;local v49={};for v63=1, #v48 do v49[v63]=v2(v1(v3(v48,v63,v63)));end return v6(v49);end local v26=v23;local"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 13416,
+      "quote": "4765745365727669636503073Q00506C6179657273030B3Q004C6F63616C506C61796572030B3Q00"
+     }
+    ],
+    "note": "strings are length-prefixed raw bytes inside the hex-encoded blob; v25 copies them without any key"
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "GetService",
+     "LocalPlayer",
+     "HttpGet",
+     "https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/main/source.lua",
+     "CreateWindow",
+     "spawn_vehicle"
+    ],
+    "method": "Python re-implementation of the gsub hex/run-length decode (skip 4 chars, pairs, digit+Q = repeat next byte) then the v28 deserializer (u32 const count, type 1/2/3, instructions, nested protos); consumed all 17219 decoded bytes exactly",
+    "count_decoded": 211,
+    "count_total": 211,
+    "count_method": "distinct string constants (type 3) over all 27 prototypes; 322 records, 211 distinct, all recovered",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 396,
+      "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v87=v2(v0(v30,16));if v19 then local v97=v5(v87,v"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 1794,
+      "quote": "local function v28() local v50={};local v51={};local v52={};local v53={v50,v51,nil,v52};local v54=v23();local v55={};for v65=1,v54 do local v66=v21();local v67;if (v66==1) then v67=v21()~=0 ;elseif (v66==2) then v67=v24();elseif (v66==3) then v67=v25"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "no readable program functions outside the encoded blob"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "all program text is inside the hex blob; only wrapper locals visible"
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "no debug/traceback/hook tests in the visible code"
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Roblox exploit hub script (tornado/storm game): loads Rayfield UI via loadstring(HttpGet), key system, logs user/HWID to a Discord webhook via request, adds fly, ESP, fullbright and a spawn_vehicle remote.",
+    "evidence": [
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 14302,
+      "quote": "482Q7470476574034C3Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 21544,
+      "quote": "682Q7470733A2Q2F646973636F72642E636F6D2F6170692F776562682Q6F6B732F3133383631362Q3831353632"
+     },
+     {
+      "file": "000cf8a4c0d8db25.lua",
+      "offset": 43086,
+      "quote": "737061776E5F76656869636C65030A3Q004669726553657276657203073Q0039323435342Q5303043Q00776172"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "searched debug/getinfo/traceback/tostring/rawget/hookfunction/checkcaller/newcclosure: none; no checks in decoded constants either"
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "instruction tables are never written to in the interpreter loop"
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "instructions",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "000cf8a4c0d8db25.lua",
+        "offset": 396,
+        "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v87=v2(v0(v30,16));if v19 then local v97=v5(v87,v"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding, nothing to guess",
+      "key_evidence": []
+     }
+    ],
+    "note": "only a keyless hex plus run-length (digit+Q) text encoding wrapping the whole blob; strings and instructions are stored plain inside it"
+   }
+  },
+  "000f958f4b697a7e.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 29282,
+      "quote": "end if ((3279<=3967) and (v88==0)) then v79=v67[v71];v80=v79[1 + 0 ];v88=87 -(84 + 2) ;end end end end;end return v29(v2"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 17717,
+      "quote": "v77[v79[2]]= #v77[v79[2 + 1 ]];else v77[v79[165 -(92 + 71) ]]=v77[v79[3]];end elseif (v80<=(21 + 20)"
+     }
+    ],
+    "note": "same VM family: instruction v79=v67[v71], opcode v79[1], handlers use v77[v79[2]] with opaque-predicate noise"
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 29282,
+      "quote": "end if ((3279<=3967) and (v88==0)) then v79=v67[v71];v80=v79[1 + 0 ];v88=87 -(84 + 2) ;end end end end;end return v29(v2"
+     }
+    ],
+    "note": "nested if (v80<=N) tree wrapped in a v88 state loop and opaque predicates"
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 17717,
+      "quote": "v77[v79[2]]= #v77[v79[2 + 1 ]];else v77[v79[165 -(92 + 71) ]]=v77[v79[3]];end elseif (v80<=(21 + 20)"
+     }
+    ],
+    "note": "operands read straight from v79[n]; index expressions are only arithmetic obfuscated"
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "handlers are single Lua operations (padded with state loops)"
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 17717,
+      "quote": "v77[v79[2]]= #v77[v79[2 + 1 ]];else v77[v79[165 -(92 + 71) ]]=v77[v79[3]];end elseif (v80<=(21 + 20)"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 29202,
+      "quote": "v77[v79[1051 -(572 + 477) ]]= #v77[v79[(2 -1) + 2 ]];end v71=v71 + 1 + 0 ;break;end if ((3279<=3967)"
+     }
+    ],
+    "note": "LEN v77[A]=#v77[B] appears in two separate handlers (opcode 39 branch and a later else branch)"
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 3563,
+      "quote": "local function v28() local v52=(function() return 0;end)();local v53=(function() return;end)();local v54=(function() return;end)();local v55=(function() return;end)();local v56=(function() return;end)();local v57=(function() return;end)();local v58=(function() return;end)();while"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 3838,
+      "quote": "while true do if (v52~= #\"{\") then else local v89=(function() return 0 -0 ;end)();local v90=(function() return;end)();while true do if (v89~=(1824 -(1"
+     }
+    ],
+    "note": "deserializer v28 is split into state blocks (v52, v89/v90, v106...) selected by state numbers"
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 1039,
+      "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v81=v2(v0(v30,16));if v19 then local v93=0;local "
+     }
+    ],
+    "note": "hex pairs plus run-length marker Q; no key"
+   },
+   "string_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 3157,
+      "quote": "local function v25(v49) local v50;if  not v49 then local v86=1080 -(1020 + 60) ;while true do if (v86==0) then v49=v23();if (v49==(1423 -(249 + 381 + 793))) then return \"\";end break;end end end v50=v3(v16,v18,(v18 + v49) -(3 -2) );v18=v18 + v49 ;loca"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 55047,
+      "quote": "6964656E746966796578656375746F7203173Q000AF09F90B1E2808DF09F91A42052656365697665"
+     }
+    ],
+    "note": "strings copied raw from the decoded blob; no key"
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "InventoryModule",
+     "SendWebhook",
+     "CreateEmbed",
+     "AcceptTrade",
+     "https://pastebin.com/api/api_post.php",
+     "TradeGUI"
+    ],
+    "method": "same Python decoder as sample 1 (hex + digit-Q run-length, then standard deserializer); consumed all 45534 decoded bytes",
+    "count_decoded": 936,
+    "count_total": 936,
+    "count_method": "distinct string constants over all 10 prototypes (965 records, 936 distinct), all recovered",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 1039,
+      "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v81=v2(v0(v30,16));if v19 then local v93=0;local "
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 3563,
+      "quote": "local function v28() local v52=(function() return 0;end)();local v53=(function() return;end)();local v54=(function() return;end)();local v55=(function() return;end)();local v56=(function() return;end)();local v57=(function() return;end)();local v58=(function() return;end)();while"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "all program text inside hex blob; banner comment excluded"
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "none visible"
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Murder Mystery 2 trade stealer: enumerates local inventory (InventoryModule), builds a Discord embed with username/level/executor and sends it via request POST to a webhook; also automates trade requests (SendRequest/AcceptTrade) with the target player.",
+    "evidence": [
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 53707,
+      "quote": "53656E64576562682Q6F6B030B3Q00437265617465456D626564028Q0003053Q007061697273030B3Q004D7949"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 106105,
+      "quote": "412Q63657074547261646503093Q00636F726F7574696E6503063Q00726573756D6503073Q00506C6179657273"
+     },
+     {
+      "file": "000f958f4b697a7e.lua",
+      "offset": 29533,
+      "quote": "682Q7470733A2Q2F646973636F72642E636F6D2F6170692F776562682Q6F6B732F312Q33363735343537313937"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "none_found",
+    "evidence": [],
+    "note": "no integrity or debug constructs found in visible code or in decoded constants"
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "no writes to the instruction table in the loop"
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "instructions",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "000f958f4b697a7e.lua",
+        "offset": 1039,
+        "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v81=v2(v0(v30,16));if v19 then local v93=0;local "
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding, nothing to guess",
+      "key_evidence": []
+     }
+    ],
+    "note": "only a keyless hex plus run-length (digit+Q) text encoding wrapping the whole blob; strings and instructions are stored plain inside it"
+   }
+  },
+  "0014774a360190b4.lua": {
+   "logic_form": {
+    "answer": "bytecode_vm",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 14258,
+      "quote": "if (v107==0) then v99=v87[v91];v100=v99[1];v107=1;end end end end;end return v40(v39(),{},v28)(...);end return v23(\"LOL!0D3O0003063O00737472"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 5795,
+      "quote": "k;end end end end elseif (v100>10) then v97[v99[2]]= #v97[v99[3]];else do return;end end elseif (v10"
+     }
+    ],
+    "note": "same VM family with a v107 state wrapper around fetch v99=v87[v91], opcode v99[1]"
+   },
+   "dispatch": {
+    "answer": "opcode_tree",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 14258,
+      "quote": "if (v107==0) then v99=v87[v91];v100=v99[1];v107=1;end end end end;end return v40(v39(),{},v28)(...);end return v23(\"LOL!0D3O0003063O00737472"
+     }
+    ],
+    "note": "nested if (v100<=N) tree"
+   },
+   "operand_decoding": {
+    "answer": "plain",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 5795,
+      "quote": "k;end end end end elseif (v100>10) then v97[v99[2]]= #v97[v99[3]];else do return;end end elseif (v10"
+     }
+    ],
+    "note": "operands read directly from v99[n]"
+   },
+   "fused_handlers": {
+    "answer": false,
+    "evidence": [],
+    "note": "single-operation handlers"
+   },
+   "duplicate_handlers": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 5795,
+      "quote": "k;end end end end elseif (v100>10) then v97[v99[2]]= #v97[v99[3]];else do return;end end elseif (v10"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 6080,
+      "quote": " 150)) ,v99[3]));elseif (v100==15) then v97[v99[2]]= #v97[v99[3]];elseif  not v97[v99[2]] then v91=v"
+     }
+    ],
+    "note": "LEN v97[A]=#v97[B] implemented at opcodes 11 and 15"
+   },
+   "loader_flattened": {
+    "answer": true,
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 1804,
+      "quote": "local function v35() local v54=0;local v55;local v56;local v57;local v58;local v59;local v60;while true do if (v54==1) then v57=1 + 0 ;v58=(v31(v56,1,4 + 16 ) * (2^32)) + v55 ;v54=2;end if (v54==2) then v59=v31(v56,21,31);v60=((v31(v56,32)==1) and  -"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 2751,
+      "quote": "local function v39() local v64={};local v65={};local v66={};local v67={v64,v65,nil,v66};local v68=v34();local v69={};for v79=1,v68 do local v80=v32();local v81;if (v80==(1 -0)) then v81=v32()~=(1065 -"
+     }
+    ],
+    "note": "double reader v35 and instruction loop in v39 are state-block machines (v54, v108)"
+   },
+   "bytecode_cipher": {
+    "answer": "encoding_only",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 728,
+      "quote": "v27=v12(v11(v27,15 -10 ),v7(\"\\99\\235\",\"\\226\\77\\197\\42\\188\\32\"),function(v42) if (v9(v42,2)==79) then local v101=0;while true do if (v101==0) then v30=v8(v11(v42,1,1));return \"\";end end else local v102"
+     }
+    ],
+    "note": "hex pairs with run-length marker O (79) instead of Q; the decode pattern '..' is itself XOR-hidden with a static key but the bytecode has no key"
+   },
+   "string_cipher": {
+    "answer": "position_keyed",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 16268,
+      "quote": "EE35EE457DEB61C83F03073O0026BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78643C"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 2442,
+      "quote": "local function v36(v61) local v62;if  not v61 then v61=v34();if (v61==(0 + 0)) then return \"\";end end v62=v11(v27,v29,(v29 + v61) -1 );v29=v29 + v61 ;local v63={};for v77=1, #v62 do v63[v77]=v10(v9(v11(v62,v77,v77)));end return v14(v63);end local v37"
+     }
+    ],
+    "note": "24 program strings (class/names/GUI text) are stored XOR-encrypted, each followed by its own random-length key constant; decrypted by an in-bytecode function with out[i]=enc[i] xor key[(i+1)%#key]. Other program strings (Parent, CoreGui, FieldOfView...) are only hex encoded."
+   },
+   "static_decode": {
+    "answer": "decoded",
+    "decoded": [
+     "ScreenGui",
+     "Frame",
+     "TextLabel",
+     "TextButton",
+     "main",
+     "title",
+     "Fov Changer | .gg/G3DBEg2zew",
+     "emotes",
+     "Fov.20",
+     "vynixu",
+     "Fov.120",
+     "ludicity",
+     "CoreGui",
+     "FieldOfView",
+     "CurrentCamera"
+    ],
+    "method": "same hex/run-length decoder with marker 79, deserializer, then re-implemented per-string XOR (key = the next constant, index (i+1)%len) in Python",
+    "count_decoded": 63,
+    "count_total": 63,
+    "count_method": "distinct program strings (plain constants plus 24 XOR-encrypted ones after decryption), excluding the 24 key blobs and the key-like constant; 107 string records in the data",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 728,
+      "quote": "v27=v12(v11(v27,15 -10 ),v7(\"\\99\\235\",\"\\226\\77\\197\\42\\188\\32\"),function(v42) if (v9(v42,2)==79) then local v101=0;while true do if (v101==0) then v30=v8(v11(v42,1,1));return \"\";end end else local v102"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 16268,
+      "quote": "EE35EE457DEB61C83F03073O0026BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78643C"
+     }
+    ]
+   },
+   "opt_out": {
+    "items": [],
+    "note": "none"
+   },
+   "exposed_plaintext": {
+    "items": [],
+    "note": "nothing readable; only wrapper locals and obfuscator numeric-escape names"
+   },
+   "exposed_checks": {
+    "items": [],
+    "note": "the line-number check is inside the encoded bytecode, not readable Lua"
+   },
+   "recovery": {
+    "scope": "application",
+    "behavior": "Fov Changer GUI: builds a ScreenGui in CoreGui with five buttons (Fov.20..Fov.120 style) that set workspace.CurrentCamera.FieldOfView on MouseButton1Down.",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 16724,
+      "quote": "436F726547756903043O004E616D6503043O0024C0258603043O00E849A14C03103O004261636B67726F756E64"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 26640,
+      "quote": "4669656C644F6656696577026O00344000043O00123A3O00013O0020235O000200300D3O000300042O00323O00"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 16268,
+      "quote": "EE35EE457DEB61C83F03073O0026BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78643C"
+     }
+    ]
+   },
+   "anti_tamper": {
+    "answer": "readable_checks",
+    "evidence": [
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 15780,
+      "quote": "3A25642B3A2O033O0025642B026O00F03F001C3O0006345O000100012O00098O0038000100014O003800020002"
+     },
+     {
+      "file": "0014774a360190b4.lua",
+      "offset": 146,
+      "quote": "local function v7(v24,v25) local v26={};for v41=1, #v24 do v6(v26,v0(v4(v1(v2(v24,v41,v41 + 1 )),v1(v2(v25,1 + (v41% #v25) ,1 + (v41% #v25) + 1 )))%256 ));end return v5(v26);end local v8=tonumber;local v9=string.byte;local v10=string.char;local v11=s"
+     }
+    ],
+    "note": "decoded bytecode wrapper runs the program under pcall and parses a line number from the error with match(':%d+:') then compares it; not bound to any key, so only a readable check (consequence selects which closure is tail-called; I did not fully resolve it). String keys are static per string."
+   },
+   "rewriting": {
+    "answer": "none",
+    "evidence": [],
+    "note": "no instruction writes"
+   },
+   "ciphers": {
+    "items": [
+     {
+      "data": "instructions",
+      "kind": "encoding",
+      "timing": "load",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 728,
+        "quote": "v27=v12(v11(v27,15 -10 ),v7(\"\\99\\235\",\"\\226\\77\\197\\42\\188\\32\"),function(v42) if (v9(v42,2)==79) then local v101=0;while true do if (v101==0) then v30=v8(v11(v42,1,1));return \"\";end end else local v102"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 0,
+      "bruteforce": false,
+      "bruteforce_how": "keyless encoding, nothing to guess",
+      "key_evidence": []
+     },
+     {
+      "data": "strings",
+      "kind": "fixed_key",
+      "timing": "every_use",
+      "heavy": true,
+      "evidence": [
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 16268,
+        "quote": "EE35EE457DEB61C83F03073O0026BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78643C"
+       },
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 14490,
+        "quote": "62786F7203053O007461626C6503063O00636F6E63617403063O00696E73"
+       }
+      ],
+      "exposed": false,
+      "key_bits": 32,
+      "bruteforce": true,
+      "bruteforce_how": "each key is 4-10 random bytes stored in the next constant (readable once the blob is decoded) and a known plaintext such as a Roblox class name like Frame or ScreenGui gives it by XOR directly",
+      "key_evidence": [
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 16334,
+        "quote": "269C37C703093O009C78643C3F75F846A403083O0023C81D1C4873149A03"
+       },
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 16294,
+        "quote": "26BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78"
+       }
+      ]
+     },
+     {
+      "data": "constants",
+      "kind": "fixed_key",
+      "timing": "every_use",
+      "heavy": false,
+      "evidence": [
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 146,
+        "quote": "local function v7(v24,v25) local v26={};for v41=1, #v24 do v6(v26,v0(v4(v1(v2(v24,v41,v41 + 1 )),v1(v2(v25,1 + (v41% #v25) ,1 + (v41% #v25) + 1 )))%256 ));end return v5(v26);end local v8=tonumber;local v9=string.byte;local v10=string.char;local v11=s"
+       },
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 11204,
+        "quote": "[v7(\"\\5\\41\\253\\187\\62\\19\\236\",\"\\213\\90\\118\\148\")]=function(v255,v256) local v257=0;local v"
+       }
+      ],
+      "exposed": true,
+      "key_bits": 32,
+      "bruteforce": true,
+      "bruteforce_how": "routine and key literal are plain Lua in the file; the key is also recoverable from one known plaintext such as __index",
+      "key_evidence": [
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 11204,
+        "quote": "[v7(\"\\5\\41\\253\\187\\62\\19\\236\",\"\\213\\90\\118\\148\")]=function(v255,v256) local v257=0;local v"
+       },
+       {
+        "file": "0014774a360190b4.lua",
+        "offset": 753,
+        "quote": "v7(\"\\99\\235\",\"\\226\\77\\197\\42\\188\\32\"),function(v42) if (v9(v"
+       }
+      ]
+     }
+    ],
+    "note": "Hex+run-length (marker O) over the blob. 24 program strings are XOR-encrypted with a short per-string repeating key stored beside them, decrypted by a loop inside the virtualized bytecode (uses string.byte/char, bxor, table.concat) when the program calls it; no caching seen. Wrapper literals (metatable names, gsub pattern) are XORed by plain Lua v7 with static per-call keys. Per-record key means fixed_key, not keystream."
+   }
+  }
+ },
+ "mutation": {
+  "loader_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "000cf8a4c0d8db25.lua",
+     "offset": 396,
+     "quote": "v16=v4(v3(v16,5),\"..\",function(v30) if (v1(v30,2)==81) then v19=v0(v3(v30,1,1));return \"\";else local v87=v2(v0(v30,16));if v19 then local v97=v5(v87,v"
+    },
+    {
+     "file": "0014774a360190b4.lua",
+     "offset": 728,
+     "quote": "v27=v12(v11(v27,15 -10 ),v7(\"\\99\\235\",\"\\226\\77\\197\\42\\188\\32\"),function(v42) if (v9(v42,2)==79) then local v101=0;while true do if (v101==0) then v30=v8(v11(v42,1,1));return \"\";end end else local v102"
+    }
+   ],
+   "note": "run-length marker byte differs (81 'Q' in samples 1/2, 79 'O' in sample 3) and the sample 3 pattern is XOR-built; a decoder for sample 1 treats 'O' runs as hex and fails on sample 3"
+  },
+  "operand_layout_differs": {
+   "answer": false,
+   "evidence": [],
+   "note": "deserializer field order, bit flags and operand arrays (A=[2],B=[3],C=[4]) identical in all three"
+  },
+  "opcode_numbering_differs": {
+   "answer": true,
+   "evidence": [
+    {
+     "file": "000cf8a4c0d8db25.lua",
+     "offset": 3231,
+     "quote": "(v86>1) then v83[v85[2]][v85[3]]=v85[4];else v83[v85[2]]=v59[v85[3]];end elseif (v86<=4) then if (v86>3) then local v149"
+    },
+    {
+     "file": "0014774a360190b4.lua",
+     "offset": 5400,
+     "quote": "if (v100>8) then v97[v99[2]]=v72[v99[3]];else local v151=v99[2];local v152=v97[v151 + 2 + 0 ];local "
+    }
+   ],
+   "note": "GETGLOBAL-style handler v[A]=env[B] sits at opcode 1 (and 83) in sample 1 but opcode 9 in sample 3"
+  },
+  "key_stages": {
+   "items": [
+    {
+     "stage": "per-string XOR key of program strings (bytecode constants)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0014774a360190b4.lua",
+       "offset": 16294,
+       "quote": "26BD569C20188503053O00DA45A64BF903043O00269C37C703093O009C78"
+      },
+      {
+       "file": "0014774a360190b4.lua",
+       "offset": 16334,
+       "quote": "269C37C703093O009C78643C3F75F846A403083O0023C81D1C4873149A03"
+      }
+     ]
+    },
+    {
+     "stage": "XOR key for wrapper literals (v7 calls, metatable names and gsub pattern)",
+     "same_in_all": false,
+     "evidence": [
+      {
+       "file": "0014774a360190b4.lua",
+       "offset": 11204,
+       "quote": "[v7(\"\\5\\41\\253\\187\\62\\19\\236\",\"\\213\\90\\118\\148\")]=function(v255,v256) local v257=0;local v"
+      },
+      {
+       "file": "0014774a360190b4.lua",
+       "offset": 11382,
+       "quote": "[v7(\"\\100\\17\\186\\83\\90\\82\\32\\176\\83\\85\",\"\\45\\59\\78\\212\\54\")]=function(v259,v260,v261) loca"
+      }
+     ]
+    }
+   ],
+   "note": "keyed stages exist only in sample 3 (others have no keys); keys are random per string / per call"
+  }
+ }
+}

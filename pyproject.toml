@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umbra-bench"
+dynamic = ["version"]
+description = "Umbra: an open benchmark for Lua obfuscators, graded by a Claude agent."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# lupa: the Lua 5.1/5.4 syntax checks scoring uses. zstandard: Zstd-packed loaders (umbra unpack).
+dependencies = ["anthropic>=2.17", "lupa>=2.0", "zstandard>=0.22"]
+
+[project.scripts]
+umbra = "umbra.__main__:main"
+
+[tool.setuptools]
+packages = ["umbra"]
+
+[tool.setuptools.dynamic]
+version = { attr = "umbra.__version__" }
+
+[tool.setuptools.package-data]
+umbra = ["ranking.html"]
