@@ -39,6 +39,7 @@ GROUPS = {
     "lps": ("LPS", "v2", "LPS/v2"),
     "luaobfuscator": ("LuaObfuscator", "VM", "LuaObfuscator/VM"),
     "prometheus": ("Prometheus", "Strong", "Prometheus/Strong"),
+    "mobius": ("Mobius", "", None),
 }
 
 
